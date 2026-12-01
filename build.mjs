@@ -97,6 +97,7 @@ const linkRow = (links = {}) =>
     links.live && `<a class="btn btn-live" href="${links.live}" target="_blank" rel="noopener"><span class="pulse"></span>${esc(host(links.live))}${ICON.arrow}</a>`,
     links.repo && `<a class="btn" href="${links.repo}" target="_blank" rel="noopener">${ICON.gh}Source${ICON.arrow}</a>`,
     links.letter && `<a class="btn" href="${links.letter}" target="_blank" rel="noopener">Read the feedback letter (PDF)${ICON.arrow}</a>`,
+    links.project && `<a class="btn" href="${links.project}">See the project${ICON.arrow}</a>`,
     links.paper && `<a class="btn" href="${links.paper}" target="_blank" rel="noopener">Read the paper${ICON.arrow}</a>`,
   ]
     .filter(Boolean)
@@ -157,19 +158,43 @@ function featuredCard(p, i) {
 </article>`;
 }
 
+function certCard(c) {
+  const img = c.slug ? `/certificates/${c.slug}-thumb.jpg` : "";
+  const full = c.slug ? `/certificates/${c.slug}.jpg` : "";
+  const orig = c.slug && c.pdf ? `/certificates/${c.slug}.pdf` : "";
+  const body = `<span class="cert-body"><span class="cert-n">${esc(c.title)}</span><span class="cert-by mono">${esc(c.issuer)} · ${esc(c.date)}</span></span>`;
+  if (!img) return `<li class="cert cert-noimg"><div class="cert-card">${body}</div></li>`;
+  return `<li class="cert"><button type="button" class="cert-card" data-cert-full="${full}" data-cert-pdf="${orig}" data-cert-verify="${c.verify || ""}" data-cert-title="${esc(c.title)}" data-cert-meta="${esc(c.issuer)} · ${esc(c.date)}">
+    <span class="cert-thumb"><img src="${img}" alt="${esc(c.title)} certificate" loading="lazy" width="640" height="460"></span>
+    ${body}
+  </button></li>`;
+}
+
+function certGrid(list) {
+  return `<ul class="certs">${list.map(certCard).join("")}</ul>`;
+}
+
+const certViewer = `<dialog class="viewer" id="viewer" aria-label="Certificate">
+  <div class="viewer-in">
+    <div class="viewer-head">
+      <div><p class="viewer-t" id="viewer-t"></p><p class="viewer-m mono" id="viewer-m"></p></div>
+      <button type="button" class="car-btn" id="viewer-close" aria-label="Close">✕</button>
+    </div>
+    <img id="viewer-img" alt="">
+    <div class="viewer-links" id="viewer-links"></div>
+  </div>
+</dialog>`;
+
 function certSection() {
   if (!certifications?.length) return "";
+  const groups = [...new Set(certifications.map((c) => c.group))];
   return `
-<section class="sec">
+<section class="sec" id="certificates">
   <div class="wrap">
-    <div class="sec-head"><h2>Certifications</h2></div>
-    <ul class="certs">${certifications
-      .map(([n, by, y, url]) => `<li class="cert">${url ? `<a href="${url}" target="_blank" rel="noopener">` : "<div>"}
-        <span class="cert-n">${esc(n)}</span><span class="cert-by mono">${esc(by)} · ${esc(y)}</span>
-      ${url ? "</a>" : "</div>"}</li>`)
-      .join("")}</ul>
+    <div class="sec-head"><h2>Certificates</h2><span class="mono" style="color:var(--muted)">${certifications.length} credentials · tap to view</span></div>
+    ${groups.map((g) => `<h3 class="cert-group eyebrow">${esc(g)}</h3>${certGrid(certifications.filter((c) => c.group === g))}`).join("")}
   </div>
-</section>`;
+</section>${certViewer}`;
 }
 
 // Resolve "projects/aros" → { item, href }
@@ -374,6 +399,7 @@ function detail({ base, label, item: p, list }) {
       <p class="dsum">${esc(p.summary)}</p>
       ${p.highlights?.length ? `<h2>${base === "/experience" ? "What I did" : base === "/research" ? "Key points" : "What it does"}</h2><ul class="hl">${p.highlights.map((h) => `<li>${esc(h)}</li>`).join("")}</ul>` : ""}
       ${p.testimonial ? `<h2>Feedback from my manager</h2>${testimonial(p.testimonial, { full: true })}` : ""}
+      ${p.certs?.length ? `<h2>Certificate</h2>${certGrid(certifications.filter((c) => p.certs.includes(c.slug)))}${certViewer}` : ""}
       ${(p.sections || []).map((s) => `<h2>${esc(s.h)}</h2><p>${esc(s.p)}</p>`).join("")}
       ${
         p.images?.length

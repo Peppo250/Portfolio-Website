@@ -47,25 +47,35 @@ export const site = {
 // the labels shown on the slide; `note` overrides the entry's tagline.
 export const updates = [
   { kind: "Internship", date: "Dec 2026", ref: "experience/adsmash", note: "Wrapped up GTM engineering at AdSmash: research, SEO strategy and the AI content pipeline." },
-  { kind: "Publication", date: "2026", ref: "research/acmo-nosql-cost-modeling", note: "Published in IEEE Access: query cost modelling for schema-heterogeneous NoSQL databases." },
   { kind: "Publication", date: "Sep 2026", ref: "research/hbre-normal-map-steganography", note: "Published in Scientific Reports (Nature Portfolio): hiding audio in procedural normal maps." },
-  { kind: "Patent", date: "Sep 2026", ref: "research/vehicle-occupancy-patent", note: "Patent application published by the Indian Patent Office: detecting vehicle occupancy in parking premises." },
-  { kind: "Internship", date: "Summer 2026", ref: "experience/bserc", note: "Completed the Def-Space Summer Internship at the Bharat Space Education Research Centre." },
-  { kind: "Competition", date: "2026", ref: "experience/nasa-herc", note: "Team MOVIS placed 6th globally at NASA's Human Exploration Rover Challenge." },
+  { kind: "Patent", date: "Sep 2026", ref: "research/vehicle-occupancy-patent", note: "Patent application published by the Indian Patent Office: detecting and authenticating vehicles in parking premises." },
+  { kind: "Internship", date: "Aug 2026", ref: "experience/bserc", note: "Completed the 120-hour Def-Space Summer Internship at BSERC and shipped an AI threat-intelligence dashboard." },
+  { kind: "Internship", date: "Jul 2026", ref: "experience/rashmi-tours", note: "Web development internship: took a local travel business online, with SEO and Search Console." },
+  { kind: "Competition", date: "Apr 2026", ref: "experience/nasa-herc", note: "Team MOVIS placed 6th globally at NASA HERC 2026 in Huntsville, with the fastest first excursion." },
   { kind: "Project", date: "2026", ref: "projects/aros" },
   { kind: "Project", date: "2026", ref: "projects/lpg-catering-intelligence" },
   { kind: "Project", date: "2026", ref: "projects/tudari" },
   { kind: "Project", date: "2026", ref: "projects/rtos-emulator" },
-  { kind: "Publication", date: "Feb 2026", ref: "research/normal-maps-steganographic-carriers", note: "First paper, published on IEEE Xplore from I5CPS 2026 at NIT Puducherry." },
+  { kind: "Publication", date: "Feb 2026", ref: "research/normal-maps-steganographic-carriers", note: "First paper, presented at I5CPS 2026 at NIT Puducherry and published on IEEE Xplore." },
+  { kind: "Publication", date: "Jan 2026", ref: "research/acmo-nosql-cost-modeling", note: "Published in IEEE Access (open access): query cost modelling for schema-heterogeneous NoSQL databases." },
 ];
 
-// ── CERTIFICATIONS ───────────────────────────────────────────
+// ── CERTIFICATES ─────────────────────────────────────────────
+// Images live in public/certificates/<slug>.jpg (+ -thumb.jpg, + .pdf when
+// there is an original PDF). `group` sorts them on the Experience page;
+// an entry's `certs: [slug]` shows the certificate on that entry's page.
 export const certifications = [
-  // [name, issuer, year, optional verification URL]
-  ["Associate Data Practitioner", "Google Cloud", "2026", ""],
-  ["AI & Edge Computing for Industry Applications (First Class)", "L&T EduTech CollegeConnect", "2026", ""],
-  ["Full Stack Development", "Udemy", "2026", ""],
-  ["Data Analytics Fluency Pathway", "IBM SkillsBuild", "2025", ""],
+  { slug: "google-cloud-associate-data-practitioner", title: "Google Cloud Certified: Associate Data Practitioner", issuer: "Google Cloud", date: "31 Aug 2026", group: "Professional", pdf: true },
+  { slug: "lt-edutech-ai-edge-computing", title: "Certificate in AI & Edge Computing for Industry Applications (First Class)", issuer: "L&T EduTech · CollegeConnect", date: "25 May – 12 Jul 2026", group: "Professional", pdf: true },
+  { slug: "nasa-herc-2026-participation", title: "Human Exploration Rover Challenge 2026: Participation", issuer: "NASA · Marshall Space Flight Center", date: "10–11 Apr 2026", group: "Achievements", pdf: true },
+  { slug: "i5cps-2026-paper-presentation", title: "Paper presentation: Viability of Procedurally Generated Normal Maps as Steganographic Carriers", issuer: "I5CPS-2026 · NIT Puducherry · IEEE Madras Section", date: "26–27 Feb 2026", group: "Achievements", pdf: true },
+  { slug: "bserc-def-space-internship", title: "Def-Space Summer Internship 2026 (120 hours)", issuer: "Bharat Space Education Research Centre", date: "4 Aug 2026", group: "Internships" },
+  { slug: "rashmi-tours-internship", title: "Internship completion: web development", issuer: "Rashmi Tours & Travels", date: "1 Aug 2026", group: "Internships", pdf: true },
+  { slug: "udemy-full-stack-web-development-bootcamp", title: "The Complete Full-Stack Web Development Bootcamp (61.5 h)", issuer: "Udemy · Dr. Angela Yu", date: "6 Sep 2025", group: "Courses", pdf: true, verify: "https://ude.my/UC-d6cc064d-9bad-46e2-9513-7557b04bc4ac" },
+  { slug: "udemy-blender-animation-rigging", title: "Blender Animation & Rigging (8 h)", issuer: "Udemy · GameDev.tv", date: "30 Jun 2024", group: "Courses", pdf: true, verify: "https://ude.my/UC-11ff3fc2-c049-4c3c-9208-4ad10beab639" },
+  { slug: "udemy-blender-material-nodes", title: "Blender Material Nodes Master: Procedural 3D Textures (16.5 h)", issuer: "Udemy · GameDev.tv", date: "7 Jun 2024", group: "Courses", pdf: true, verify: "https://ude.my/UC-d3cc76db-e043-45d6-b9a8-e13d99e1703a" },
+  { slug: "udemy-complete-blender-creator", title: "Complete Blender Creator: 3D Modelling (13 h)", issuer: "Udemy · GameDev.tv", date: "24 Jul 2023", group: "Courses", pdf: true, verify: "https://ude.my/UC-8557ada7-9aaf-4cee-a588-31d28e311c45" },
+  { slug: "", title: "Data Analytics Fluency Pathway", issuer: "IBM SkillsBuild", date: "Dec 2025", group: "Courses" },
 ];
 
 // ── PROJECTS ─────────────────────────────────────────────────
@@ -119,6 +129,8 @@ export const projects = [
       "AI summaries and MCQ generation run in serverless Deno Edge Functions, so no API keys live in the browser.",
       "Canvas editor with brush, highlighter, eraser and geometric tools beside the text editor.",
       "Productivity analytics compute daily intensity metrics, streaks and badges from session logs.",
+      "On reconnect, the sync engine replays a queued-operations log against Supabase Postgres.",
+      "Deployed on Vercel at tudari.porchezhian.in with an automated Vitest suite.",
     ],
     images: [
       [`${RAW}/Tudari/HEAD/docs/assets/home%20page.png`, "Home dashboard"],
@@ -193,6 +205,7 @@ export const projects = [
       "Dietary profiles (Veg, Non-Veg, Vegan, Jain) and allergen cross-matching that block conflicting orders.",
       "Caterers upload a weekly Excel sheet and the whole schedule is ingested in seconds with SheetJS.",
       "Row Level Security policies separate what students, caterers and admins can read and write.",
+      "Recharts analytics, and tests in Vitest and Playwright across 76 commits.",
     ],
   },
   {
@@ -328,7 +341,9 @@ export const projects = [
       "Build a knowledge base per subject from your own PDFs and study material, then ask questions and get answers grounded in it, with source references. Everything runs on open-source models on your own machine, so it works offline and nothing leaves your laptop.",
     highlights: [
       "Local LLMs through Ollama (Qwen 3); LangChain and ChromaDB handle retrieval.",
-      "Answers are grounded in retrieved passages with references, which keeps hallucinations down.",
+      "Semantic search across 1,900+ textbook pages, indexed into 6,000+ chunks with page-level citations.",
+      "Two safeguards: OWASP-style path validation and context-length hallucination guards.",
+      "Containerised with Docker Compose and tested with a Pytest suite in GitHub Actions CI.",
       "PDF ingestion, vector search, subject selection and contextual Q&A in a Streamlit interface.",
       "Next up: lesson generation, quizzes, answer evaluation and personalised learning paths.",
     ],
@@ -394,23 +409,6 @@ export const projects = [
     ],
   },
   {
-    slug: "smart-license-plate",
-    title: "Smart License Plate",
-    full: "Embedded vehicle identification",
-    tagline: "ESP32 nodes on the car and the road that exchange encrypted plate data. Embedded project with patent work.",
-    year: "2026",
-    domain: "Embedded systems · IoT security",
-    stack: ["ESP32", "Arduino", "Ultrasonic sensing", "Flask", "HTMX", "Cryptography"],
-    links: { repo: `${GH}/Smart-License-Plate` },
-    summary:
-      "A vehicle carries an ESP32 node instead of relying only on a printed plate. A ground-sensor node detects the vehicle passing and the two exchange identity data, which a server stores encrypted. Authorised operators can register vehicles, view logs and decrypt records through a web console.",
-    highlights: [
-      "Car node and ground-sensor node firmware on ESP32, with ultrasonic presence detection.",
-      "Flask server with HTMX views for registrations, logs and controlled decryption.",
-      "Encryption utilities so plate data in transit and at rest isn't readable without a key.",
-    ],
-  },
-  {
     slug: "enterprise-ai-execution-layer",
     title: "Enterprise AI Execution Layer",
     full: "Phase 0: instrumentation",
@@ -454,7 +452,7 @@ export const projects = [
     stack: ["Python", "Streamlit", "scikit-learn", "Jupyter"],
     links: { repo: `${GH}/Global-Terrorism-Defence-Dashboard` },
     summary:
-      "A nine-module Streamlit dashboard built on the Global Terrorism Database. It maps incidents worldwide, profiles countries, predicts threat levels and forecasts trends, with the full analysis in an accompanying notebook.",
+      "Built during my Def-Space internship at BSERC: a nine-module Streamlit dashboard on the Global Terrorism Database. It maps incidents worldwide, profiles countries, predicts threat levels and forecasts trends, with the full analysis in an accompanying notebook.",
     highlights: [
       "Isolation Forest for anomalous incidents.",
       "K-Means clustering of countries into Critical, High, Medium and Low risk.",
@@ -480,8 +478,9 @@ export const research = [
     authors: ["Porchezhian R", "Subhrojyoti Sen", "Praveen A"],
     authorsLabel: "Team",
     me: "Porchezhian R",
-    domain: "Smart parking · Intelligent mobility",
-    links: {},
+    domain: "Smart parking · Embedded systems · IoT security",
+    links: { repo: `${GH}/Smart-License-Plate` },
+    stack: ["ESP32", "Arduino", "Ultrasonic sensing", "Flask", "HTMX", "Cryptography"],
     facts: [
       ["Application no.", "202641102953"],
       ["Filed", "26 Aug 2026"],
@@ -490,11 +489,16 @@ export const research = [
       ["Guides", "Dr. Kirankumar Manivannan, Dr. Reena Roy"],
     ],
     summary:
-      "Filed on behalf of Vellore Institute of Technology, Chennai, this invention detects which vehicle is occupied within parking premises, with applications in smarter parking infrastructure and intelligent mobility systems. The application was published by the Indian Patent Office on 4 September 2026 and is under examination.",
+      "Filed on behalf of Vellore Institute of Technology, Chennai, this invention detects which vehicle occupies a space in a parking premises and authenticates its identity, for smarter parking infrastructure and intelligent mobility. Each vehicle carries an ESP32 unit instead of relying only on a printed plate; a ground station senses the vehicle and the two exchange identity data, which a server stores encrypted. The application was published by the Indian Patent Office on 4 September 2026 and is under examination.",
     highlights: [
-      "Taken from an idea to a formally published patent application.",
-      "Filed by VIT Chennai with teammates Subhrojyoti Sen and Praveen A.",
-      "Guided by Dr. Kirankumar Manivannan and Dr. Reena Roy.",
+      "I designed the full system architecture across both hardware modules, the ground station and the vehicle unit, and wrote the code for both.",
+      "ESP32 firmware for the vehicle unit and the ground sensor, with ultrasonic presence detection.",
+      "Flask server with HTMX views for vehicle registration, logs and controlled decryption.",
+      "Encryption so identity data in transit and at rest can't be read without a key.",
+      "Filed with teammates Subhrojyoti Sen and Praveen A, guided by Dr. Kirankumar Manivannan and Dr. Reena Roy.",
+    ],
+    sections: [
+      { h: "Source", p: "The working prototype started as the Smart License Plate project; its firmware and server code are on GitHub." },
     ],
   },
   {
@@ -532,13 +536,13 @@ export const research = [
     type: "Journal article",
     venue: "IEEE Access, vol. 14, pp. 162489–162508",
     venueShort: "IEEE Access",
-    published: "2026",
+    published: "Jan 2026",
     year: "2026",
-    authors: ["R. Porchezhian", "Roshini Pininti", "A. Sudha", "G. Suganeshwari"],
-    me: "R. Porchezhian",
+    authors: ["Porchezhian Ramkumar", "Roshini Pininti", "A. Sudha", "Suganeshwari Gopalswamy"],
+    me: "Porchezhian Ramkumar",
     domain: "Databases · Query optimisation · ML",
     links: { paper: `${DOI}10.1109/ACCESS.2026.3743962` },
-    facts: [["Guide", "Dr. G. Suganeshwari"]],
+    facts: [["Guide", "Dr. G. Suganeshwari"], ["License", "Open access, CC BY 4.0"]],
     doi: "10.1109/ACCESS.2026.3743962",
     stats: [["Mean MAE", "3,282 ms"], ["Training time", "< 2.7 s"]],
     summary:
@@ -565,7 +569,8 @@ export const research = [
     me: "Porchezhian R",
     domain: "Steganography · Graphics · Security",
     links: { paper: `${DOI}10.1109/I5CPS67958.2026.11452339` },
-    facts: [["Hosted by", "NIT Puducherry, Karaikal"], ["Guide", "Dr. G. Devasena, IIIT Trichy"]],
+    facts: [["Presented", "26–27 Feb 2026"], ["Hosted by", "NIT Puducherry, Karaikal"], ["Guide", "Dr. G. Devasena, IIIT Trichy"]],
+    certs: ["i5cps-2026-paper-presentation"],
     doi: "10.1109/I5CPS67958.2026.11452339",
     stats: [["Entropy change", "+2.5%"], ["SSIM", "≈0.9998"]],
     summary:
@@ -589,8 +594,7 @@ export const experience = [
     kind: "Internship",
     title: "GTM Engineer Intern",
     org: "AdSmash AI (Smash Labs Pvt. Ltd.)",
-    // TODO(Porchezhian): confirm the start month
-    period: "Oct 2026 – Dec 2026",
+    period: "Sep 2026 – Dec 2026",
     location: "Remote",
     tagline: "Research, SEO strategy and an AI content pipeline for AdSmash's go-to-market team.",
     stack: ["GTM engineering", "SEO strategy", "AI content pipelines", "Automation", "Product research"],
@@ -620,17 +624,20 @@ export const experience = [
     kind: "Internship",
     title: "Def-Space Tech Intern",
     org: "Bharat Space Education Research Centre (BSERC)",
-    period: "Summer 2026",
-    location: "India",
+    period: "19 Jun – 30 Jul 2026",
+    location: "Online",
     tagline: "The Def-Space Summer Internship 2026: AI, cybersecurity, drones, robotics and rocket design for space and defence.",
-    stack: ["Generative AI", "Threat analysis", "Cybersecurity & forensics", "UAVs", "Robotics"],
+    stack: ["Generative AI", "Machine learning", "Threat analysis", "Streamlit", "Cybersecurity & forensics", "UAVs"],
+    facts: [["Programme", "120 hours"], ["Certificate no.", "BSERC-DSI-2026-0218"]],
+    links: { project: "/projects/defence-threat-intelligence" },
+    certs: ["bserc-def-space-internship"],
     summary:
-      "Selected for and completed the Def-Space Summer Internship 2026 at BSERC. The programme is deliberately multidisciplinary, because modern aerospace and defence systems combine AI, software, electronics, mechanical systems, robotics, communications and cybersecurity.",
+      "Selected for and completed the Def-Space Summer Internship 2026 at BSERC, building generative AI and machine-learning skills across defence and aerospace technology domains. The programme is deliberately multidisciplinary, because modern aerospace and defence systems combine AI, software, electronics, mechanical systems, robotics, communications and cybersecurity.",
     highlights: [
+      "Shipped a 9-module AI threat intelligence dashboard in Streamlit on the Global Terrorism Database: a Random Forest threat-level classifier, K-Means country-risk clustering into four tiers, and Isolation Forest anomaly detection.",
       "Generative AI, and AI-based military intelligence and threat analysis.",
-      "Cybersecurity and digital forensics for space and defence systems.",
-      "Advanced UAV and drone technologies, and robotics design.",
-      "Aircraft and rocket design technologies, and electric vehicle technologies.",
+      "Cybersecurity and digital forensics for space, defence, UAV and AI ecosystems.",
+      "Advanced drone technology, aircraft and rocketry design, robotics, and EV charging infrastructure.",
     ],
   },
   {
@@ -638,33 +645,39 @@ export const experience = [
     kind: "Competition",
     title: "6th place globally, NASA HERC 2026",
     org: "Team MOVIS · NASA Human Exploration Rover Challenge",
-    period: "2026",
-    location: "International",
-    tagline: "Team MOVIS placed sixth in the world at NASA's Human Exploration Rover Challenge.",
-    stack: ["Rover engineering", "Design & testing", "Teamwork"],
-    stats: [["Global rank", "6th"]],
+    period: "Apr 2026",
+    location: "Marshall Space Flight Center, Huntsville, USA",
+    tagline: "Team MOVIS represented India at NASA's Human Exploration Rover Challenge and placed sixth in the world.",
+    stack: ["Rover engineering", "Design & testing", "Social media"],
+    stats: [["Global rank", "6th"], ["First excursion", "7:20"]],
+    facts: [["My role", "Social Media Lead"], ["Event", "8–12 Apr 2026"]],
+    certs: ["nasa-herc-2026-participation"],
     summary:
-      "Months of designing, building, testing and troubleshooting with Team MOVIS ended in sixth place globally at NASA HERC 2026, competing against teams from around the world and representing VIT Chennai.",
+      "Over nine months, Team MOVIS designed and built an RC-powered exploration rover that crosses difficult terrain and performs mission tasks simulating lunar and Martian exploration. At NASA HERC 2026 at the Marshall Space Flight Center in Huntsville, the team placed sixth worldwide, competing against leading institutions from around the globe. I was the team's Social Media Lead.",
     highlights: [
-      "Ranked 6th globally among international teams.",
-      "Led by team captain Mithunvel K.L.",
+      "Ranked 6th globally, representing India and VIT Chennai.",
+      "Completed the first excursion in 7 minutes 20 seconds, the fastest recorded time.",
+      "Nine months of design, fabrication and testing, led by team captain Mithunvel K.L.",
     ],
   },
   {
     slug: "rashmi-tours",
-    kind: "Freelance",
-    title: "Digital transformation for a local business",
+    kind: "Internship",
+    title: "Web Development Intern",
     org: "Rashmi Tours & Travels",
-    period: "2026",
-    location: "Chennai, India",
-    tagline: "Brought an established MSME online: website, Google Workspace and leaner day-to-day workflows.",
-    stack: ["Web development", "Google Workspace", "Process design"],
+    period: "15 Jun – 15 Jul 2026",
+    location: "Trichy, India",
+    tagline: "Brought an established MSME online: website, SEO, Google Workspace and leaner day-to-day workflows.",
+    stack: ["Web development", "SEO", "Google Search Console", "Google Workspace", "Process design"],
     links: { live: "https://www.rashmitours.in" },
+    certs: ["rashmi-tours-internship"],
     summary:
       "Instead of another technical side project, I wanted to see how technology could improve a business that already works. The question wasn't how to build something, but what this business actually needs and how technology can make its existing operations better.",
     highlights: [
-      "Built and launched the business website, rashmitours.in.",
-      "Set up Google Workspace and business services to centralise communication and information.",
+      "Built and tested pages and a contact-form feature for the live site, rashmitours.in, fixing issues found before deployment.",
+      "On-page SEO (titles, meta descriptions, robots.txt, sitemap) and Google Search Console set-up with verified ownership and indexing.",
+      "Configured five domain-based business email addresses with communication templates, plus Google Workspace for the team.",
+      "Prepared branding materials and technical documentation.",
       "Mapped existing processes and streamlined workflows to cut manual effort.",
       "Connected the digital workflow so information is managed consistently across the business.",
     ],
@@ -682,7 +695,7 @@ export const experience = [
     summary:
       "Alongside coursework and research I organise and teach. These are the events I've coordinated, hosted or taught at.",
     highlights: [
-      "E-Codeathon 2026 (26–27 Feb): student coordinator with Monish Raja V for an SDG-focused hardware and software hackathon with about 246 students from several colleges.",
+      "E-Codeathon 2026 (26–27 Feb): student coordinator with Monish Raja V for a 24-hour, SDG-focused hardware and software hackathon with about 246 students from several colleges; directed technical operations and led a 25-member volunteer team.",
       "Agentic 101, AI Club VIT Chennai: anchored and volunteered at a session on agentic AI and n8n automation with 150+ participants.",
       "Atal Tinkering Lab boot camp (V-NEST): taught an IoT awareness and training session at Jai Gopal Garodia Govt. Higher Secondary School, Manali, with Sushil Thrambakesh R.",
       "Entrepreneurship & Innovation as Career Opportunities: coordinated the workshop by Dr. Rajesh Sivaprasam.",
