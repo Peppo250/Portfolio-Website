@@ -315,9 +315,14 @@ h1, h2, h3 { font-family: var(--f-display); font-weight: 700; line-height: 1.05;
   content: counter(hl, decimal-leading-zero); position: absolute; left: 0; top: 16px;
   font: 500 0.75rem var(--f-mono); color: var(--accent);
 }
-.gallery { display: grid; gap: 20px; margin-top: 40px; }
-.gallery figure { margin: 0; }
-.gallery img { border-radius: 10px; border: 1px solid var(--line); width: 100%; }
+.gallery { display: grid; gap: 20px; margin-top: 40px; grid-template-columns: 1fr 1fr; }
+.gallery figure { margin: 0; min-width: 0; }
+.gallery figure:first-child, .gallery figure:only-child { grid-column: 1 / -1; }
+.gallery a { display: block; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); background: var(--paper-2); transition: border-color .2s; }
+.gallery a:hover { border-color: var(--accent); }
+.gallery img { display: block; width: 100%; height: auto; max-height: 520px; object-fit: cover; object-position: top center; }
+.gallery figure:first-child img { max-height: 720px; }
+@media (max-width: 720px) { .gallery { grid-template-columns: 1fr; } }
 .gallery figcaption { color: var(--muted); margin-top: 8px; }
 .pn { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: clamp(56px, 8vw, 96px); }
 .pn a {

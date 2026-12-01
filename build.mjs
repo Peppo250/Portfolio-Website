@@ -552,7 +552,7 @@ function detail({ base, label, item: p, list }) {
       ${
         p.images?.length
           ? `<div class="gallery">${p.images
-              .map((im) => `<figure>${pic(im)}<figcaption class="mono">${esc(im[1])}</figcaption></figure>`)
+              .map((im, n) => `<figure><a href="${im[0]}" target="_blank" rel="noopener" aria-label="Open full-size screenshot: ${esc(im[1])}">${pic(im, { sizes: n ? "(max-width: 720px) 92vw, 420px" : "(max-width: 720px) 92vw, 860px" })}</a><figcaption class="mono">${esc(im[1])}</figcaption></figure>`)
               .join("")}</div>`
           : ""
       }

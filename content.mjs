@@ -41,7 +41,7 @@ export const site = {
     ["2026-03", "Fog-and-Edge"],
     ["2026-04", "IEEE-Access-Template"],
     ["2026-05", "leads-api-build"],
-    ["2026-06", "Video-to-3D-AI"], ["2026-06", "Advanced-Web-Filter"], ["2026-06", "RTOS-Emulation"],
+    ["2026-06", "Video-to-3D-AI"], ["2026-06", "Multi-Level-Web-Filter"], ["2026-06", "RTOS-Emulation"],
     ["2026-06", "Food-Detective"], ["2026-06", "Personal-AI-Tutor"], ["2026-06", "aros"],
     ["2026-07", "Stream-Nest"], ["2026-07", "Smart-License-Plate"], ["2026-07", "Tudari"],
     ["2026-07", "Enterprise-AI-Execution-Layer"], ["2026-07", "nutrimess"],
@@ -105,383 +105,1046 @@ export const resume = { href: "/resume.pdf", updated: "Nov 2026" };
 // featured: true → shown on the home page (order = order here)
 export const projects = [
   {
-    slug: "aros",
-    title: "AROS",
-    full: "Autonomous Research Orchestrator System",
-    tagline: "An agentic research platform that turns one topic into a dossier of papers, patents, code and trends.",
-    year: "2026",
-    domain: "AI agents · Research tooling",
-    featured: true,
-    stack: ["Python 3.12", "FastAPI", "React 19", "Qdrant", "Neo4j", "PostgreSQL", "n8n", "Qwen"],
-    links: { repo: `${GH}/aros` },
-    summary:
-      "AROS automates the slow part of starting research: literature discovery, patent analysis, open-source code indexing and trend synthesis. It coordinates reasoning agents across relational, vector and graph databases and compiles the result into a research dossier with novelty assessments, publication routes and patent plans.",
-    highlights: [
-      "Searches PatentsView, Lens.org, USPTO and Europe PMC with automatic fallbacks between providers.",
-      "Expands one query into 20 to 50 variations with an LLM (Qwen), with a rule-based fallback when the model is unavailable.",
-      "Verifies patent relevance in batches with strict scoring so edge cases are filtered out.",
-      "Builds a Neo4j knowledge graph of entities and ranks them by degree centrality.",
-      "Indexes research chunks in Qdrant for semantic search and document Q&A (RAG).",
-      "n8n orchestrates the scrape → store → synthesise pipeline behind a FastAPI backend.",
+    "slug": "aros",
+    "title": "AROS",
+    "full": "Autonomous Research Orchestrator System",
+    "tagline": "Researches a topic end to end, reads the key papers in full and proposes directions backed by verified quotes.",
+    "year": "2026",
+    "domain": "AI agents · Research tooling",
+    "featured": true,
+    "stack": [
+      "Python 3.12",
+      "FastAPI",
+      "React 19",
+      "PostgreSQL",
+      "Qdrant",
+      "Neo4j",
+      "Ollama",
+      "MCP",
+      "Docker"
     ],
-    sections: [
+    "links": {
+      "repo": `${GH}/aros`
+    },
+    "stats": [
+      [
+        "Key papers found (recall)",
+        "95.8%"
+      ],
+      [
+        "Finding quotes verified verbatim",
+        "253/253"
+      ],
+      [
+        "Typical run",
+        "about 10 min"
+      ]
+    ],
+    "summary": "AROS takes a research topic and collects papers, canonical works, code, patents, datasets and trends, then reads the key papers in full. It records what works, what does not and what is still open, each finding backed by a quote checked against the paper. It is built for researchers starting in a new field who need a traceable map of it, not an unchecked summary.",
+    "highlights": [
+      "Every finding carries a quote that is checked verbatim against the paper: 253 of 253 verified in evaluation.",
+      "Evaluated across five end-to-end topics: 95.8% recall of 24 gold canonical works, 94.8% precision and 83.3% of claims supported by the evidence.",
+      "Finds foundational works that never use the topic's words (REALM, DPR, RETRO for RAG) through the citation graph.",
+      "Each analysis stage is checked for completeness, grounding, originality and claim support, and sent back with the exact problems when it falls short.",
+      "Proposes 4 to 8 research directions, each tied to verified limitations by id, plus the questions that decide between them.",
+      "Runs on any local or hosted model, or lets Claude or ChatGPT write the dossier through its MCP tools under the same checks.",
+      "Six collectors run in parallel and any one can fail without failing the run; an evidence gate stops runs with too little or off-topic evidence."
+    ],
+    "sections": [
       {
-        h: "How a run works",
-        p: "The React workspace posts a topic to FastAPI, which triggers an n8n workflow. n8n scrapes the paper and patent APIs, writes records to PostgreSQL, embeds chunks into Qdrant and links entities in Neo4j. The LLM layer then reads across all three stores to write the dossier.",
+        "h": "How a run works",
+        "p": "Six sources are collected in parallel, then an evidence gate decides whether there is enough on-topic material to continue. Evidence is embedded into Qdrant and linked in a Neo4j graph, while the 12 key papers are downloaded and read for results, limitations and future work. The analysis stages then move from gaps to directions, novelty, patents and a final report, each one checked against the evidence before it is stored."
       },
-    ],
-    images: [
-      [`/images/projects/aros-dashboard.webp`, "Active research workspace with live resources collected", 1600, 723],
-      [`/images/projects/aros-dossier.webp`, "Generated dossier report", 652, 840],
-    ],
-  },
-  {
-    slug: "tudari",
-    title: "Tudari",
-    full: "AI study companion",
-    tagline: "A local-first productivity app for students: notes, sketching, Kanban, streaks and AI-made quizzes.",
-    year: "2026",
-    domain: "Full-stack · Offline-first",
-    featured: true,
-    stack: ["React", "TypeScript", "Vite", "Supabase", "IndexedDB", "Deno Edge Functions"],
-    links: { live: "https://tudari.porchezhian.in", repo: `${GH}/Tudari` },
-    summary:
-      "Tudari puts the tools a student juggles into one workspace: rich-text notes with a side-by-side sketch canvas, Kanban boards tied to projects, study-session logs with streaks and badges, and an AI companion that summarises notes and generates multiple-choice quizzes.",
-    highlights: [
-      "Offline-first sync: a wrapper around the Supabase client serves reads from IndexedDB when offline and queues writes until the device is back online.",
-      "AI summaries and MCQ generation run in serverless Deno Edge Functions, so no API keys live in the browser.",
-      "Canvas editor with brush, highlighter, eraser and geometric tools beside the text editor.",
-      "Productivity analytics compute daily intensity metrics, streaks and badges from session logs.",
-      "On reconnect, the sync engine replays a queued-operations log against Supabase Postgres.",
-      "Deployed on Vercel at tudari.porchezhian.in with an automated Vitest suite.",
-    ],
-    images: [
-      [`/images/projects/tudari-home.webp`, "Home dashboard", 1600, 723],
-      [`/images/projects/tudari-editor.webp`, "Canvas note editor", 882, 868],
-    ],
-  },
-  {
-    slug: "lpg-catering-intelligence",
-    title: "LPG Catering Intelligence",
-    full: "Predict · Optimise · Forecast",
-    tagline: "ML plus operations research so caterers never run out of gas mid-event and dealers see the peak coming.",
-    year: "2026",
-    domain: "Machine learning · Operations research",
-    featured: true,
-    stack: ["Python", "FastAPI", "scikit-learn", "SciPy HiGHS", "Docker"],
-    links: { repo: `${GH}/LPG-Optimized` },
-    stats: [["R²", "0.9972"], ["Peak flattening", "up to 28%"]],
-    summary:
-      "Large caterers in India work on thin margins: running out of LPG mid-event stops the kitchen, and over-ordering ties up cash in idle cylinders. Dealers, meanwhile, get hit by hundreds of last-minute orders in wedding season. This system attacks both sides with a three-layer framework.",
-    highlights: [
-      "Predict: a Gradient Boosting regressor (R² 0.9972) blended with a physics-based floor so out-of-distribution events can't produce absurd estimates.",
-      "Optimise: per-caterer safety buffers based on experience, stock-out risk flags and exact order dates; cylinders allocated under budget constraints with SciPy's HiGHS LP solver.",
-      "Forecast: individual orders roll up into regional demand curves; low-risk bookings shift one or two days earlier, flattening dealer peaks by up to 28%.",
-      "Dark-theme operations dashboard and a single CLI that runs the whole pipeline.",
-    ],
-    sections: [
       {
-        h: "Why I built it",
-        p: "When the Israel–Iran conflict disrupted LPG supply, even our hostel mess felt it. That made me look at the bigger version of the problem: caterers across India have no reliable way to predict how much gas an event will burn, so they either run out mid-service or lock up cash in idle cylinders.",
-      },
+        "h": "Evaluation",
+        "p": "An evaluation harness scores live runs against gold sets of canonical works and fixed acceptance criteria. In the latest round all five topic runs graded pass and 14 of 15 criteria were met. A confirmation run on a held-out topic finished in 9.5 minutes, found 6 of 6 key papers and read all 12 papers in full."
+      }
     ],
+    "images": [
+      [
+        "/images/projects/aros-directions.webp",
+        "Research directions with the questions that decide between them",
+        1440,
+        900
+      ],
+      [
+        "/images/projects/aros-sources-read.webp",
+        "Sources read with verified quotes",
+        1440,
+        900
+      ],
+      [
+        "/images/projects/aros-run-overview.webp",
+        "Run overview: stage timeline and quality",
+        1440,
+        1623
+      ],
+      [
+        "/images/projects/aros-report.webp",
+        "Report with linked finding ids",
+        1440,
+        900
+      ],
+      [
+        "/images/projects/aros-new-research.webp",
+        "Starting a run",
+        1440,
+        900
+      ]
+    ]
   },
   {
-    slug: "last-mile-delivery-tracker",
-    title: "Last-Mile Delivery Tracker",
-    full: "Delivery management platform",
-    tagline: "Orders, zones, rate cards, agent assignment and an emailed tracking timeline, end to end.",
-    year: "2026",
-    domain: "Full-stack · Logistics",
-    featured: true,
-    stack: ["Node.js", "Express", "TypeScript", "Prisma", "React", "Vite", "SQLite / Postgres", "JWT"],
-    links: { live: "https://last-mile.porchezhian.in", repo: `${GH}/last-mile-delivery-tracker` },
-    summary:
-      "A three-sided delivery platform. Customers place orders with an auto-calculated charge, admins configure zones and rate cards and assign agents manually or automatically, agents update status from their dashboard, and customers get an email at every step with a full tracking timeline and a reschedule flow for failed deliveries.",
-    highlights: [
-      "Service layer split into a rate engine, zone service, assignment service, order-status state machine and notification service.",
-      "JWT auth with role guards for customers, agents and admins.",
-      "SQLite by default for zero-config setup; the Prisma schema is Postgres-ready for production.",
-      "Ships with a system-design write-up and seed data for every role.",
+    "slug": "tudari",
+    "title": "Tudari",
+    "full": "Local-first AI study workspace",
+    "tagline": "A study workspace with notes, sketching, Kanban, streaks and AI quizzes that keeps working offline.",
+    "year": "2026",
+    "domain": "Full-stack · Offline-first",
+    "featured": true,
+    "stack": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Supabase",
+      "IndexedDB",
+      "Deno Edge Functions",
+      "React-Konva",
+      "Radix UI",
+      "Vitest"
     ],
-  },
-  {
-    slug: "nutrimess",
-    title: "NutriMess",
-    full: "Hostel mess, digitised",
-    tagline: "Menus, nutrition, allergens, night-mess pre-orders and feedback analytics for a college hostel.",
-    year: "2026",
-    domain: "Full-stack · Mobile-first",
-    featured: true,
-    stack: ["React", "TypeScript", "Vite", "Tailwind", "Supabase", "Postgres RLS", "SheetJS"],
-    links: { live: "https://nutrimess.vercel.app", repo: `${GH}/nutrimess` },
-    summary:
-      "Built with Team Titans at Solvathon '26, a hostel hackathon about improving life in hostels. NutriMess gives students the week's menu scoped to their block and caterer, with calories, macros, ingredients and allergen labels on every dish. Night-mess meals can be pre-ordered with a token and a live status tracker, and caterers and admins get dashboards on satisfaction and waste.",
-    sections: [
+    "links": {
+      "repo": `${GH}/Tudari`,
+      "live": "https://tudari.porchezhian.in"
+    },
+    "summary": "Tudari puts the tools a student juggles into one workspace: rich-text notes with a sketch canvas, Kanban boards, study logs and an AI study companion. It is built local-first, so a dropped connection does not stop the work. Changes are queued on the device and synced to Supabase when the network returns.",
+    "highlights": [
+      "Offline-first sync engine: an offlineSupabase wrapper intercepts every query, serves reads from IndexedDB when offline and applies filters (eq, gte, lte, order) locally.",
+      "Offline writes go into a pending-operations store and are replayed against Supabase Postgres in order once the device is back online.",
+      "AI note summaries and multiple-choice quizzes run in Supabase Deno Edge Functions, so API keys never reach the browser.",
+      "Canvas editor built on React-Konva, with brush, highlighter, eraser and geometric tools beside the rich-text editor.",
+      "Kanban boards link tasks and priorities to projects.",
+      "Productivity analytics turn study-session logs into daily metrics, streaks and badges.",
+      "Unit and integration tests in Vitest; deployed on Vercel with SPA routing rewrites."
+    ],
+    "sections": [
       {
-        h: "Team",
-        p: "Built with Thejeesh G, Ramya Nakshathra, Sushil Thrambakesh R and Shruti S. The team repository lives on Shruti's GitHub (shhruti-me/nutrimess).",
-      },
+        "h": "How it works",
+        "p": "Pages never call Supabase directly. They go through a wrapper that checks whether the device is online. Online, it fetches from Postgres and caches the rows in IndexedDB. Offline, it answers from the cache, hands back temporary IDs for new records, and queues each write for replay when the connection comes back."
+      }
     ],
-    highlights: [
+    "images": [
+      [
+        "/images/projects/tudari-home-page.webp",
+        "Home Dashboard",
+        1600,
+        723
+      ],
+      [
+        "/images/projects/tudari-productivity.webp",
+        "Productivity Analytics",
+        1600,
+        723
+      ],
+      [
+        "/images/projects/tudari-note-editor.webp",
+        "Note Editor",
+        882,
+        868
+      ],
+      [
+        "/images/projects/tudari-quiz.webp",
+        "Quiz Completion",
+        1560,
+        861
+      ],
+      [
+        "/images/projects/tudari-projects-kanban-view.webp",
+        "Kanban View",
+        1600,
+        727
+      ],
+      [
+        "/images/projects/tudari-logs.webp",
+        "Activity Logs",
+        1600,
+        723
+      ]
+    ]
+  },
+  {
+    "slug": "lpg-catering-intelligence",
+    "title": "LPG Catering Intelligence",
+    "full": "Predict · Optimise · Forecast",
+    "tagline": "ML and linear programming that size LPG orders for caterers and flatten demand peaks for dealers.",
+    "year": "2026",
+    "domain": "Machine learning · Operations research",
+    "featured": true,
+    "stack": [
+      "Python",
+      "scikit-learn",
+      "pandas",
+      "SciPy (HiGHS)",
+      "FastAPI",
+      "Chart.js",
+      "Docker",
+      "GitHub Actions"
+    ],
+    "links": {
+      "repo": `${GH}/LPG-Optimized`
+    },
+    "stats": [
+      [
+        "Consumption model R²",
+        "0.9972"
+      ],
+      [
+        "Stockout ROC-AUC",
+        "0.7865"
+      ],
+      [
+        "Peak flattening",
+        "up to 28%"
+      ]
+    ],
+    "summary": "Large caterers in India work on thin margins: running out of LPG mid-event stops the kitchen, and over-ordering locks cash in idle cylinders. Dealers, meanwhile, take hundreds of last-minute orders in wedding and festival seasons. This system predicts event-level gas use, plans each caterer's orders and forecasts regional demand for dealers.",
+    "highlights": [
+      "Gradient Boosting regressor (R² 0.9972) blended 70/30 with a rule-based physics floor, so out-of-distribution events never get an unsafely low estimate.",
+      "Multi-event cylinder allocation under budget and capacity limits with SciPy's HiGHS LP solver, falling back to a rule-based plan if the LP is infeasible.",
+      "Leakage-free stockout classifier: experience features removed from a 40-feature set because they defined the target, giving an honest ROC-AUC of 0.7865.",
+      "Regional layer rolls orders into 30-day demand curves and shifts low-risk bookings one or two days earlier, flattening dealer peaks by up to 28%.",
+      "Per-caterer safety buffers based on experience, stockout risk flags and exact recommended order dates.",
+      "Data pipeline joins government price data, Kaggle event-wastage data and 6,800+ parsed recipes for cooking intensity.",
+      "FastAPI service with a dark-theme dashboard, one CLI for pipeline, training, tests and API, Docker Compose and CI on every push."
+    ],
+    "sections": [
+      {
+        "h": "How it works",
+        "p": "Three layers sit behind one FastAPI server. Layer 1 predicts consumption for a single event and adds an experience-based safety buffer. Layer 2 aggregates bookings across a region and smooths the peaks. Layer 3 solves a linear program that minimises cost and waste across many events within a fixed budget."
+      },
+      {
+        "h": "Why I built it",
+        "p": "When the Israel–Iran conflict disrupted LPG supply, even our hostel mess felt it. That made me look at the bigger version of the problem: caterers across India have no reliable way to predict how much gas an event will burn, so they either run out mid-service or lock up cash in idle cylinders."
+      }
+    ],
+    "images": [
+      [
+        "/images/projects/lpg-catering-intelligence-screenshot-2026-06-27-173538.webp",
+        "Main Analytics Dashboard",
+        1600,
+        692
+      ],
+      [
+        "/images/projects/lpg-catering-intelligence-screenshot-2026-06-27-173606.webp",
+        "Single Event Predictor Form",
+        1600,
+        719
+      ],
+      [
+        "/images/projects/lpg-catering-intelligence-screenshot-2026-06-27-173623.webp",
+        "Multi-Event LP Optimizer Queue",
+        1600,
+        719
+      ],
+      [
+        "/images/projects/lpg-catering-intelligence-screenshot-2026-06-27-173719.webp",
+        "Regional Forecast Simulation",
+        1600,
+        723
+      ]
+    ]
+  },
+  {
+    "slug": "last-mile-delivery-tracker",
+    "title": "Last-Mile Delivery Tracker",
+    "full": "Delivery management platform",
+    "tagline": "Orders, zones, rate cards, agent assignment and an auditable tracking timeline for customers, agents and admins.",
+    "year": "2026",
+    "domain": "Full-stack · Logistics",
+    "featured": true,
+    "stack": [
+      "Node.js",
+      "Express",
+      "TypeScript",
+      "Prisma",
+      "SQLite / PostgreSQL",
+      "React",
+      "Vite",
+      "JWT",
+      "Nodemailer"
+    ],
+    "links": {
+      "repo": `${GH}/last-mile-delivery-tracker`,
+      "live": "https://last-mile.porchezhian.in"
+    },
+    "summary": "A three-sided delivery platform. Customers place orders with an auto-calculated charge, admins configure zones and rate cards and assign agents, and agents move orders through delivery. Customers get an email at every status change, a full tracking timeline, and a reschedule flow when a delivery fails.",
+    "highlights": [
+      "Order status state machine with an explicit transition map; every change writes to an append-only, immutable audit table that powers the tracking timeline.",
+      "Rate engine driven entirely by admin-configured rows: volumetric vs actual billable weight, intra or inter-zone rate cards, and flat or percentage COD surcharges.",
+      "Quotes are shown before confirmation and persisted on the order, so later rate-card edits never change a placed order's price.",
+      "Auto-assignment prefers agents in the drop zone, then the pickup zone, then any available agent, with haversine re-ranking ready for live GPS.",
+      "Failed deliveries loop through a reschedule flow that clears the agent and keeps its own audit trail.",
+      "Email on every status change via Nodemailer, with every attempt logged; SMS is stubbed so the app runs end to end without credentials.",
+      "JWT auth with role guards for customers, agents and admins; SQLite by default and a Prisma schema ready for Postgres."
+    ],
+    "sections": [
+      {
+        "h": "Architecture",
+        "p": "The rate engine, zone service, assignment service, order-status service and notification service each live in their own module, apart from the HTTP layer. Zones are detected by mapping each pre-registered area and pincode to exactly one zone, so lookup is deterministic with no address parsing. The repo includes a system-design write-up and seed data for every role."
+      }
+    ]
+  },
+  {
+    "slug": "nutrimess",
+    "title": "NutriMess",
+    "full": "Hostel mess, digitised",
+    "tagline": "Menus, nutrition, allergens, night-mess pre-orders and feedback analytics for a college hostel mess.",
+    "year": "2026",
+    "domain": "Full-stack · Mobile-first",
+    "featured": true,
+    "stack": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS",
+      "Supabase",
+      "PostgreSQL RLS",
+      "SheetJS",
+      "Recharts"
+    ],
+    "links": {
+      "repo": `${GH}/nutrimess`,
+      "live": "https://nutrimess.vercel.app"
+    },
+    "summary": "Built with Team Titans at Solvathon '26, a hostel hackathon about improving life in hostels. NutriMess is a mobile-first web app that shows students the week's menu for their block and caterer, with calories, macros, ingredients and allergen labels on every dish. Night-mess meals can be pre-ordered, and caterers and admins get dashboards on satisfaction and waste.",
+    "highlights": [
       "Order status pushed to students in under 500 ms through Postgres change listeners over WebSockets.",
+      "Row Level Security on every table: students only see dishes from their own caterer and profiles from their own block.",
       "Dietary profiles (Veg, Non-Veg, Vegan, Jain) and allergen cross-matching that block conflicting orders.",
-      "Caterers upload a weekly Excel sheet and the whole schedule is ingested in seconds with SheetJS.",
-      "Row Level Security policies separate what students, caterers and admins can read and write.",
-      "Recharts analytics, and tests in Vitest and Playwright across 76 commits.",
+      "Night-mess pre-ordering with a countdown to opening, automatic tokens and a live Received, Preparing, Ready tracker.",
+      "Caterers upload a weekly Excel template and SheetJS ingests the whole schedule in bulk.",
+      "Admin analytics in Recharts on meal satisfaction, feedback history, dietary spread and waste suggestions.",
+      "Student signup restricted to university email domains, with database triggers mapping users to roles."
     ],
-  },
-  {
-    slug: "rtos-emulator",
-    title: "RTOS Emulator",
-    full: "A real-time kernel, simulated in C",
-    tagline: "Scheduling, synchronisation, deadlock recovery and fault detection with a live terminal dashboard.",
-    year: "2026",
-    domain: "Systems · C",
-    featured: true,
-    stack: ["C99 / C11", "Make", "ANSI terminal UI", "Python test harness"],
-    links: { repo: `${GH}/RTOS-Emulation` },
-    stats: [["Schedulers", "6"], ["Event tracer", "2,048"]],
-    summary:
-      "A portable, deterministic emulator of a real-time operating system kernel, built to understand how real-time embedded systems schedule and synchronise work. Scheduling, synchronisation, memory management, deadlock handling and runtime tracing live in one self-contained system with a multi-panel, colour-coded ANSI dashboard that runs on Windows, Linux and macOS.",
-    highlights: [
-      "Six CPU scheduling algorithms, including Earliest Deadline First, to compare behaviour under different real-time constraints.",
-      "Deadlock detection with a Resource Allocation Graph, plus Banker's Algorithm for safe-state analysis; a deadlock-injection mode shows recovery live.",
-      "Priority Inheritance and Priority Ceiling protocols on mutexes to prevent priority inversion.",
-      "A custom heap allocator for dynamic tasks and resources.",
-      "A 2,048-event runtime tracer feeding the live terminal UI: task switches, mutex activity and system events.",
+    "sections": [
+      {
+        "h": "Team",
+        "p": "Built with Thejeesh G, Ramya Nakshathra, Sushil Thrambakesh R and Shruti S. The team repository lives on Shruti's GitHub (shhruti-me/nutrimess)."
+      }
     ],
-    images: [
-      [`/images/projects/rtos-edf.webp`, "EDF scheduling on the terminal dashboard", 912, 665],
-      [`/images/projects/rtos-deadlock.webp`, "Deadlock injection and recovery", 918, 675],
+    "images": [
+      [
+        "/images/projects/nutrimess-student-dashboard.webp",
+        "Student Dashboard",
+        1600,
+        773
+      ],
+      [
+        "/images/projects/nutrimess-weekly-menu.webp",
+        "Weekly Menu",
+        1600,
+        773
+      ],
+      [
+        "/images/projects/nutrimess-student-profile.webp",
+        "Student Profile",
+        1600,
+        774
+      ],
+      [
+        "/images/projects/nutrimess-announcements.webp",
+        "Announcements",
+        1600,
+        774
+      ]
+    ]
+  },
+  {
+    "slug": "rtos-emulator",
+    "title": "RTOS Emulator",
+    "full": "A real-time kernel, simulated in C",
+    "tagline": "Six schedulers, priority-inversion protocols, deadlock recovery and power management, with a live terminal UI.",
+    "year": "2026",
+    "domain": "Systems · Real-time kernels",
+    "featured": true,
+    "stack": [
+      "C99 / C11",
+      "Make",
+      "ANSI terminal UI",
+      "Python test harness"
     ],
-  },
-  {
-    slug: "advanced-web-filter",
-    title: "Advanced Web Filter",
-    full: "Three-level content filter",
-    tagline: "A Chrome extension backed by a local ML server that filters at the domain, page and paragraph level.",
-    year: "2026",
-    domain: "Browser extension · ML",
-    stack: ["Chrome MV3", "JavaScript", "Flask", "scikit-learn"],
-    links: { repo: `${GH}/Advanced-Web-Filter` },
-    summary:
-      "A plug-and-play extension that blocks adult and suspicious content in real time while keeping page layouts intact. Rules handle the obvious cases instantly and CPU-friendly classifiers handle the ambiguous ones.",
-    highlights: [
-      "Level 1, domain: editable allow and block lists plus hostname heuristics.",
-      "Level 2, page: URL keywords checked at document_start, then a logistic-regression intent classifier on path and title.",
-      "Level 3, element: declarativeNetRequest blocks ad and tracker networks; leaf paragraphs are blurred, not deleted, so the page doesn't break.",
+    "links": {
+      "repo": `${GH}/RTOS-Emulation`
+    },
+    "stats": [
+      [
+        "Schedulers",
+        "6"
+      ],
+      [
+        "Benchmark",
+        "500 ticks"
+      ],
+      [
+        "Managed heap",
+        "8 KB"
+      ]
     ],
-  },
-  {
-    slug: "ffcs-sniper",
-    title: "VITC FFCS Sniper",
-    full: "Course-slot sniper for VIT Chennai",
-    tagline: "Grabs a seat in your preferred class the moment someone drops it.",
-    year: "2025",
-    domain: "Automation · Desktop app",
-    stack: ["Python", "Tkinter", "requests", "BeautifulSoup", "PyInstaller"],
-    links: { repo: `${GH}/VITC-FFCS-Sniper` },
-    summary:
-      "I woke up one morning thinking about how my classmates stay up refreshing VTOP for a seat during FFCS and add/drop. By that night the app was built. It logs in to VTOP, lists every slot, venue, faculty and seat count, then polls the slot you want and registers or swaps the instant a seat opens, even for slots that are full or hidden.",
-    highlights: [
-      "Handles both the login captcha and VTOP's secondary progress captcha.",
-      "Registration mode and modify mode, each with its own sniping loop.",
-      "Multithreaded: network work runs in background threads while the UI and live log stay responsive.",
-      "Passwords are never stored; each run uses an isolated session.",
+    "summary": "A portable, deterministic emulator of a real-time operating system kernel, written to study how real-time embedded systems schedule and synchronise work. Scheduling, synchronisation, memory management, deadlock handling, interrupts and power management live in one C codebase. It runs on Windows, Linux and macOS with a multi-panel, colour-coded ANSI dashboard.",
+    "highlights": [
+      "Six hot-swappable schedulers: Round-Robin, FCFS, SRTF, Priority Preemptive, Earliest Deadline First and Rate Monotonic.",
+      "Deadlock detection by three-colour DFS on a Resource Allocation Graph, Banker's safety algorithm, and recovery by preempting the lowest-priority victim.",
+      "Priority Inheritance and Priority Ceiling protocols on mutexes, plus highest-priority handoff, to prevent priority inversion.",
+      "Custom first-fit heap over an 8 KB block with splitting, coalescing, 8-byte alignment and 0xDEADBEEF canaries to catch overflows and double-frees.",
+      "Power management across 4 virtual cores: C-states and DVFS scaling from 100 to 800 MHz by deadline urgency.",
+      "Simulated IRQs, message queues, software timers, a stack-overflow guard and a starvation watchdog.",
+      "Headless benchmark runs a reproducible 500-tick workload on a deterministic PRNG and compares all six schedulers; a Python suite checks the metrics."
     ],
-  },
-  {
-    slug: "infinite-pot",
-    title: "Infinite Pot",
-    full: "A life-sim prototype",
-    tagline: "You own one magic pot that cooks unlimited food. Build a business to build a life.",
-    year: "2026",
-    domain: "Game design · Simulation",
-    stack: ["Python 3.12", "Web build"],
-    links: { live: "https://infinite-pot-lemon.vercel.app", repo: `${GH}/infinite-pot` },
-    summary:
-      "An original simulation game where food is never the problem. The challenge is turning an impossible advantage into a business and a life: a roadside cart, then a shop, then a restaurant with staff, a partner, a house and finally a competitor who threatens all of it.",
-    highlights: [
-      "Every upgrade trades one problem for a bigger one: more customers, more cost, more expectations.",
-      "Modular game systems built for balancing and progression before any art.",
+    "sections": [
+      {
+        "h": "Architecture",
+        "p": "The kernel engine, platform shims, terminal UI and entry point are separate modules sharing one header. Platform shims hide keyboard input and timers for Windows and POSIX, so the same code builds with GCC, Clang or MSVC. While it runs, keys hot-swap schedulers, inject interrupts or deadlocks, force stack overflows and export the trace to CSV."
+      }
     ],
+    "images": [
+      [
+        "/images/projects/rtos-emulator-normal-working.webp",
+        "Normal Working TUI",
+        917,
+        647
+      ],
+      [
+        "/images/projects/rtos-emulator-edf.webp",
+        "EDF Scheduling TUI",
+        912,
+        665
+      ],
+      [
+        "/images/projects/rtos-emulator-deadlock-injection.webp",
+        "Deadlock Injection TUI",
+        918,
+        675
+      ]
+    ]
   },
   {
-    slug: "stream-nest",
-    title: "Stream Nest",
-    full: "Self-hosted streaming",
-    tagline: "A Go streaming server with a peer-to-peer prototype and a React client.",
-    year: "2026",
-    domain: "Networking · Go",
-    stack: ["Go", "P2P", "React", "Vite"],
-    links: { repo: `${GH}/Stream-Nest` },
-    summary:
-      "An experiment in streaming media from your own machine. The Go server handles the media side, a separate P2P spike explores direct peer connections with persistent node identities, and a React client plays it back.",
-    highlights: ["Go server and P2P spike kept separate so the networking layer can be tested on its own."],
-  },
-  {
-    slug: "video-to-3d",
-    title: "Video to 3D",
-    full: "Motion capture from a plain video",
-    tagline: "Turns an ordinary video of a person into a 3D skeleton animation.",
-    year: "2026",
-    domain: "Computer vision · 3D",
-    stack: ["Python", "Pose estimation", "Blender"],
-    links: { repo: `${GH}/Video-to-3D-AI` },
-    summary:
-      "Extracts body pose from each frame of a video and drives a rigged 3D skeleton in Blender with it, giving rough motion capture without a suit or a studio.",
-    highlights: ["Python pose pipeline feeding a Blender script that keys the skeleton frame by frame."],
-  },
-  {
-    slug: "food-detective",
-    title: "Food Detective",
-    full: "A food-safety classifier for kids",
-    tagline: "Scan a packaged-food label and see which ingredients are safe, which need caution and which to avoid.",
-    year: "2026",
-    domain: "OCR · Health · EdTech",
-    stack: ["Python", "Tesseract OCR", "OpenFoodFacts", "OpenFDA", "Wikidata", "SQLite"],
-    links: { repo: `${GH}/Food-Detective` },
-    summary:
-      "Ingredient labels are hard to read even for adults: scientific names, additives, preservatives. Food Detective is a desktop app that helps children aged 6 to 12 and their parents understand what is actually in packaged food, built entirely on free and public data.",
-    highlights: [
-      "Snap or upload a label; Tesseract OCR pulls the ingredient list out of tiny print.",
-      "Each ingredient is looked up across OpenFoodFacts, OpenFDA, Wikipedia and Wikidata.",
-      "Results stream in live, sorted into Safe, Use with caution and Avoid.",
-      "Ingredient data is cached in SQLite for 90 days, so repeat scans are almost instant.",
+    "slug": "advanced-web-filter",
+    "title": "Multi-Level Web Filter",
+    "full": "Website, page and element filtering in Chrome",
+    "tagline": "A Chrome extension that filters ads, trackers, malicious and adult content at three levels, entirely on-device.",
+    "year": "2026",
+    "domain": "Browser extension · Web security",
+    "stack": [
+      "Chrome MV3",
+      "JavaScript",
+      "declarativeNetRequest",
+      "Node.js",
+      "Playwright",
+      "Python"
     ],
-  },
-  {
-    slug: "personal-ai-tutor",
-    title: "Personal AI Tutor",
-    full: "A tutor grounded in your material",
-    tagline: "A local-first RAG tutor that turns your own textbooks into an assistant that cites its sources.",
-    year: "2026",
-    domain: "LLM · RAG · Offline AI",
-    stack: ["Python", "Ollama (Qwen 3)", "LangChain", "ChromaDB", "Streamlit", "FastAPI", "Docker"],
-    links: { repo: `${GH}/Personal-AI-Tutor` },
-    summary:
-      "Build a knowledge base per subject from your own PDFs and study material, then ask questions and get answers grounded in it, with source references. Everything runs on open-source models on your own machine, so it works offline and nothing leaves your laptop.",
-    highlights: [
-      "Local LLMs through Ollama (Qwen 3); LangChain and ChromaDB handle retrieval.",
-      "Semantic search across 1,900+ textbook pages, indexed into 6,000+ chunks with page-level citations.",
-      "Two safeguards: OWASP-style path validation and context-length hallucination guards.",
-      "Containerised with Docker Compose and tested with a Pytest suite in GitHub Actions CI.",
-      "PDF ingestion, vector search, subject selection and contextual Q&A in a Streamlit interface.",
-      "Next up: lesson generation, quizzes, answer evaluation and personalised learning paths.",
+    "links": {
+      "repo": `${GH}/Multi-Level-Web-Filter`
+    },
+    "stats": [
+      [
+        "Good sites wrongly blocked",
+        "0 / 30"
+      ],
+      [
+        "Ad-server requests removed",
+        "94.5%"
+      ],
+      [
+        "Domains covered",
+        "383,933"
+      ]
     ],
+    "summary": "Multi-Level Web Filter is a Manifest V3 extension that decides at three levels: is the website bad, is this page bad, and which elements on a good page are bad. It removes ads, trackers, malware, phishing and adult content while keeping layouts, comments, video, logins and pages about sensitive subjects intact. Everything runs locally in the browser, with no server, telemetry or remote code.",
+    "highlights": [
+      "Evaluated in real Chromium with Playwright: precision 1.000 and recall 0.813 across public ad-blocker test sites, with zero false positives on any site.",
+      "An offline ground-truth suite maps real domain names to a local HTTPS server and scores all three levels with known labels; without the extension, recall drops to near zero.",
+      "13,826 declarativeNetRequest rules compiled from EasyList, EasyPrivacy and other public lists, kept far below Chrome's 30,000-rule guarantee.",
+      "A local explicit-text classifier (logistic regression scored in JavaScript) blurs single paragraphs: precision 1.000, recall 0.974 on an unseen source.",
+      "Flagged 0 of 1,727 encyclopedia paragraphs on sexual health, crime and the adult industry.",
+      "Tells script popups apart from user-clicked links, so only ad popups are closed.",
+      "Every Tranco top-10k site the rules would block was reviewed by hand, and false positives moved to an allowlist."
+    ],
+    "sections": [
+      {
+        "h": "How it works",
+        "p": "Level 1 uses host rules to redirect bad websites to a block page and drop requests to ad, tracker, malware and phishing hosts. Level 2 adds URL-pattern rules and in-page signals such as adult labels, adult ad networks and the share of explicit text. Level 3 hides ad elements and media from bad hosts, blurs explicit paragraphs and closes script popups."
+      },
+      {
+        "h": "Evaluation",
+        "p": "Every number comes from a generated test report run in real Chromium with the extension loaded. Suites cover an offline ground-truth set, public ad-blocker test sites, 30 popular real websites and unlisted adult sites. On the 30 popular sites, no page was wrongly blocked and visible ad iframes went from 5 to 0."
+      }
+    ]
   },
   {
-    slug: "blockchain-mempool-monitor",
-    title: "Mempool Monitor",
-    full: "Stop it before it's on-chain",
-    tagline: "Flags suspicious blockchain transactions while they're still in the mempool.",
-    year: "2026",
-    domain: "Blockchain · Security",
-    stack: ["Solidity", "Hardhat", "Python", "Next.js"],
-    links: { repo: `${GH}/Blockchain-Mempool-Monitor` },
-    summary:
-      "Watches pending transactions, runs them through an inference service and raises alerts before they're mined. On-chain, an AlertManager contract records alerts and a multi-signature wallet holds funds behind approvals.",
-    highlights: ["Two Solidity contracts (AlertManager, MultiSigWallet), a Python backend and a separate inference service."],
+    "slug": "ffcs-sniper",
+    "title": "VITC FFCS Sniper",
+    "full": "Course-slot sniper for VIT Chennai",
+    "tagline": "A desktop app that registers or swaps a VTOP course slot the moment a seat opens.",
+    "year": "2025",
+    "domain": "Automation · Desktop app",
+    "stack": [
+      "Python",
+      "Tkinter",
+      "requests",
+      "BeautifulSoup",
+      "Pillow",
+      "PyInstaller"
+    ],
+    "links": {
+      "repo": `${GH}/VITC-FFCS-Sniper`
+    },
+    "summary": "A desktop tool for VIT Chennai students during FFCS and add/drop. It logs in to VTOP, lists every slot, venue, faculty and seat count, then polls the slot you want and registers or swaps the instant a seat opens. It works even for slots that are full or hidden.",
+    "highlights": [
+      "Modify mode loads alternative slots even when they are full or have no radio button, then waits until VTOP exposes one and submits the change.",
+      "Automates VTOP login, including the base64 captcha image and the secondary progress captcha.",
+      "Registration mode loads categories and subjects dynamically and polls the slot API until seats are above zero.",
+      "Multithreaded: all network work runs in background threads while the Tkinter UI and live log stay responsive.",
+      "Passwords are never stored, and each run uses an isolated session.",
+      "Packaged as a standalone executable with PyInstaller."
+    ],
+    "sections": [
+      {
+        "h": "Why I built it",
+        "p": "I woke up one morning thinking about how my classmates stay up refreshing VTOP for a seat during FFCS and add/drop. By that night the app was built. I released it on the last day of add/drop as a barebones v1 and opened it to contributions."
+      }
+    ]
   },
   {
-    slug: "leads-api",
-    title: "Leads API",
-    full: "Sales leads REST API",
-    tagline: "A small, clean FastAPI service for creating and tracking sales leads.",
-    year: "2026",
-    domain: "Backend",
-    stack: ["FastAPI", "SQLAlchemy", "SQLite"],
-    links: { repo: `${GH}/leads-api-build` },
-    summary:
-      "Lead creation, retrieval and status management with validation, a layered architecture and auto-generated API docs.",
-    highlights: [],
+    "slug": "infinite-pot",
+    "title": "Infinite Pot",
+    "full": "A voxel life-and-business sim",
+    "tagline": "A 2.5D life sim in lit voxel dioramas: a pot that never empties, and the question of when enough is enough.",
+    "year": "2026",
+    "domain": "Game development · Real-time rendering",
+    "stack": [
+      "Python",
+      "PySide6",
+      "moderngl",
+      "OpenGL 3.3",
+      "GLSL",
+      "pygame",
+      "PyInstaller",
+      "pytest"
+    ],
+    "links": {
+      "repo": `${GH}/infinite-pot`
+    },
+    "stats": [
+      [
+        "Voxel dioramas",
+        "15"
+      ],
+      [
+        "Voxel props",
+        "75"
+      ],
+      [
+        "Automated tests",
+        "~425"
+      ]
+    ],
+    "summary": "Infinite Pot is a life-and-business sim set in Oakhaven, where you inherit a pot that is never empty and start with sixty dollars and a handcart. Food is never the problem: time, energy, money and relationships are. You grow from a pushcart to a restaurant while trying to keep the life around the business intact.",
+    "highlights": [
+      "Custom moderngl renderer: a 2048² sun and moon shadow map, a lit HDR pass with 32 point lights, then bloom, god rays, tilt-shift depth of field and ACES tonemapping.",
+      "Fifteen voxel dioramas built entirely in code, with per-texel materials and baked ambient occlusion, cached as meshes and rebuilt when their source changes.",
+      "Strategy bots play whole 120-day games to guard the economy balance; every number lives in one balance file.",
+      "Dialogue is data: nested scene nodes run by a small interpreter, the same way for the UI, the bots and the tests.",
+      "A content linter plays every scene down every branch, and headless rendering checks every diorama at every hour and weather.",
+      "The simulation core is pure Python with no Qt, kept separate from the renderer and the PySide6 interface.",
+      "Ships as a Windows build with PyInstaller, plus a sandbox that jumps to any stage of the game for testing."
+    ],
+    "sections": [
+      {
+        "h": "How it plays",
+        "p": "Each day is a clock: mornings for planning, real-time service with customers who queue, sit, eat and pay, and evenings in town. Five business tiers bring more customers but also rent, wages and upkeep. A Hearth meter tracks your life, and the pot cooks with it, so overwork and broken promises make the soup worse. A rival chef, three romances and six endings turn the economy into a story about balance."
+      },
+      {
+        "h": "Rendering",
+        "p": "Each diorama is one static mesh of visible voxel faces, plus gated meshes for things that come and go, such as upgrades, mess and lamplit windows. Interiors have invisible walls and roofs that still cast shadows, so daylight enters only through windows. People are posed voxel rigs, and particles such as rain, snow and embers are tiny voxels."
+      }
+    ]
   },
   {
-    slug: "ai-pokedex",
-    title: "AI Pokédex",
-    full: "Computer vision across 1,000+ classes",
-    tagline: "A real-world Pokédex: point it at an image and it recognises the Pokémon, with stats, types and evolutions.",
-    year: "2026",
-    domain: "Computer vision · Data engineering",
-    stack: ["PyTorch", "MobileNet", "AMP", "Web scraping"],
-    links: {},
-    summary:
-      "What started as curiosity became a full ML project: a deep-learning model that recognises Pokémon from images across more than 1,000 classes, joined with metadata for a true Pokédex experience. Work in progress.",
-    highlights: [
+    "slug": "stream-nest",
+    "title": "StreamNest",
+    "full": "Self-hosted video streaming",
+    "tagline": "A Go server that shares a folder of videos over HTTP, with seeking and subtitle discovery.",
+    "year": "2026",
+    "domain": "Networking · Self-hosting",
+    "stack": [
+      "Go",
+      "net/http",
+      "JSON"
+    ],
+    "links": {
+      "repo": `${GH}/Stream-Nest`
+    },
+    "summary": "StreamNest streams the videos on your own machine to any browser or player on your network. Point it at a folder and it serves a browsable library and the files themselves. This is the Phase 1 scaffold: the Go server works today, and the client, auth and remote access are planned in order.",
+    "highlights": [
+      "HTTP range-request serving through http.ServeContent, so seeking works straight away in a browser <video> tag or VLC.",
+      "A /library endpoint that walks the shared folder and returns it as a JSON tree.",
+      "Subtitle files are discovered automatically and attached to their matching video, not listed as separate entries.",
+      "Shared root set with one environment variable, STREAMNEST_ROOT.",
+      "Code split into internal packages for the folder walker and the streaming handler.",
+      "Planned next: a React client, SQLite for users and folder permissions, JWT auth, then a WireGuard/tsnet spike for remote access."
+    ],
+    "sections": [
+      {
+        "h": "How it works",
+        "p": "The entrypoint wires up two routes. /library walks the shared folder, pairs subtitles with their videos and returns a JSON tree. /stream/<path> serves the file with Range header support, so playback can start and seek without downloading the whole video. There is no auth yet, so it is meant for local testing on a LAN."
+      }
+    ]
+  },
+  {
+    "slug": "video-to-3d",
+    "title": "Video to 3D AI",
+    "full": "Motion capture from a single video",
+    "tagline": "Animates any 3D character to move like a dancer in an ordinary video, on CPU, with no mocap hardware.",
+    "year": "2026",
+    "domain": "Computer vision · 3D animation",
+    "stack": [
+      "Python",
+      "PyTorch",
+      "RTMPose",
+      "YOLOX",
+      "MotionBERT",
+      "MediaPipe",
+      "ONNX",
+      "Blender",
+      "PyQt"
+    ],
+    "links": {
+      "repo": `${GH}/Video-to-3D-AI`
+    },
+    "stats": [
+      [
+        "PA-MPJPE vs ground truth",
+        "55–60 mm"
+      ],
+      [
+        "Limb direction error",
+        "18.3–19.6°"
+      ],
+      [
+        "Tracking speed on CPU",
+        "~0.3 s/frame"
+      ]
+    ],
+    "summary": "Video to 3D AI takes a video of a person dancing and a 3D character model, rigs the model if needed and animates it to move like the person. It is for anyone who wants character animation from footage without a motion-capture suit, a studio or a GPU. Output is an animated GLB, FBX or Blender file, with optional preview and side-by-side videos.",
+    "highlights": [
+      "Ensemble 3D pipeline: RTMPose 2D keypoints lifted with MotionBERT and averaged with MediaPipe 3D, cutting PA-MPJPE from 74–78 mm to 55–60 mm against ground truth.",
+      "Benchmarked on a rendered 438-frame samba with known joints, scored on limb error, PA-MPJPE, facing error, jitter and foot skating.",
+      "Finds humanoid bones by skeleton shape rather than names, tested on Mixamo, CesiumMan, RobotExpressive and Rigify, VRM and Unreal naming.",
+      "Auto-rigs unrigged models with skeleton fitting and heat-weight skinning that survives clothes, open shells and anatomy models.",
+      "A person detector and tracker follow one chosen dancer through group choreography.",
+      "Retargeting keeps root motion with feet on the floor and is near exact when fed perfect 3D: 2.3° limb error.",
+      "Degrades gracefully: falls back to MediaPipe-only tracking or MediaPipe 3D when optional packages are missing."
+    ],
+    "sections": [
+      {
+        "h": "How it works",
+        "p": "A YOLOX detector and tracker lock onto one dancer, and RTMPose extracts 2D body and foot keypoints. MotionBERT lifts them to 3D using about 8 seconds of context, and the result is averaged with MediaPipe's 3D, then levelled and smoothed. Headless Blender maps or builds the rig and retargets every frame from limb directions and hip, chest and head orientation."
+      },
+      {
+        "h": "Limits",
+        "p": "It works best with the dancer fully in frame, a mostly static camera and the face visible at least some of the time. Depth is less precise than sideways motion, and fingers and facial animation are not captured. Tracking takes about 2 to 3 minutes for a 15 second clip on CPU."
+      }
+    ],
+    "images": [
+      [
+        "/images/projects/video-to-3d-demo.webp",
+        "Dance video (left) driving an auto-rigged 3D model, front and side view",
+        800,
+        212
+      ]
+    ]
+  },
+  {
+    "slug": "food-detective",
+    "title": "Food Detective",
+    "full": "Food-label reader for kids",
+    "tagline": "Scan a food label, see which ingredients are safe, and how many servings a child can have per day.",
+    "year": "2026",
+    "domain": "Computer vision · Health education",
+    "stack": [
+      "Python",
+      "EasyOCR",
+      "OpenCV",
+      "FastAPI",
+      "Tkinter",
+      "HTTPX",
+      "RapidFuzz",
+      "SQLite",
+      "Pytest"
+    ],
+    "links": {
+      "repo": `${GH}/Food-Detective`
+    },
+    "stats": [
+      [
+        "Cached scan",
+        "~0.05 s"
+      ],
+      [
+        "Fresh scan",
+        "1.5–4 s"
+      ],
+      [
+        "Public APIs queried",
+        "4"
+      ]
+    ],
+    "summary": "Ingredient lists hide additives behind chemical names and E-numbers. Food Detective is a desktop app that helps children aged 6 to 12 and their parents understand what is in packaged food, and turns intake limits into a number of servings. It runs entirely on free, public data, with no paid AI services or API keys.",
+    "highlights": [
+      "Adaptive OCR pipeline: OpenCV bilateral filtering and CLAHE clean up curved, unevenly lit labels before EasyOCR reads them, with a Pillow fallback if OpenCV is missing.",
+      "RapidFuzz corrects OCR misreads against a known vocabulary, for example \"barlev\" to \"barley\".",
+      "Queries OpenFoodFacts, OpenFDA, Wikipedia and Wikidata in parallel with asyncio.gather.",
+      "Scores each ingredient as Safe, Caution, Avoid or Toxic/Not Food using word-boundary matching.",
+      "Serving calculator reads serving size, sugar, sodium and saturated fat from the label and works out safe daily servings for a 20 kg reference child.",
+      "Results stream to the Tkinter GUI over server-sent events from a local FastAPI server, with a thread-safe queue keeping the interface responsive.",
+      "SQLite cache with a 90-day TTL and background cleanup makes repeat scans near instant."
+    ],
+    "sections": [
+      {
+        "h": "Architecture",
+        "p": "The Tkinter desktop app launches a local FastAPI server and listens to it over an SSE stream. The server runs OCR in a thread, then looks each ingredient up in the SQLite cache or the public APIs. A kid-friendly explainer rewrites scientific summaries in simple words, such as \"made in a lab\" instead of \"synthesised\"."
+      }
+    ]
+  },
+  {
+    "slug": "personal-ai-tutor",
+    "title": "Personal AI Tutor",
+    "full": "A tutor grounded in your own textbooks",
+    "tagline": "A local-first RAG tutor that answers only from your PDFs and cites the page it used.",
+    "year": "2026",
+    "domain": "LLM · RAG",
+    "stack": [
+      "Python",
+      "Ollama (qwen3:8b)",
+      "nomic-embed-text",
+      "LangChain",
+      "ChromaDB",
+      "FastAPI",
+      "Streamlit",
+      "Docker",
+      "Pytest"
+    ],
+    "links": {
+      "repo": `${GH}/Personal-AI-Tutor`
+    },
+    "summary": "Personal AI Tutor turns textbooks, lecture notes and papers into a tutor you can question. Answers come only from retrieved passages, with page-level citations. Everything runs offline on your own machine through Ollama and ChromaDB, so no data leaves your computer and there are no API fees.",
+    "highlights": [
+      "Context-length guard aborts the model call when retrieved text is too thin, so the tutor says it lacks the information instead of making something up.",
+      "Subject paths are resolved to absolute paths and checked against the database root, blocking directory traversal.",
+      "Deterministic answers with temperature set to 0, grounded only in the indexed material.",
+      "Two interfaces over one core library: a Streamlit chat UI and a FastAPI /ask endpoint that returns the answer plus source file and page.",
+      "Recursive PDF ingestion per subject folder, with an overwrite check to avoid duplicate indexes.",
+      "Mock-based Pytest suite that runs without a live Ollama or Chroma instance, so it suits CI.",
+      "Multi-stage Dockerfile and Docker Compose setup."
+    ],
+    "sections": [
+      {
+        "h": "How it works",
+        "p": "PDFs are loaded, split recursively into chunks and embedded with nomic-embed-text into a Chroma vector store. A question from the UI or the API runs a similarity search, and the retrieved context goes to qwen3:8b through Ollama. The answer comes back with its sources. Models can be swapped in config, for example to qwen3:14b or llama3."
+      }
+    ]
+  },
+  {
+    "slug": "blockchain-mempool-monitor",
+    "title": "Blockchain Mempool Monitor",
+    "full": "Catch phishing before it is mined",
+    "tagline": "Scores pending Ethereum transactions for phishing and bans the sender only after an M-of-N multisig agrees.",
+    "year": "2026",
+    "domain": "Blockchain · Security",
+    "stack": [
+      "Solidity",
+      "Hardhat",
+      "Python",
+      "FastAPI",
+      "web3.py",
+      "scikit-learn",
+      "React",
+      "TypeScript",
+      "Docker"
+    ],
+    "links": {
+      "repo": `${GH}/Blockchain-Mempool-Monitor`,
+      "live": "https://blockchain.porchezhian.in"
+    },
+    "stats": [
+      [
+        "ROC-AUC on unseen scammers",
+        "0.982"
+      ],
+      [
+        "Phishing caught, review tier",
+        "90%"
+      ],
+      [
+        "Labelled mainnet transactions",
+        "37,422"
+      ]
+    ],
+    "summary": "Blockchain Mempool Monitor watches pending Ethereum transactions, scores them for phishing before they are mined and explains why each alert fired. Alerts are written to an on-chain audit log, and a ban only takes effect once enough multisig owners confirm it. A live demo on a private test chain shows an attack go from the mempool to a ban in about 10 seconds.",
+    "highlights": [
+      "Risk model trained on 4,998 real phishing transactions (PTXPhish, NDSS 2025) and random mainnet traffic: ROC-AUC 0.982 on scammers it never saw.",
+      "Two thresholds set from measured false-positive rates: act at about 0.1% (log on-chain and propose a ban), review at about 1% (flag for a human).",
+      "Replaced a v1 model trained on synthetic data that scored ROC-AUC 0.41 on real transactions; every rule was re-measured and noisy ones were demoted to signals.",
+      "Gradient-boosted trees exported to JSON and scored in pure Python: no pickle and no ML framework at runtime.",
+      "Separation of powers: the backend key can record alerts but cannot ban, and its vote is only one of M on the MultiSigWallet.",
+      "Grouped cross-validation keeps test scammers out of training, and on-chain context is fetched at the block before each transaction to avoid leakage.",
+      "Live dashboard over Server-Sent Events with an attack lab, alert explanations and wallet-based multisig governance."
+    ],
+    "sections": [
+      {
+        "h": "How it works",
+        "p": "The monitor polls the node's pending transactions and adds cheap on-chain context such as base fee, callee code size and who receives the rights or assets. The inference service returns a risk score, the reasons and the likely suspect, who is not always the signer. Above the act threshold, the alert is recorded in the AlertManager contract and a ban is proposed to the multisig. The ban executes only after M owners confirm it."
+      },
+      {
+        "h": "Deployment",
+        "p": "The public demo runs as one container: a Hardhat node with interval mining, the contracts, the inference service and the backend serving the built UI. It boots in about 10 seconds and uses about 170 MB. A production path deploys the contracts to a real network and runs each service behind nginx with strict secret and CORS checks."
+      }
+    ],
+    "images": [
+      [
+        "/images/projects/blockchain-mempool-monitor-dashboard.webp",
+        "Dashboard after all six demo scenarios",
+        1600,
+        2581
+      ],
+      [
+        "/images/projects/blockchain-mempool-monitor-landing.webp",
+        "Landing page",
+        1600,
+        1000
+      ],
+      [
+        "/images/projects/blockchain-mempool-monitor-attack-lab.webp",
+        "Attack lab",
+        1152,
+        2048
+      ],
+      [
+        "/images/projects/blockchain-mempool-monitor-alert-detail.webp",
+        "Alert detail: score breakdown, reasons and suspect",
+        1600,
+        1000
+      ],
+      [
+        "/images/projects/blockchain-mempool-monitor-mobile-dark.webp",
+        "Mobile dark mode",
+        780,
+        1688
+      ]
+    ]
+  },
+  {
+    "slug": "leads-api",
+    "title": "Lead Management API",
+    "full": "Sales leads REST API",
+    "tagline": "A FastAPI service for creating leads and moving them through a sales status lifecycle.",
+    "year": "2026",
+    "domain": "Backend · REST APIs",
+    "stack": [
+      "Python",
+      "FastAPI",
+      "SQLAlchemy",
+      "SQLite",
+      "Pydantic",
+      "Faker",
+      "Pytest"
+    ],
+    "links": {
+      "repo": `${GH}/leads-api-build`
+    },
+    "summary": "A REST API for managing sales leads, built as a backend internship assessment. It covers creating, listing, updating and deleting leads, with validation and auto-generated docs.",
+    "highlights": [
+      "Status lifecycle from new to contacted to qualified, ending in converted or lost.",
+      "Pydantic validation with clear status codes: 201 on create, 400 for duplicate leads, 404 for missing ones, 422 for invalid input.",
+      "Layered code: separate modules for database setup, models, schemas and CRUD logic.",
+      "SQLite persistence through SQLAlchemy.",
+      "Faker seed script inserts 20 realistic sample leads.",
+      "Swagger and ReDoc docs generated automatically; Pytest suite covers the endpoints."
+    ],
+    "images": [
+      [
+        "/images/projects/leads-api-create-example.webp",
+        "Create Lead Example",
+        1600,
+        414
+      ],
+      [
+        "/images/projects/leads-api-get-example.webp",
+        "Fetch Leads Example",
+        1600,
+        772
+      ],
+      [
+        "/images/projects/leads-api-update-example.webp",
+        "Update Lead Example",
+        1600,
+        476
+      ],
+      [
+        "/images/projects/leads-api-delete-example.webp",
+        "Delete Lead Example",
+        1600,
+        397
+      ],
+      [
+        "/images/projects/leads-api-test-results.webp",
+        "Test Results",
+        1435,
+        240
+      ]
+    ]
+  },
+  {
+    "slug": "ai-pokedex",
+    "title": "AI Pokédex",
+    "full": "Computer vision across 1,000+ classes",
+    "tagline": "A real-world Pokédex: point it at an image and it recognises the Pokémon, with stats, types and evolutions.",
+    "year": "2026",
+    "domain": "Computer vision · Data engineering",
+    "stack": [
+      "PyTorch",
+      "MobileNet",
+      "AMP",
+      "Web scraping"
+    ],
+    "links": {},
+    "summary": "What started as curiosity became a full ML project: a deep-learning model that recognises Pokémon from images across more than 1,000 classes, joined with metadata for a true Pokédex experience. Work in progress.",
+    "highlights": [
       "Large-scale image scraping from several sources, then cleaning, de-duplication and class balancing.",
       "Optimised PyTorch training: MobileNet backbone, mixed precision (AMP) and GPU-aware data loading.",
-      "Types, evolutions and stats joined to each prediction.",
-    ],
+      "Types, evolutions and stats joined to each prediction."
+    ]
   },
   {
-    slug: "couple-goals",
-    title: "Couple Goals",
-    full: "A compatibility quiz for Valentine's Day",
-    tagline: "A psychology-based quiz on love languages, communication style and life goals, vibe-coded in a day.",
-    year: "2026",
-    domain: "Web app · Rapid prototyping",
-    stack: ["TypeScript", "Vercel"],
-    links: { live: "https://couple-goals-green.vercel.app" },
-    summary:
-      "A small Valentine's Day experiment: a couple compatibility quiz that goes past fun questions to love languages, communication and conflict styles, life goals and emotional alignment. Not a replacement for counselling, just a structured conversation starter.",
-    highlights: [
+    "slug": "couple-goals",
+    "title": "Couple Goals",
+    "full": "A compatibility quiz for Valentine's Day",
+    "tagline": "A psychology-based quiz on love languages, communication style and life goals, vibe-coded in a day.",
+    "year": "2026",
+    "domain": "Web app · Rapid prototyping",
+    "stack": [
+      "TypeScript",
+      "Vercel"
+    ],
+    "links": {
+      "live": "https://couple-goals-green.vercel.app"
+    },
+    "summary": "A small Valentine's Day experiment: a couple compatibility quiz that goes past fun questions to love languages, communication and conflict styles, life goals and emotional alignment. Not a replacement for counselling, just a structured conversation starter.",
+    "highlights": [
       "1–5 scale assessment with love-language identification and value alignment.",
       "Conflict and communication style indicators with a simple alignment score.",
-      "Built fast to practise shipping a micro-product instead of over-engineering it.",
-    ],
+      "Built fast to practise shipping a micro-product instead of over-engineering it."
+    ]
   },
   {
-    slug: "enterprise-ai-execution-layer",
-    title: "Enterprise AI Execution Layer",
-    full: "Phase 0: instrumentation",
-    tagline: "Measure first: a pre-registered benchmark harness before any routing claim is allowed.",
-    year: "2026",
-    domain: "LLM systems · Evaluation",
-    stack: ["Python", "JSONL logging", "LLM-as-judge", "pytest"],
-    links: { repo: `${GH}/Enterprise-AI-Execution-Layer` },
-    summary:
-      "EAEL is a design for routing enterprise tasks across models and optimising their context. Before building it, Phase 0 builds the wind tunnel: a logging and measurement pipeline trustworthy enough that later claims about cost and quality can be believed.",
-    highlights: [
-      "A canonical TaskRecord schema and an append-only JSONL logger that computes cost per call.",
+    "slug": "enterprise-ai-execution-layer",
+    "title": "Enterprise AI Execution Layer",
+    "full": "Phase 0: instrumentation",
+    "tagline": "Measure first: a logging and grading harness that must be trustworthy before any routing claim is made.",
+    "year": "2026",
+    "domain": "LLM systems · Evaluation",
+    "stack": [
+      "Python",
+      "JSONL",
+      "YAML",
+      "LLM-as-judge"
+    ],
+    "links": {
+      "repo": `${GH}/Enterprise-AI-Execution-Layer`
+    },
+    "summary": "EAEL is a design for routing enterprise tasks across models and optimising their context. Phase 0 builds the wind tunnel first: a logging and measurement pipeline that later cost and quality claims can rest on. The full routing architecture is deliberately parked until this is in place.",
+    "highlights": [
+      "A canonical TaskRecord schema and an append-only JSONL logger that computes cost per call from token counts and a price table.",
+      "A timed_task() context manager wraps any model call so baseline runs are logged the same way as experiments.",
       "Three grading paths: test-based, rubric and LLM-judge.",
-      "The LLM judge is not trusted until it is calibrated against a human-labelled sample.",
-      "Experiment hypotheses are pre-registered in config before any routing code is written.",
+      "An explicit calibrate_llm_judge() step: the LLM judge is not trusted until checked against a human-labelled sample.",
+      "Experiment thresholds are pre-registered in a YAML config and locked before any routing code is written.",
+      "Logger and cost computation are smoke-tested; known gaps such as placeholder prices are listed openly."
     ],
+    "sections": [
+      {
+        "h": "Why measure first",
+        "p": "Routing and context optimisation are easy to oversell. So the plan fixes task counts, grading method and judge-agreement thresholds in advance, then logs real tasks as a baseline to validate the instrumentation itself. Only after that does the rule-based router get written."
+      }
+    ]
   },
   {
-    slug: "fog-edge-bus-network",
-    title: "Fog & Edge Bus Network",
-    full: "Congestion sensing for city buses",
-    tagline: "Edge nodes on buses, fog stations at stops, a cloud logger behind them.",
-    year: "2026",
-    domain: "Fog computing · IoT",
-    stack: ["Arduino", "MQTT (Mosquitto)", "Python", "Docker", "SQL"],
-    links: { repo: `${GH}/Fog-and-Edge` },
-    summary:
-      "A three-tier architecture for public transport. Bus nodes publish telemetry over MQTT, fog stations near stops detect choke points, predict congestion and estimate demand locally, and only summaries travel to the cloud logger. Decisions stay close to the road, which cuts latency and bandwidth.",
-    highlights: [
-      "Fog modules: choke detector, congestion predictor and demand estimator.",
-      "Separate Mosquitto brokers for fog and cloud tiers; cloud logger runs in Docker with an SQL store.",
+    "slug": "fog-edge-bus-network",
+    "title": "Fog & Edge Bus Network",
+    "full": "Congestion sensing for city buses",
+    "tagline": "Edge nodes on buses, fog stations at stops and a cloud logger behind them.",
+    "year": "2026",
+    "domain": "Fog computing · IoT",
+    "stack": [
+      "Arduino",
+      "MQTT (Mosquitto)",
+      "Python",
+      "Docker",
+      "SQL"
     ],
+    "links": {
+      "repo": `${GH}/Fog-and-Edge`
+    },
+    "summary": "A three-tier architecture for public transport. Bus nodes publish telemetry over MQTT. Fog stations near stops detect choke points, predict congestion and estimate demand locally, and only summaries travel to the cloud logger. Keeping decisions close to the road cuts latency and bandwidth.",
+    "highlights": [
+      "Three fog modules: a choke detector, a congestion predictor and a demand estimator.",
+      "Separate Mosquitto brokers for the fog and cloud tiers.",
+      "Cloud logger runs in Docker with an SQL store."
+    ]
   },
   {
-    slug: "defence-threat-intelligence",
-    title: "Defence Threat Intelligence",
-    full: "ML on the Global Terrorism Database",
-    tagline: "Anomaly detection, country risk clustering and threat prediction in one analyst console.",
-    year: "2026",
-    domain: "Applied ML · Geopolitics",
-    stack: ["Python", "Streamlit", "scikit-learn", "Jupyter"],
-    links: { repo: `${GH}/Global-Terrorism-Defence-Dashboard` },
-    summary:
-      "Built during my Def-Space internship at BSERC: a nine-module Streamlit dashboard on the Global Terrorism Database. It maps incidents worldwide, profiles countries, predicts threat levels and forecasts trends, with the full analysis in an accompanying notebook.",
-    highlights: [
-      "Isolation Forest for anomalous incidents.",
-      "K-Means clustering of countries into Critical, High, Medium and Low risk.",
-      "Random Forest threat-level classifier and trend-forecast coefficients.",
+    "slug": "defence-threat-intelligence",
+    "title": "Defence Threat Intelligence",
+    "full": "ML on the Global Terrorism Database",
+    "tagline": "Anomaly detection, country risk clustering, threat prediction and forecasting in one Streamlit console.",
+    "year": "2026",
+    "domain": "Applied ML · Geopolitics",
+    "stack": [
+      "Python",
+      "Streamlit",
+      "XGBoost",
+      "scikit-learn",
+      "Pandas",
+      "NumPy",
+      "Plotly",
+      "Joblib"
     ],
-  },
+    "links": {
+      "repo": `${GH}/Global-Terrorism-Defence-Dashboard`
+    },
+    "stats": [
+      [
+        "Dashboard modules",
+        "9"
+      ],
+      [
+        "Preloaded models",
+        "4"
+      ],
+      [
+        "Forecast horizon",
+        "1–10 years"
+      ]
+    ],
+    "summary": "Built during my Def-Space internship at BSERC: a multi-page Streamlit dashboard on the Global Terrorism Database for threat analysis. It maps incidents worldwide, profiles countries by risk, predicts threat levels and forecasts trends, with four pre-trained models behind it.",
+    "highlights": [
+      "XGBoost classifier predicts threat intensity as Low, Medium, High or Critical, with a monitoring page comparing predictions against historical classes.",
+      "K-Means clusters countries into four risk tiers shown on each country profile.",
+      "Isolation Forest flags anomalous, high-impact incidents.",
+      "Second-degree polynomial forecaster projects yearly incident counts 1 to 10 years ahead.",
+      "Auto-generated intelligence report covering high-casualty regions, main attack methods, trend direction and anomaly ratio.",
+      "Interactive Plotly world map sized and coloured by casualties, plus a filterable data explorer with CSV export."
+    ]
+  }
 ];
 
 // ── RESEARCH ─────────────────────────────────────────────────
