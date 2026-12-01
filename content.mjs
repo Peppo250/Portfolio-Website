@@ -11,9 +11,11 @@ const RAW = "https://raw.githubusercontent.com/Peppo250";
 export const site = {
   name: "Porchezhian",
   domain: "https://porchezhian.in",
-  role: "Builder · CS Engineering, VIT Chennai",
+  role: "Final-year CSE · VIT Chennai",
   tagline:
-    "I build full-stack products, AI tooling and low-level systems, and publish research on steganography and database systems.",
+    "I build AI systems, full-stack products and low-level software, and publish research on steganography and database systems.",
+  // Words that cycle in the hero ("Porchezhian is a …").
+  roles: ["published researcher", "GTM engineer", "systems builder", "patent co-inventor", "full-stack developer"],
   location: "Chennai, India",
   email: "mepeppo250@gmail.com",
   links: {
@@ -38,6 +40,33 @@ export const site = {
     ["2026-09", "PondGuard"],
   ],
 };
+
+// ── LATEST (home-page carousel) ──────────────────────────────
+// Newest first. `ref` points at an entry: "projects/<slug>",
+// "research/<slug>" or "experience/<slug>". `kind` and `date` are
+// the labels shown on the slide; `note` overrides the entry's tagline.
+export const updates = [
+  { kind: "Internship", date: "Dec 2026", ref: "experience/adsmash", note: "Wrapped up GTM engineering at AdSmash: research, SEO strategy and the AI content pipeline." },
+  { kind: "Publication", date: "2026", ref: "research/acmo-nosql-cost-modeling", note: "Published in IEEE Access: query cost modelling for schema-heterogeneous NoSQL databases." },
+  { kind: "Publication", date: "Sep 2026", ref: "research/hbre-normal-map-steganography", note: "Published in Scientific Reports (Nature Portfolio): hiding audio in procedural normal maps." },
+  { kind: "Patent", date: "Sep 2026", ref: "research/vehicle-occupancy-patent", note: "Patent application published by the Indian Patent Office: detecting vehicle occupancy in parking premises." },
+  { kind: "Internship", date: "Summer 2026", ref: "experience/bserc", note: "Completed the Def-Space Summer Internship at the Bharat Space Education Research Centre." },
+  { kind: "Competition", date: "2026", ref: "experience/nasa-herc", note: "Team MOVIS placed 6th globally at NASA's Human Exploration Rover Challenge." },
+  { kind: "Project", date: "2026", ref: "projects/aros" },
+  { kind: "Project", date: "2026", ref: "projects/lpg-catering-intelligence" },
+  { kind: "Project", date: "2026", ref: "projects/tudari" },
+  { kind: "Project", date: "2026", ref: "projects/rtos-emulator" },
+  { kind: "Publication", date: "Feb 2026", ref: "research/normal-maps-steganographic-carriers", note: "First paper, published on IEEE Xplore from I5CPS 2026 at NIT Puducherry." },
+];
+
+// ── CERTIFICATIONS ───────────────────────────────────────────
+export const certifications = [
+  // [name, issuer, year, optional verification URL]
+  ["Associate Data Practitioner", "Google Cloud", "2026", ""],
+  ["AI & Edge Computing for Industry Applications (First Class)", "L&T EduTech CollegeConnect", "2026", ""],
+  ["Full Stack Development", "Udemy", "2026", ""],
+  ["Data Analytics Fluency Pathway", "IBM SkillsBuild", "2025", ""],
+];
 
 // ── PROJECTS ─────────────────────────────────────────────────
 // featured: true → shown on the home page (order = order here)
@@ -115,6 +144,12 @@ export const projects = [
       "Forecast: individual orders roll up into regional demand curves; low-risk bookings shift one or two days earlier, flattening dealer peaks by up to 28%.",
       "Dark-theme operations dashboard and a single CLI that runs the whole pipeline.",
     ],
+    sections: [
+      {
+        h: "Why I built it",
+        p: "When the Israel–Iran conflict disrupted LPG supply, even our hostel mess felt it. That made me look at the bigger version of the problem: caterers across India have no reliable way to predict how much gas an event will burn, so they either run out mid-service or lock up cash in idle cylinders.",
+      },
+    ],
   },
   {
     slug: "last-mile-delivery-tracker",
@@ -146,7 +181,13 @@ export const projects = [
     stack: ["React", "TypeScript", "Vite", "Tailwind", "Supabase", "Postgres RLS", "SheetJS"],
     links: { live: "https://nutrimess.vercel.app", repo: `${GH}/nutrimess` },
     summary:
-      "NutriMess gives students the week's menu scoped to their block and caterer, with calories, macros, ingredients and allergen labels on every dish. Night-mess meals can be pre-ordered with a token and a live status tracker, and caterers and admins get dashboards on satisfaction and waste.",
+      "Built with Team Titans at Solvathon '26, a hostel hackathon about improving life in hostels. NutriMess gives students the week's menu scoped to their block and caterer, with calories, macros, ingredients and allergen labels on every dish. Night-mess meals can be pre-ordered with a token and a live status tracker, and caterers and admins get dashboards on satisfaction and waste.",
+    sections: [
+      {
+        h: "Team",
+        p: "Built with Thejeesh G, Ramya Nakshathra, Sushil Thrambakesh R and Shruti S. The team repository lives on Shruti's GitHub (shhruti-me/nutrimess).",
+      },
+    ],
     highlights: [
       "Order status pushed to students in under 500 ms through Postgres change listeners over WebSockets.",
       "Dietary profiles (Veg, Non-Veg, Vegan, Jain) and allergen cross-matching that block conflicting orders.",
@@ -164,13 +205,15 @@ export const projects = [
     featured: true,
     stack: ["C99 / C11", "Make", "ANSI terminal UI", "Python test harness"],
     links: { repo: `${GH}/RTOS-Emulation` },
+    stats: [["Schedulers", "6"], ["Event tracer", "2,048"]],
     summary:
-      "A portable, deterministic emulator of a real-time operating system kernel. It simulates scheduling algorithms, resource synchronisation, deadlock detection and resolution, power management and fault detection, and renders everything on a multi-panel, colour-coded ANSI dashboard that runs on Windows, Linux and macOS.",
+      "A portable, deterministic emulator of a real-time operating system kernel, built to understand how real-time embedded systems schedule and synchronise work. Scheduling, synchronisation, memory management, deadlock handling and runtime tracing live in one self-contained system with a multi-panel, colour-coded ANSI dashboard that runs on Windows, Linux and macOS.",
     highlights: [
-      "Pluggable schedulers, including Earliest Deadline First.",
-      "Deadlock injection mode to watch the kernel detect and recover in real time.",
-      "Deterministic runs, so the same workload always produces the same trace and tests are repeatable.",
-      "Kernel, platform layer and UI kept in separate modules behind one header.",
+      "Six CPU scheduling algorithms, including Earliest Deadline First, to compare behaviour under different real-time constraints.",
+      "Deadlock detection with a Resource Allocation Graph, plus Banker's Algorithm for safe-state analysis; a deadlock-injection mode shows recovery live.",
+      "Priority Inheritance and Priority Ceiling protocols on mutexes to prevent priority inversion.",
+      "A custom heap allocator for dynamic tasks and resources.",
+      "A 2,048-event runtime tracer feeding the live terminal UI: task switches, mutex activity and system events.",
     ],
     images: [
       [`${RAW}/RTOS-Emulation/HEAD/docs/images/edf.png`, "EDF scheduling on the terminal dashboard"],
@@ -204,7 +247,7 @@ export const projects = [
     stack: ["Python", "Tkinter", "requests", "BeautifulSoup", "PyInstaller"],
     links: { repo: `${GH}/VITC-FFCS-Sniper` },
     summary:
-      "Built for fellow VIT Chennai students during FFCS and add/drop. It logs in to VTOP, lists every slot, venue, faculty and seat count, then polls the slot you want and registers or swaps the instant a seat opens, even for slots that are full or hidden.",
+      "I woke up one morning thinking about how my classmates stay up refreshing VTOP for a seat during FFCS and add/drop. By that night the app was built. It logs in to VTOP, lists every slot, venue, faculty and seat count, then polls the slot you want and registers or swaps the instant a seat opens, even for slots that are full or hidden.",
     highlights: [
       "Handles both the login captcha and VTOP's secondary progress captcha.",
       "Registration mode and modify mode, each with its own sniping loop.",
@@ -257,28 +300,38 @@ export const projects = [
   {
     slug: "food-detective",
     title: "Food Detective",
-    full: "Read the label for me",
-    tagline: "OCR on packaged-food labels, then a score and a plain-language explanation.",
+    full: "A food-safety classifier for kids",
+    tagline: "Scan a packaged-food label and see which ingredients are safe, which need caution and which to avoid.",
     year: "2026",
-    domain: "OCR · Health",
-    stack: ["Python", "OCR", "GitHub Actions"],
+    domain: "OCR · Health · EdTech",
+    stack: ["Python", "Tesseract OCR", "OpenFoodFacts", "OpenFDA", "Wikidata", "SQLite"],
     links: { repo: `${GH}/Food-Detective` },
     summary:
-      "Point it at a nutrition label: it reads the text, corrects OCR errors, enriches ingredients with external data, scores the product against daily limits and explains the result in plain words.",
-    highlights: ["Pipeline split into OCR, correction, enrichment, scoring and explanation modules, with caching and CI tests."],
+      "Ingredient labels are hard to read even for adults: scientific names, additives, preservatives. Food Detective is a desktop app that helps children aged 6 to 12 and their parents understand what is actually in packaged food, built entirely on free and public data.",
+    highlights: [
+      "Snap or upload a label; Tesseract OCR pulls the ingredient list out of tiny print.",
+      "Each ingredient is looked up across OpenFoodFacts, OpenFDA, Wikipedia and Wikidata.",
+      "Results stream in live, sorted into Safe, Use with caution and Avoid.",
+      "Ingredient data is cached in SQLite for 90 days, so repeat scans are almost instant.",
+    ],
   },
   {
     slug: "personal-ai-tutor",
     title: "Personal AI Tutor",
     full: "A tutor grounded in your material",
-    tagline: "Retrieval-augmented tutor with an API, a UI and a one-command Docker setup.",
+    tagline: "A local-first RAG tutor that turns your own textbooks into an assistant that cites its sources.",
     year: "2026",
-    domain: "LLM · RAG",
-    stack: ["Python", "FastAPI", "Docker", "GitHub Actions"],
+    domain: "LLM · RAG · Offline AI",
+    stack: ["Python", "Ollama (Qwen 3)", "LangChain", "ChromaDB", "Streamlit", "FastAPI", "Docker"],
     links: { repo: `${GH}/Personal-AI-Tutor` },
     summary:
-      "Index your course material, then ask questions and get answers grounded in it. Ships as an API plus UI with Docker Compose, CI and documentation for architecture, deployment and contributing.",
-    highlights: ["Separate index-build script so the knowledge base can be refreshed without redeploying."],
+      "Build a knowledge base per subject from your own PDFs and study material, then ask questions and get answers grounded in it, with source references. Everything runs on open-source models on your own machine, so it works offline and nothing leaves your laptop.",
+    highlights: [
+      "Local LLMs through Ollama (Qwen 3); LangChain and ChromaDB handle retrieval.",
+      "Answers are grounded in retrieved passages with references, which keeps hallucinations down.",
+      "PDF ingestion, vector search, subject selection and contextual Q&A in a Streamlit interface.",
+      "Next up: lesson generation, quizzes, answer evaluation and personalised learning paths.",
+    ],
   },
   {
     slug: "blockchain-mempool-monitor",
@@ -305,6 +358,40 @@ export const projects = [
     summary:
       "Lead creation, retrieval and status management with validation, a layered architecture and auto-generated API docs.",
     highlights: [],
+  },
+  {
+    slug: "ai-pokedex",
+    title: "AI Pokédex",
+    full: "Computer vision across 1,000+ classes",
+    tagline: "A real-world Pokédex: point it at an image and it recognises the Pokémon, with stats, types and evolutions.",
+    year: "2026",
+    domain: "Computer vision · Data engineering",
+    stack: ["PyTorch", "MobileNet", "AMP", "Web scraping"],
+    links: {},
+    summary:
+      "What started as curiosity became a full ML project: a deep-learning model that recognises Pokémon from images across more than 1,000 classes, joined with metadata for a true Pokédex experience. Work in progress.",
+    highlights: [
+      "Large-scale image scraping from several sources, then cleaning, de-duplication and class balancing.",
+      "Optimised PyTorch training: MobileNet backbone, mixed precision (AMP) and GPU-aware data loading.",
+      "Types, evolutions and stats joined to each prediction.",
+    ],
+  },
+  {
+    slug: "couple-goals",
+    title: "Couple Goals",
+    full: "A compatibility quiz for Valentine's Day",
+    tagline: "A psychology-based quiz on love languages, communication style and life goals, vibe-coded in a day.",
+    year: "2026",
+    domain: "Web app · Rapid prototyping",
+    stack: ["TypeScript", "Vercel"],
+    links: { live: "https://couple-goals-green.vercel.app" },
+    summary:
+      "A small Valentine's Day experiment: a couple compatibility quiz that goes past fun questions to love languages, communication and conflict styles, life goals and emotional alignment. Not a replacement for counselling, just a structured conversation starter.",
+    highlights: [
+      "1–5 scale assessment with love-language identification and value alignment.",
+      "Conflict and communication style indicators with a simple alignment score.",
+      "Built fast to practise shipping a micro-product instead of over-engineering it.",
+    ],
   },
   {
     slug: "smart-license-plate",
@@ -381,6 +468,36 @@ export const projects = [
 const DOI = "https://doi.org/";
 export const research = [
   {
+    slug: "vehicle-occupancy-patent",
+    title: "Vehicle Occupancy Detection",
+    full: "A System and Method Detecting Vehicle Occupancy in Parking Premises",
+    tagline: "A published patent application for detecting which vehicle is occupied in a parking premises.",
+    type: "Patent application",
+    venue: "Indian Patent Office",
+    venueShort: "Indian Patent",
+    published: "4 Sep 2026",
+    year: "2026",
+    authors: ["Porchezhian R", "Subhrojyoti Sen", "Praveen A"],
+    authorsLabel: "Team",
+    me: "Porchezhian R",
+    domain: "Smart parking · Intelligent mobility",
+    links: {},
+    facts: [
+      ["Application no.", "202641102953"],
+      ["Filed", "26 Aug 2026"],
+      ["Status", "Under examination"],
+      ["Applicant", "VIT Chennai"],
+      ["Guides", "Dr. Kirankumar Manivannan, Dr. Reena Roy"],
+    ],
+    summary:
+      "Filed on behalf of Vellore Institute of Technology, Chennai, this invention detects which vehicle is occupied within parking premises, with applications in smarter parking infrastructure and intelligent mobility systems. The application was published by the Indian Patent Office on 4 September 2026 and is under examination.",
+    highlights: [
+      "Taken from an idea to a formally published patent application.",
+      "Filed by VIT Chennai with teammates Subhrojyoti Sen and Praveen A.",
+      "Guided by Dr. Kirankumar Manivannan and Dr. Reena Roy.",
+    ],
+  },
+  {
     slug: "hbre-normal-map-steganography",
     title: "Half-Bin Relabeling Embedding",
     full: "Steganography in procedurally generated normal maps via angular half-bin relabeling embedding",
@@ -394,6 +511,7 @@ export const research = [
     me: "Porchezhian R",
     domain: "Steganography · Graphics · Security",
     links: { paper: `${DOI}10.1038/s41598-026-69716-8` },
+    facts: [["Journal", "Nature Portfolio"], ["Guide", "Dr. L. Mary Shamala"]],
     doi: "10.1038/s41598-026-69716-8",
     stats: [["ML detection AUC (RF)", "0.106"], ["Capacity, 512² map", "≈22 KB"]],
     summary:
@@ -420,6 +538,7 @@ export const research = [
     me: "R. Porchezhian",
     domain: "Databases · Query optimisation · ML",
     links: { paper: `${DOI}10.1109/ACCESS.2026.3743962` },
+    facts: [["Guide", "Dr. G. Suganeshwari"]],
     doi: "10.1109/ACCESS.2026.3743962",
     stats: [["Mean MAE", "3,282 ms"], ["Training time", "< 2.7 s"]],
     summary:
@@ -446,6 +565,7 @@ export const research = [
     me: "Porchezhian R",
     domain: "Steganography · Graphics · Security",
     links: { paper: `${DOI}10.1109/I5CPS67958.2026.11452339` },
+    facts: [["Hosted by", "NIT Puducherry, Karaikal"], ["Guide", "Dr. G. Devasena, IIIT Trichy"]],
     doi: "10.1109/I5CPS67958.2026.11452339",
     stats: [["Entropy change", "+2.5%"], ["SSIM", "≈0.9998"]],
     summary:
@@ -461,24 +581,22 @@ export const research = [
 ];
 
 // ── EXPERIENCE ───────────────────────────────────────────────
-// TODO(Porchezhian): add your internships / roles here. Copy the
-// shape of an entry; `kind` is shown as the label (Internship, Role,
-// Education, Leadership…). Entries with `placeholder: true` are hidden
-// from the live site.
+// `kind` is shown as the label (Internship, Freelance, Competition,
+// Leadership, Education…). Entries with `placeholder: true` are hidden.
 export const experience = [
   {
     slug: "adsmash",
     kind: "Internship",
-    title: "GTM Engineering Intern",
-    org: "AdSmash AI",
-    // TODO(Porchezhian): add your start month, e.g. "Aug 2026 – Dec 2026"
-    period: "Completed Dec 2026",
+    title: "GTM Engineer Intern",
+    org: "AdSmash AI (Smash Labs Pvt. Ltd.)",
+    // TODO(Porchezhian): confirm the start month
+    period: "Oct 2026 – Dec 2026",
     location: "Remote",
     tagline: "Research, SEO strategy and an AI content pipeline for AdSmash's go-to-market team.",
-    stack: ["GTM engineering", "SEO strategy", "AI content pipelines", "Product research"],
+    stack: ["GTM engineering", "SEO strategy", "AI content pipelines", "Automation", "Product research"],
     links: { letter: "/docs/adsmash-internship-feedback.pdf" },
     summary:
-      "Worked on GTM engineering at AdSmash AI: researching and shaping product ideas for the company's content engine, putting together its SEO strategy, and improving the pipeline that turns stories into published content. Owned projects end to end, from research to shipped work.",
+      "Joined Smash Labs, the company behind AdSmash, to work on the engineering side of go-to-market: treating customer acquisition as a technical and data problem, with APIs, automation, data pipelines, experiments and AI-assisted workflows. In practice that meant researching and shaping product ideas for the content engine, putting together the SEO strategy, and improving the pipeline that turns stories into published content. I owned projects end to end, from research to shipped work.",
     highlights: [
       "Researched and proposed product ideas for the content engine that the team used as its direction.",
       "Wrote the SEO strategy for AdSmash's content.",
@@ -498,20 +616,94 @@ export const experience = [
     },
   },
   {
+    slug: "bserc",
+    kind: "Internship",
+    title: "Def-Space Tech Intern",
+    org: "Bharat Space Education Research Centre (BSERC)",
+    period: "Summer 2026",
+    location: "India",
+    tagline: "The Def-Space Summer Internship 2026: AI, cybersecurity, drones, robotics and rocket design for space and defence.",
+    stack: ["Generative AI", "Threat analysis", "Cybersecurity & forensics", "UAVs", "Robotics"],
+    summary:
+      "Selected for and completed the Def-Space Summer Internship 2026 at BSERC. The programme is deliberately multidisciplinary, because modern aerospace and defence systems combine AI, software, electronics, mechanical systems, robotics, communications and cybersecurity.",
+    highlights: [
+      "Generative AI, and AI-based military intelligence and threat analysis.",
+      "Cybersecurity and digital forensics for space and defence systems.",
+      "Advanced UAV and drone technologies, and robotics design.",
+      "Aircraft and rocket design technologies, and electric vehicle technologies.",
+    ],
+  },
+  {
+    slug: "nasa-herc",
+    kind: "Competition",
+    title: "6th place globally, NASA HERC 2026",
+    org: "Team MOVIS · NASA Human Exploration Rover Challenge",
+    period: "2026",
+    location: "International",
+    tagline: "Team MOVIS placed sixth in the world at NASA's Human Exploration Rover Challenge.",
+    stack: ["Rover engineering", "Design & testing", "Teamwork"],
+    stats: [["Global rank", "6th"]],
+    summary:
+      "Months of designing, building, testing and troubleshooting with Team MOVIS ended in sixth place globally at NASA HERC 2026, competing against teams from around the world and representing VIT Chennai.",
+    highlights: [
+      "Ranked 6th globally among international teams.",
+      "Led by team captain Mithunvel K.L.",
+    ],
+  },
+  {
+    slug: "rashmi-tours",
+    kind: "Freelance",
+    title: "Digital transformation for a local business",
+    org: "Rashmi Tours & Travels",
+    period: "2026",
+    location: "Chennai, India",
+    tagline: "Brought an established MSME online: website, Google Workspace and leaner day-to-day workflows.",
+    stack: ["Web development", "Google Workspace", "Process design"],
+    links: { live: "https://www.rashmitours.in" },
+    summary:
+      "Instead of another technical side project, I wanted to see how technology could improve a business that already works. The question wasn't how to build something, but what this business actually needs and how technology can make its existing operations better.",
+    highlights: [
+      "Built and launched the business website, rashmitours.in.",
+      "Set up Google Workspace and business services to centralise communication and information.",
+      "Mapped existing processes and streamlined workflows to cut manual effort.",
+      "Connected the digital workflow so information is managed consistently across the business.",
+    ],
+  },
+  {
+    slug: "leadership",
+    kind: "Leadership",
+    title: "Student coordinator & community",
+    org: "VIT Chennai · AI Club · V-NEST",
+    period: "2025 – 2026",
+    location: "Chennai, India",
+    tagline: "Running hackathons, workshops and outreach: from 246-person hackathons to IoT sessions for school students.",
+    stack: ["Event management", "Public speaking", "Teaching"],
+    stats: [["E-Codeathon participants", "246"], ["Agentic 101 turnout", "150+"]],
+    summary:
+      "Alongside coursework and research I organise and teach. These are the events I've coordinated, hosted or taught at.",
+    highlights: [
+      "E-Codeathon 2026 (26–27 Feb): student coordinator with Monish Raja V for an SDG-focused hardware and software hackathon with about 246 students from several colleges.",
+      "Agentic 101, AI Club VIT Chennai: anchored and volunteered at a session on agentic AI and n8n automation with 150+ participants.",
+      "Atal Tinkering Lab boot camp (V-NEST): taught an IoT awareness and training session at Jai Gopal Garodia Govt. Higher Secondary School, Manali, with Sushil Thrambakesh R.",
+      "Entrepreneurship & Innovation as Career Opportunities: coordinated the workshop by Dr. Rajesh Sivaprasam.",
+    ],
+  },
+  {
     slug: "vit-chennai",
     kind: "Education",
     title: "B.Tech, Computer Science & Engineering",
     org: "VIT Chennai",
     period: "2023 – 2027",
     location: "Chennai, India",
-    tagline: "Final-year CSE student. Most of what's on this site started as a side project during term.",
+    tagline: "Final-year CSE student, with three peer-reviewed papers and a published patent along the way.",
     stack: [],
+    stats: [["Winter 2025–26 GPA", "9.31"]],
     summary:
-      "Studying computer science at Vellore Institute of Technology, Chennai. Coursework and projects span operating systems, embedded systems, fog and edge computing, machine learning and full-stack development.",
+      "Studying computer science at Vellore Institute of Technology, Chennai. Coursework and projects span operating systems, embedded systems, fog and edge computing, machine learning and full-stack development. My last major academic semester, with 20+ credits, ended with a 9.31 GPA.",
     highlights: [
-      "Built VITC FFCS Sniper and NutriMess for problems fellow students face every semester.",
       "Three peer-reviewed papers as an undergraduate, in Scientific Reports, IEEE Access and IEEE I5CPS.",
-      "Embedded project with patent work (Smart License Plate).",
+      "Published patent application, filed through VIT Chennai.",
+      "Built VITC FFCS Sniper and NutriMess for problems fellow students face every semester.",
     ],
   },
 ];

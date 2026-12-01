@@ -1,7 +1,7 @@
 // Static site generator for porchezhian.in. No dependencies.
 // Usage: node build.mjs  → writes ./dist (Vercel serves it with cleanUrls).
 import { mkdirSync, writeFileSync, rmSync, cpSync, existsSync } from "node:fs";
-import { site, projects, research, experience } from "./content.mjs";
+import { site, projects, research, experience, updates, certifications } from "./content.mjs";
 
 const OUT = "dist";
 rmSync(OUT, { recursive: true, force: true });
@@ -20,7 +20,7 @@ const ICON = {
 };
 
 // ── layout ──────────────────────────────────────────────────
-function layout({ path, title, description, body, section = "", jsonld = "" }) {
+function layout({ path, title, description, body, section = "", jsonld = "", scripts = "" }) {
   const url = site.domain + (path === "/" ? "" : path);
   const fullTitle = path === "/" ? `${site.name} · ${site.role}` : `${title} · ${site.name}`;
   const nav = [
@@ -85,6 +85,7 @@ ${body}
   </div>
 </footer>
 <script src="/assets/site.js" defer></script>
+${scripts}
 </body>
 </html>`;
 }
@@ -156,49 +157,112 @@ function featuredCard(p, i) {
 </article>`;
 }
 
-function home() {
-  const featured = projects.filter((p) => p.featured);
-  const hubs = [
-    ["/research", "Research", research.length, "Peer-reviewed papers in steganography and databases"],
-    ["/projects", "Projects", projects.length, "Products and tools I've built and shipped"],
-    ["/experience", "Experience", exp.length, "Where I've worked and studied"],
-  ];
+function certSection() {
+  if (!certifications?.length) return "";
+  return `
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head"><h2>Certifications</h2></div>
+    <ul class="certs">${certifications
+      .map(([n, by, y, url]) => `<li class="cert">${url ? `<a href="${url}" target="_blank" rel="noopener">` : "<div>"}
+        <span class="cert-n">${esc(n)}</span><span class="cert-by mono">${esc(by)} · ${esc(y)}</span>
+      ${url ? "</a>" : "</div>"}</li>`)
+      .join("")}</ul>
+  </div>
+</section>`;
+}
+
+// Resolve "projects/aros" → { item, href }
+function resolveRef(ref) {
+  const [base, slug] = ref.split("/");
+  const list = { projects, research, experience: exp }[base] || [];
+  const item = list.find((x) => x.slug === slug);
+  return item ? { item, href: `/${base}/${slug}`, base } : null;
+}
+
+function slide(u, i) {
+  const r = resolveRef(u.ref);
+  if (!r) return "";
+  const p = r.item;
+  const img = p.images?.[0];
+  const stat = p.stats?.[0];
+  const big =
+    r.base === "research" ? p.venueShort : r.base === "experience" ? (stat ? stat[1] : p.org.split(" (")[0].split(" · ")[0]) : stat ? stat[1] : p.title;
+  const small = r.base === "research" ? p.type : stat ? stat[0] : p.domain;
+  const visual = img
+    ? `<div class="sl-vis sl-img"><img src="${img[0]}" alt="${esc(img[1])}" loading="lazy" onerror="this.parentNode.classList.replace('sl-img','sl-art');this.remove()"><span class="sl-big">${esc(p.title)}</span></div>`
+    : `<div class="sl-vis sl-art" style="--h:${(i * 47) % 360}"><span class="sl-small mono">${esc(small || "")}</span><span class="sl-big">${esc(big)}</span></div>`;
+  return `<li class="slide" aria-roledescription="slide" aria-label="${i + 1} of ${updates.length}">
+  <a class="sl" href="${r.href}">
+    ${visual}
+    <span class="sl-body">
+      <span class="sl-meta mono"><span class="sl-kind sl-k-${esc(u.kind.toLowerCase())}">${esc(u.kind)}</span>${esc(u.date)}</span>
+      <span class="sl-t">${esc(p.title)}</span>
+      <span class="sl-d">${esc(u.note || p.tagline)}</span>
+      <span class="sl-go">Read more ${ICON.arrow}</span>
+    </span>
+  </a>
+</li>`;
+}
+
+function hero() {
   const name = site.name.split("").map((c, i) => `<span style="--i:${i}">${c}</span>`).join("");
-  const body = `
-<section class="hero">
-  <div class="wrap">
-    <p class="eyebrow hero-eye"><span class="pulse"></span>Open to opportunities · ${esc(site.location)}</p>
-    <h1 class="hero-name" aria-label="${esc(site.name)}">${name}</h1>
-    <div class="hero-row">
+  const roles = site.roles || [];
+  return `
+<section class="hero" aria-label="Introduction">
+  <canvas class="hero-canvas" id="hero-canvas" aria-hidden="true"></canvas>
+  <div class="hero-scrim" aria-hidden="true"></div>
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <p class="hero-eye mono"><span class="pulse"></span>Open to opportunities · ${esc(site.location)}</p>
+      <h1 class="hero-name" aria-label="${esc(site.name)}">${name}</h1>
+      <p class="hero-is">is a <span class="hero-role-word" id="role-word" data-roles="${esc(JSON.stringify(roles))}">${esc(roles[0] || "")}</span></p>
       <p class="hero-lede">${esc(site.tagline)}</p>
-      <p class="hero-role mono">${esc(site.role)}</p>
+      <div class="hero-cta">
+        <a class="btn btn-pop" href="#latest">See what's new ${ICON.arrow}</a>
+        <a class="btn btn-ghost" href="/research">Read the research ${ICON.arrow}</a>
+      </div>
     </div>
-    ${activityStrip()}
+    <figure class="hero-portrait">
+      <div class="portrait-frame">
+        <img src="/images/porchezhian.jpg" alt="Portrait of ${esc(site.name)}" width="413" height="531" fetchpriority="high" onerror="this.closest('.hero-portrait').classList.add('no-photo')">
+        <span class="portrait-mono" aria-hidden="true">P</span>
+      </div>
+      <figcaption class="mono">${esc(site.role)}</figcaption>
+    </figure>
   </div>
-</section>
+  <div class="wrap hero-foot">
+    <p class="hero-fig mono">Fig. 1: a procedurally generated normal map (fBm Perlin noise, seed <span id="hero-seed">1619</span>), the kind of texture my papers hide data in. Move the cursor to light it.</p>
+    <div class="hero-tools" role="group" aria-label="Texture view">
+      <button type="button" class="chip-btn" id="hero-mode" aria-pressed="false">Show normal map</button>
+      <button type="button" class="chip-btn" id="hero-seed-btn">Reseed</button>
+    </div>
+  </div>
+</section>`;
+}
 
-<section class="sec">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>Selected work</h2>
-      <a class="more" href="/projects">All ${projects.length} projects ${ICON.arrow}</a>
-    </div>
-    <div class="fgrid">${featured.map(featuredCard).join("")}</div>
-  </div>
-</section>
+function home() {
+  const hubs = [
+    ["/research", "Research", research.length, "A patent and papers in Scientific Reports and IEEE"],
+    ["/projects", "Projects", projects.length, "Products and tools I've built and shipped"],
+    ["/experience", "Experience", exp.length, "Internships, client work, competitions and leadership"],
+  ];
+  const body = `
+${hero()}
 
-<section class="sec">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>Publications</h2>
-      <a class="more" href="/research">All research ${ICON.arrow}</a>
+<section class="sec latest" id="latest" aria-roledescription="carousel" aria-label="Latest updates">
+  <div class="wrap sec-head">
+    <h2>Latest</h2>
+    <div class="car-ctrl">
+      <button type="button" class="car-btn" id="car-prev" aria-label="Previous slide">←</button>
+      <button type="button" class="car-btn" id="car-play" aria-label="Pause autoplay" aria-pressed="true">❚❚</button>
+      <button type="button" class="car-btn" id="car-next" aria-label="Next slide">→</button>
     </div>
-    <ol class="pubs">${research.map((r) => `<li><a class="pub" href="/research/${r.slug}">
-      <span class="pub-venue">${esc(r.venueShort)}</span>
-      <span class="pub-t">${esc(r.full)}</span>
-      <span class="pub-m mono">${esc(r.type)} · ${esc(r.published)}</span>
-    </a></li>`).join("")}</ol>
   </div>
+  <div class="car" id="car" tabindex="0">
+    <ol class="car-track">${updates.map(slide).join("")}</ol>
+  </div>
+  <div class="wrap"><div class="car-progress" aria-hidden="true"><span id="car-bar"></span></div></div>
 </section>
 
 ${(() => { const e = exp.find((x) => x.testimonial); return e ? `<section class="sec"><div class="wrap">${testimonial(e.testimonial, { href: `/experience/${e.slug}` })}</div></section>` : ""; })()}
@@ -219,21 +283,29 @@ ${(() => { const e = exp.find((x) => x.testimonial); return e ? `<section class=
         .join("")}
     </ul>
   </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head"><h2>Shipping log</h2><a class="more" href="${site.links.github}" target="_blank" rel="noopener">GitHub ${ICON.arrow}</a></div>
+    ${activityStrip()}
+  </div>
 </section>`;
   const jsonld = `<script type="application/ld+json">${JSON.stringify({
     "@context": "https://schema.org",
     "@type": "Person",
     name: site.name,
     url: site.domain,
+    image: `${site.domain}/images/porchezhian.jpg`,
     email: `mailto:${site.email}`,
     alumniOf: "Vellore Institute of Technology, Chennai",
     sameAs: Object.values(site.links),
   })}</script>`;
-  return layout({ path: "/", title: site.name, description: site.tagline, body, jsonld });
+  return layout({ path: "/", title: site.name, description: site.tagline, body, jsonld, scripts: '<script src="/assets/hero.js" defer></script>' });
 }
 
 // ── hubs ────────────────────────────────────────────────────
-function hub({ path, title, intro, items, row }) {
+function hub({ path, title, intro, items, row, extra = "" }) {
   const body = `
 <section class="phead">
   <div class="wrap">
@@ -246,7 +318,7 @@ function hub({ path, title, intro, items, row }) {
   <div class="wrap">
     <ol class="index">${items.map(row).join("")}</ol>
   </div>
-</section>`;
+</section>${extra}`;
   return layout({ path, title, description: intro, body, section: path });
 }
 
@@ -276,6 +348,7 @@ function detail({ base, label, item: p, list }) {
     ["Type", p.kind],
     ["Area", p.domain || p.area],
     ["Location", p.location],
+    ...(p.facts || []),
   ].filter(([, v]) => v);
   const body = `
 <article>
@@ -291,7 +364,7 @@ function detail({ base, label, item: p, list }) {
 <section class="sec sec-tight">
   <div class="wrap dgrid">
     <aside class="dmeta">
-      ${p.authors ? `<div class="authors"><p class="eyebrow">Authors</p><p>${p.authors.map((a) => (a === p.me ? `<b>${esc(a)}</b>` : esc(a))).join(", ")}</p></div>` : ""}
+      ${p.authors ? `<div class="authors"><p class="eyebrow">${p.authorsLabel || "Authors"}</p><p>${p.authors.map((a) => (a === p.me ? `<b>${esc(a)}</b>` : esc(a))).join(", ")}</p></div>` : ""}
       <dl>${meta.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
       ${p.stats ? `<dl class="stats">${p.stats.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>` : ""}
       ${p.doi ? `<p class="doi mono">DOI <a href="https://doi.org/${p.doi}" target="_blank" rel="noopener">${esc(p.doi)}</a></p>` : ""}
@@ -373,16 +446,17 @@ write("projects.html", hub({
 write("research.html", hub({
   path: "/research",
   title: "Research",
-  intro: "Peer-reviewed papers from my undergraduate research at VIT Chennai: information hiding in procedurally generated 3D textures, and query cost modelling for NoSQL databases.",
+  intro: "A published patent and three peer-reviewed papers from my undergraduate research at VIT Chennai: information hiding in procedurally generated 3D textures, query cost modelling for NoSQL databases, and smart parking.",
   items: research,
   row: indexRow("/research", (p) => `${p.venueShort} · ${p.year}`),
 }));
 write("experience.html", hub({
   path: "/experience",
   title: "Experience",
-  intro: "Where I've worked, studied and led.",
+  intro: "Internships, client work, competitions, leadership and education.",
   items: exp,
-  row: indexRow("/experience", (p) => p.period),
+  row: indexRow("/experience", (p) => `${p.kind} · ${p.period}`),
+  extra: certSection(),
 }));
 
 for (const p of projects) write(`projects/${p.slug}.html`, detail({ base: "/projects", label: "Projects", item: p, list: projects }));
