@@ -349,3 +349,21 @@ h1, h2, h3 { font-family: var(--f-display); font-weight: 700; line-height: 1.05;
 .qmore { margin: 0; display: grid; gap: 14px; border-top: 1px solid var(--line); padding-top: 18px; }
 .qmore dt { font: 0.72rem/1.6 var(--f-mono); text-transform: uppercase; letter-spacing: .06em; color: var(--accent); }
 .qmore dd { margin: 0; color: var(--muted); }
+
+/* ── publications ──────────────────────── */
+.pubs { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.pub {
+  display: flex; flex-direction: column; gap: 14px; height: 100%; padding: clamp(20px, 2.6vw, 28px);
+  border-top: 3px solid var(--accent); background: var(--card); border-radius: 0 0 var(--r) var(--r);
+  text-decoration: none; transition: background .15s;
+}
+.pub:hover { background: var(--paper-2); }
+.pub:hover .pub-t { color: var(--accent); }
+.pub-venue { font: 700 1.35rem/1.1 var(--f-display); letter-spacing: -0.02em; font-style: italic; }
+.pub-t { line-height: 1.4; transition: color .15s; }
+.pub-m { color: var(--muted); margin-top: auto; }
+.authors p { margin: 6px 0 0; line-height: 1.5; }
+.authors b { color: var(--accent); font-weight: 600; }
+.doi { margin: 0; color: var(--muted); overflow-wrap: anywhere; }
+.doi a { color: var(--accent); }
+@media (max-width: 900px) { .pubs { grid-template-columns: minmax(0, 1fr); } }

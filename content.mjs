@@ -13,7 +13,7 @@ export const site = {
   domain: "https://porchezhian.in",
   role: "Builder · CS Engineering, VIT Chennai",
   tagline:
-    "I build full-stack products, AI research tooling and low-level systems, usually all three in the same month.",
+    "I build full-stack products, AI tooling and low-level systems, and publish research on steganography and database systems.",
   location: "Chennai, India",
   email: "mepeppo250@gmail.com",
   links: {
@@ -306,18 +306,13 @@ export const projects = [
       "Lead creation, retrieval and status management with validation, a layered architecture and auto-generated API docs.",
     highlights: [],
   },
-];
-
-// ── RESEARCH ─────────────────────────────────────────────────
-export const research = [
   {
     slug: "smart-license-plate",
     title: "Smart License Plate",
     full: "Embedded vehicle identification",
-    tagline: "ESP32 nodes on the car and the road that exchange encrypted plate data.",
+    tagline: "ESP32 nodes on the car and the road that exchange encrypted plate data. Embedded project with patent work.",
     year: "2026",
-    status: "Patent work",
-    area: "Embedded systems · IoT security",
+    domain: "Embedded systems · IoT security",
     stack: ["ESP32", "Arduino", "Ultrasonic sensing", "Flask", "HTMX", "Cryptography"],
     links: { repo: `${GH}/Smart-License-Plate` },
     summary:
@@ -334,8 +329,7 @@ export const research = [
     full: "Phase 0: instrumentation",
     tagline: "Measure first: a pre-registered benchmark harness before any routing claim is allowed.",
     year: "2026",
-    status: "Ongoing",
-    area: "LLM systems · Evaluation",
+    domain: "LLM systems · Evaluation",
     stack: ["Python", "JSONL logging", "LLM-as-judge", "pytest"],
     links: { repo: `${GH}/Enterprise-AI-Execution-Layer` },
     summary:
@@ -353,8 +347,7 @@ export const research = [
     full: "Congestion sensing for city buses",
     tagline: "Edge nodes on buses, fog stations at stops, a cloud logger behind them.",
     year: "2026",
-    status: "Prototype",
-    area: "Fog computing · IoT",
+    domain: "Fog computing · IoT",
     stack: ["Arduino", "MQTT (Mosquitto)", "Python", "Docker", "SQL"],
     links: { repo: `${GH}/Fog-and-Edge` },
     summary:
@@ -370,8 +363,7 @@ export const research = [
     full: "ML on the Global Terrorism Database",
     tagline: "Anomaly detection, country risk clustering and threat prediction in one analyst console.",
     year: "2026",
-    status: "Complete",
-    area: "Applied ML · Geopolitics",
+    domain: "Applied ML · Geopolitics",
     stack: ["Python", "Streamlit", "scikit-learn", "Jupyter"],
     links: { repo: `${GH}/Global-Terrorism-Defence-Dashboard` },
     summary:
@@ -380,6 +372,90 @@ export const research = [
       "Isolation Forest for anomalous incidents.",
       "K-Means clustering of countries into Critical, High, Medium and Low risk.",
       "Random Forest threat-level classifier and trend-forecast coefficients.",
+    ],
+  },
+];
+
+// ── RESEARCH ─────────────────────────────────────────────────
+// Peer-reviewed publications. `me` marks your name in the author list.
+const DOI = "https://doi.org/";
+export const research = [
+  {
+    slug: "hbre-normal-map-steganography",
+    title: "Half-Bin Relabeling Embedding",
+    full: "Steganography in procedurally generated normal maps via angular half-bin relabeling embedding",
+    tagline: "Hiding encrypted audio inside synthetic 3D textures while staying nearly invisible to ML detectors.",
+    type: "Journal article",
+    venue: "Scientific Reports",
+    venueShort: "Scientific Reports",
+    published: "7 Sep 2026",
+    year: "2026",
+    authors: ["Porchezhian R", "Naman Jain", "L. Mary Shamala"],
+    me: "Porchezhian R",
+    domain: "Steganography · Graphics · Security",
+    links: { paper: `${DOI}10.1038/s41598-026-69716-8` },
+    doi: "10.1038/s41598-026-69716-8",
+    stats: [["ML detection AUC (RF)", "0.106"], ["Capacity, 512² map", "≈22 KB"]],
+    summary:
+      "HBRE hides data in the angular phase of tangent-space normal maps generated from tileable fBm Perlin noise. Because the carrier is synthetic, the encoder controls its statistics completely and there is no cover-source bias from real photographs. Each eligible pixel carries one bit by changing only which angular half-bin it falls in, keeping its offset inside that half, so the distribution stays almost identical to an untouched carrier.",
+    highlights: [
+      "Formalised with a bit-stability proposition and compared against QIM and Angle QIM.",
+      "Payloads protected with AES-256-GCM, PBKDF2-SHA256 key derivation and Reed-Solomon error correction.",
+      "Per-pixel adaptive safety margins guarantee bit-perfect survival through BC5 texture compression.",
+      "Machine-learning detection drops to 0.270 ± 0.089 AUC under gradient-boosted classifiers and 0.106 ± 0.033 under Random Forest, and stays below 0.18 against all domain-agnostic detectors.",
+      "Across 165 automated tests: PSNR 39.4 dB at full capacity (about 22 KB on a 512 × 512 carrier), 1.000 bits per eligible pixel, and bit-perfect recovery for all nine audio formats tested.",
+    ],
+  },
+  {
+    slug: "acmo-nosql-cost-modeling",
+    title: "ACMO",
+    full: "An Adaptive Cost Modeling and Optimization Framework for Schema-Heterogeneous NoSQL Document Databases",
+    tagline: "Estimating MongoDB query cost from document structure alone, with no execution traces and no running database.",
+    type: "Journal article",
+    venue: "IEEE Access, vol. 14, pp. 162489–162508",
+    venueShort: "IEEE Access",
+    published: "2026",
+    year: "2026",
+    authors: ["R. Porchezhian", "Roshini Pininti", "A. Sudha", "G. Suganeshwari"],
+    me: "R. Porchezhian",
+    domain: "Databases · Query optimisation · ML",
+    links: { paper: `${DOI}10.1109/ACCESS.2026.3743962` },
+    doi: "10.1109/ACCESS.2026.3743962",
+    stats: [["Mean MAE", "3,282 ms"], ["Training time", "< 2.7 s"]],
+    summary:
+      "Query cost estimation in schema-heterogeneous document databases is still an open problem: collections with zero structural entropy make classic entropy-based signals useless, and type drift breaks the assumptions of fixed-schema learned models. ACMO estimates query cost on MongoDB-style collections from document structure and field-level statistics only, so it works before a database is even running.",
+    highlights: [
+      "Evaluated against seven baselines (four document-domain models, three learned ensembles) on five real MongoDB Atlas collections of 5,000 to 50,000 documents: nested, flat, schema-drift and mixed.",
+      "Lowest mean MAE of all methods (3,282 ms), ahead of CatBoost (3,491 ms); structural and analytical baselines trail by an order of magnitude.",
+      "Paired significance tests: decisively better than the weaker baselines, and as accurate as the gradient-boosted models at a fraction of their complexity.",
+      "Cost ordering validated against live, indexed MongoDB execution, with significant rank correlation on four of five collections and a root-cause analysis of the fifth.",
+      "Trains in under 2.7 seconds without database connectivity, which suits cold-start and post-migration scenarios.",
+    ],
+  },
+  {
+    slug: "normal-maps-steganographic-carriers",
+    title: "Normal Maps as Steganographic Carriers",
+    full: "Viability of Procedurally Generated Normal Maps as Steganographic Carriers",
+    tagline: "The groundwork study: can a procedural 3D texture safely carry a hidden payload at all?",
+    type: "Conference paper",
+    venue: "IEEE I5CPS 2026, International Conference on Computing, Communication, Control and Cyber-Physical Systems, pp. 1–5",
+    venueShort: "IEEE I5CPS",
+    published: "26 Feb 2026",
+    year: "2026",
+    authors: ["Porchezhian R", "G. Devasena"],
+    me: "Porchezhian R",
+    domain: "Steganography · Graphics · Security",
+    links: { paper: `${DOI}10.1109/I5CPS67958.2026.11452339` },
+    doi: "10.1109/I5CPS67958.2026.11452339",
+    stats: [["Entropy change", "+2.5%"], ["SSIM", "≈0.9998"]],
+    summary:
+      "Normal maps are meaningful graphics assets whose channel statistics differ sharply from photographs and plain noise, which makes them a new and practical class of carrier. This paper tests whether they work for image steganography, and whether embedding that respects their structure beats naive least-significant-bit substitution.",
+    highlights: [
+      "Reproducible prototype: AES-256-GCM encryption with PBKDF2 keys and deterministic normal maps from seeded Perlin/FBM parameters.",
+      "Two strategies compared: naive 2-LSB at 6 bits/pixel, and NM-Aware, which embeds only in the R and G channels at 4 bits/pixel to preserve the blue-channel bias.",
+      "100 carriers (20 seeds × 5 configurations): 100% lossless recovery, PSNR ≈ 46 dB, SSIM ≈ 0.9998.",
+      "Domain-aware embedding cut the Shannon entropy change from +20.2% to +2.5%, an 8× improvement.",
+      "Baseline ML detectors reach AUC 1.0 for all spatial 2-LSB methods, which motivated the adaptive embedding later developed in HBRE.",
     ],
   },
 ];
@@ -434,6 +510,7 @@ export const experience = [
       "Studying computer science at Vellore Institute of Technology, Chennai. Coursework and projects span operating systems, embedded systems, fog and edge computing, machine learning and full-stack development.",
     highlights: [
       "Built VITC FFCS Sniper and NutriMess for problems fellow students face every semester.",
+      "Three peer-reviewed papers as an undergraduate, in Scientific Reports, IEEE Access and IEEE I5CPS.",
       "Embedded project with patent work (Smart License Plate).",
     ],
   },

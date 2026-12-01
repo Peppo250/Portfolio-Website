@@ -96,7 +96,7 @@ const linkRow = (links = {}) =>
     links.live && `<a class="btn btn-live" href="${links.live}" target="_blank" rel="noopener"><span class="pulse"></span>${esc(host(links.live))}${ICON.arrow}</a>`,
     links.repo && `<a class="btn" href="${links.repo}" target="_blank" rel="noopener">${ICON.gh}Source${ICON.arrow}</a>`,
     links.letter && `<a class="btn" href="${links.letter}" target="_blank" rel="noopener">Read the feedback letter (PDF)${ICON.arrow}</a>`,
-    links.paper && `<a class="btn" href="${links.paper}" target="_blank" rel="noopener">Paper${ICON.arrow}</a>`,
+    links.paper && `<a class="btn" href="${links.paper}" target="_blank" rel="noopener">Read the paper${ICON.arrow}</a>`,
   ]
     .filter(Boolean)
     .join("");
@@ -159,7 +159,7 @@ function featuredCard(p, i) {
 function home() {
   const featured = projects.filter((p) => p.featured);
   const hubs = [
-    ["/research", "Research", research.length, "Patents, experiments and applied ML"],
+    ["/research", "Research", research.length, "Peer-reviewed papers in steganography and databases"],
     ["/projects", "Projects", projects.length, "Products and tools I've built and shipped"],
     ["/experience", "Experience", exp.length, "Where I've worked and studied"],
   ];
@@ -184,6 +184,20 @@ function home() {
       <a class="more" href="/projects">All ${projects.length} projects ${ICON.arrow}</a>
     </div>
     <div class="fgrid">${featured.map(featuredCard).join("")}</div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Publications</h2>
+      <a class="more" href="/research">All research ${ICON.arrow}</a>
+    </div>
+    <ol class="pubs">${research.map((r) => `<li><a class="pub" href="/research/${r.slug}">
+      <span class="pub-venue">${esc(r.venueShort)}</span>
+      <span class="pub-t">${esc(r.full)}</span>
+      <span class="pub-m mono">${esc(r.type)} · ${esc(r.published)}</span>
+    </a></li>`).join("")}</ol>
   </div>
 </section>
 
@@ -252,7 +266,10 @@ function detail({ base, label, item: p, list }) {
   const prev = idx > 0 ? list[idx - 1] : null;
   const next = idx < list.length - 1 ? list[idx + 1] : null;
   const meta = [
-    ["Year", p.year],
+    ["Type", p.type],
+    ["Venue", p.venue],
+    ["Published", p.published],
+    ["Year", p.published ? "" : p.year],
     ["Period", p.period],
     ["Organisation", p.org],
     ["Status", p.status],
@@ -274,8 +291,10 @@ function detail({ base, label, item: p, list }) {
 <section class="sec sec-tight">
   <div class="wrap dgrid">
     <aside class="dmeta">
+      ${p.authors ? `<div class="authors"><p class="eyebrow">Authors</p><p>${p.authors.map((a) => (a === p.me ? `<b>${esc(a)}</b>` : esc(a))).join(", ")}</p></div>` : ""}
       <dl>${meta.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
       ${p.stats ? `<dl class="stats">${p.stats.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>` : ""}
+      ${p.doi ? `<p class="doi mono">DOI <a href="https://doi.org/${p.doi}" target="_blank" rel="noopener">${esc(p.doi)}</a></p>` : ""}
       ${p.stack?.length ? `<p class="eyebrow">Stack</p><ul class="chips">${chips(p.stack)}</ul>` : ""}
     </aside>
     <div class="dbody">
@@ -354,9 +373,9 @@ write("projects.html", hub({
 write("research.html", hub({
   path: "/research",
   title: "Research",
-  intro: "Work where the question matters as much as the build: patent work, measurement harnesses, fog computing and applied ML.",
+  intro: "Peer-reviewed papers from my undergraduate research at VIT Chennai: information hiding in procedurally generated 3D textures, and query cost modelling for NoSQL databases.",
   items: research,
-  row: indexRow("/research", (p) => p.status),
+  row: indexRow("/research", (p) => `${p.venueShort} · ${p.year}`),
 }));
 write("experience.html", hub({
   path: "/experience",
