@@ -75,8 +75,21 @@ export const certifications = [
   { slug: "udemy-blender-animation-rigging", title: "Blender Animation & Rigging (8 h)", issuer: "Udemy · GameDev.tv", date: "30 Jun 2024", group: "Courses", pdf: true, verify: "https://ude.my/UC-11ff3fc2-c049-4c3c-9208-4ad10beab639" },
   { slug: "udemy-blender-material-nodes", title: "Blender Material Nodes Master: Procedural 3D Textures (16.5 h)", issuer: "Udemy · GameDev.tv", date: "7 Jun 2024", group: "Courses", pdf: true, verify: "https://ude.my/UC-d3cc76db-e043-45d6-b9a8-e13d99e1703a" },
   { slug: "udemy-complete-blender-creator", title: "Complete Blender Creator: 3D Modelling (13 h)", issuer: "Udemy · GameDev.tv", date: "24 Jul 2023", group: "Courses", pdf: true, verify: "https://ude.my/UC-8557ada7-9aaf-4cee-a588-31d28e311c45" },
-  { slug: "", title: "Data Analytics Fluency Pathway", issuer: "IBM SkillsBuild", date: "Dec 2025", group: "Courses" },
+  { slug: "", title: "Google Cloud Data Analytics Certificate", issuer: "Google Cloud", date: "", group: "Professional" },
+  { slug: "", title: "Data Analytics Professional Pathway: Data Collection and Analysis", issuer: "IBM SkillsBuild · Credly", date: "Dec 2025", group: "Courses" },
 ];
+
+// ── SKILLS (from the résumé; shown on the About page) ───────
+export const skills = [
+  ["Languages", ["Python", "TypeScript", "JavaScript", "Java", "C"]],
+  ["Frameworks", ["React", "Node.js", "Express.js", "FastAPI", "REST APIs"]],
+  ["Databases", ["PostgreSQL", "MySQL", "MongoDB", "SQL", "NoSQL"]],
+  ["AI & GenAI", ["LangChain", "Ollama", "RAG", "LLMs", "ChromaDB", "Qdrant", "Computer vision"]],
+  ["DevOps & cloud", ["Git", "GitHub Actions", "Docker", "Vercel", "AWS", "Linux"]],
+  ["Testing", ["Pytest", "Vitest", "Playwright"]],
+  ["Core CS", ["Operating systems", "Concurrent programming", "Scheduling algorithms", "Data structures", "Object-oriented design"]],
+];
+export const resume = { href: "/resume.pdf", updated: "Nov 2026" };
 
 // ── PROJECTS ─────────────────────────────────────────────────
 // featured: true → shown on the home page (order = order here)
@@ -594,18 +607,20 @@ export const experience = [
     kind: "Internship",
     title: "GTM Engineer Intern",
     org: "AdSmash AI (Smash Labs Pvt. Ltd.)",
-    period: "Sep 2026 – Dec 2026",
-    location: "Remote",
-    tagline: "Research, SEO strategy and an AI content pipeline for AdSmash's go-to-market team.",
-    stack: ["GTM engineering", "SEO strategy", "AI content pipelines", "Automation", "Product research"],
+    period: "29 Sep 2026 – Dec 2026",
+    location: "Bengaluru (remote)",
+    tagline: "Rebuilt the website, shipped an AWS content pipeline that's becoming its own SaaS product, and launched AI features in days.",
+    stack: ["AWS", "ETLT pipelines", "TypeScript", "AI content generation", "SEO strategy", "Automation"],
     links: { letter: "/docs/adsmash-internship-feedback.pdf" },
     summary:
       "Joined Smash Labs, the company behind AdSmash, to work on the engineering side of go-to-market: treating customer acquisition as a technical and data problem, with APIs, automation, data pipelines, experiments and AI-assisted workflows. In practice that meant researching and shaping product ideas for the content engine, putting together the SEO strategy, and improving the pipeline that turns stories into published content. I owned projects end to end, from research to shipped work.",
+    stats: [["Blog build time", "< 20 min"], ["Prompt library, idea to prod", "2 days"]],
     highlights: [
-      "Researched and proposed product ideas for the content engine that the team used as its direction.",
-      "Wrote the SEO strategy for AdSmash's content.",
-      "Kept improving the content pipeline on my own initiative, without being asked.",
-      "Took projects from start to finish with little handholding.",
+      "Rebuilt the company website and created a procedural blog pipeline in my first week; blog builds run in under 20 minutes.",
+      "Orchestrated an ETLT pipeline on AWS that automates end-to-end content creation from trending industry news, with zero downtime since its first-week stabilisation. It is now being developed into a standalone B2B SaaS product.",
+      "Launched an AI prompt library with authenticated CRUD in two days, from idea to production.",
+      "Shipped an in-app feature for recreating trending internet content with AI, with media hosted on AWS.",
+      "Researched product ideas for the content engine and wrote the SEO strategy the team now works from.",
     ],
     testimonial: {
       quote:
@@ -634,8 +649,7 @@ export const experience = [
     summary:
       "Selected for and completed the Def-Space Summer Internship 2026 at BSERC, building generative AI and machine-learning skills across defence and aerospace technology domains. The programme is deliberately multidisciplinary, because modern aerospace and defence systems combine AI, software, electronics, mechanical systems, robotics, communications and cybersecurity.",
     highlights: [
-      "Shipped a 9-module AI threat intelligence dashboard in Streamlit on the Global Terrorism Database: a Random Forest threat-level classifier, K-Means country-risk clustering into four tiers, and Isolation Forest anomaly detection.",
-      "Generative AI, and AI-based military intelligence and threat analysis.",
+      "Shipped a 9-module AI threat intelligence dashboard in Streamlit on the Global Terrorism Database: a Random Forest threat-level classifier, K-Means country-risk clustering into four tiers, and Isolation Forest anomaly detection.",      "Generative AI, and AI-based military intelligence and threat analysis.",
       "Cybersecurity and digital forensics for space, defence, UAV and AI ecosystems.",
       "Advanced drone technology, aircraft and rocketry design, robotics, and EV charging infrastructure.",
     ],
@@ -710,7 +724,8 @@ export const experience = [
     location: "Chennai, India",
     tagline: "Final-year CSE student, with three peer-reviewed papers and a published patent along the way.",
     stack: [],
-    stats: [["Winter 2025–26 GPA", "9.31"]],
+    stats: [["CGPA", "8.69"], ["Winter 2025–26 GPA", "9.31"]],
+    facts: [["Degree", "B.Tech CSE (Core)"], ["School", "Sri Vignesh Vidyalaya, Trichy (2023), 85.2%"]],
     summary:
       "Studying computer science at Vellore Institute of Technology, Chennai. Coursework and projects span operating systems, embedded systems, fog and edge computing, machine learning and full-stack development. My last major academic semester, with 20+ credits, ended with a 9.31 GPA.",
     highlights: [

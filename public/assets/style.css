@@ -519,3 +519,34 @@ button.cert-card:hover .cert-thumb img { transform: scale(1.04); }
 .viewer-m { margin: 4px 0 0; color: var(--muted); }
 .viewer img { width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--line); background: #fff; }
 .viewer-links { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* ── resume + about ────────────────────── */
+.cv-pill {
+  display: inline-flex; align-items: center; height: 38px; padding: 0 14px; border-radius: 999px; text-decoration: none;
+  font-weight: 600; font-size: 0.9rem; background: var(--pop); color: var(--pop-ink); border: 1px solid var(--pop);
+}
+.cv-pill:hover { border-color: var(--ink); }
+.cv-ext { font: 500 0.7rem var(--f-mono); opacity: .7; margin-left: 4px; }
+.portrait-frame img { object-position: center bottom; filter: drop-shadow(0 8px 18px rgba(0, 0, 0, .18)); }
+.about { display: grid; gap: 28px; }
+.about-grid { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: 28px; align-items: start; }
+.cv-card {
+  display: flex; flex-direction: column; gap: 8px; padding: 22px; border-radius: var(--r); text-decoration: none;
+  background: var(--pop); color: var(--pop-ink); border: 1px solid var(--pop); transition: transform .2s cubic-bezier(.2,.8,.2,1);
+}
+.cv-card:hover { transform: translateY(-3px); }
+.cv-card .eyebrow, .cv-card .sl-go { color: var(--pop-ink); }
+.cv-card-t { font: 800 1.6rem/1.1 var(--f-display); letter-spacing: -0.03em; }
+.cv-card-d { opacity: .8; }
+.skills h2 { font-size: 1.5rem; margin-bottom: 14px; }
+.skills dl { margin: 0; display: grid; gap: 0; }
+.skills dl > div { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); align-items: baseline; }
+.skills dt { font: 0.72rem/1.8 var(--f-mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.skills dd { margin: 0; }
+.skills .chips { margin: 0; }
+@media (max-width: 720px) {
+  .about-grid { grid-template-columns: minmax(0, 1fr); }
+  .skills dl > div { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .cv-ext { display: none; }
+  .cv-pill { padding: 0 12px; }
+}

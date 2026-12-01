@@ -1,7 +1,7 @@
 // Static site generator for porchezhian.in. No dependencies.
 // Usage: node build.mjs  → writes ./dist (Vercel serves it with cleanUrls).
 import { mkdirSync, writeFileSync, rmSync, cpSync, existsSync } from "node:fs";
-import { site, projects, research, experience, updates, certifications } from "./content.mjs";
+import { site, projects, research, experience, updates, certifications, skills, resume } from "./content.mjs";
 
 const OUT = "dist";
 rmSync(OUT, { recursive: true, force: true });
@@ -62,6 +62,7 @@ ${jsonld}
     <a class="mark" href="/" aria-label="${esc(site.name)}, home"><span class="mark-p">P</span><span class="mark-dot"></span></a>
     <nav class="nav" id="nav">${nav}</nav>
     <div class="top-tools">
+      <a class="cv-pill" href="${resume.href}" target="_blank" rel="noopener">Résumé<span class="cv-ext"> PDF</span></a>
       <button class="tbtn" id="theme" type="button" aria-label="Toggle colour theme"><span class="sun"></span></button>
       <button class="tbtn menu" id="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span></button>
     </div>
@@ -80,6 +81,7 @@ ${body}
       <li><a href="${site.links.github}" rel="me noopener" target="_blank">GitHub</a></li>
       <li><a href="${site.links.linkedin}" rel="me noopener" target="_blank">LinkedIn</a></li>
       <li><a href="${site.links.x}" rel="me noopener" target="_blank">X</a></li>
+      <li><a href="${resume.href}" target="_blank" rel="noopener">Résumé</a></li>
     </ul>
     <p class="foot-meta mono">© ${new Date().getFullYear()} ${esc(site.name)} · ${esc(site.location)} · porchezhian.in</p>
   </div>
@@ -162,9 +164,9 @@ function certCard(c) {
   const img = c.slug ? `/certificates/${c.slug}-thumb.jpg` : "";
   const full = c.slug ? `/certificates/${c.slug}.jpg` : "";
   const orig = c.slug && c.pdf ? `/certificates/${c.slug}.pdf` : "";
-  const body = `<span class="cert-body"><span class="cert-n">${esc(c.title)}</span><span class="cert-by mono">${esc(c.issuer)} · ${esc(c.date)}</span></span>`;
+  const body = `<span class="cert-body"><span class="cert-n">${esc(c.title)}</span><span class="cert-by mono">${esc([c.issuer, c.date].filter(Boolean).join(" · "))}</span></span>`;
   if (!img) return `<li class="cert cert-noimg"><div class="cert-card">${body}</div></li>`;
-  return `<li class="cert"><button type="button" class="cert-card" data-cert-full="${full}" data-cert-pdf="${orig}" data-cert-verify="${c.verify || ""}" data-cert-title="${esc(c.title)}" data-cert-meta="${esc(c.issuer)} · ${esc(c.date)}">
+  return `<li class="cert"><button type="button" class="cert-card" data-cert-full="${full}" data-cert-pdf="${orig}" data-cert-verify="${c.verify || ""}" data-cert-title="${esc(c.title)}" data-cert-meta="${esc([c.issuer, c.date].filter(Boolean).join(" · "))}">
     <span class="cert-thumb"><img src="${img}" alt="${esc(c.title)} certificate" loading="lazy" width="640" height="460"></span>
     ${body}
   </button></li>`;
@@ -246,11 +248,12 @@ function hero() {
       <div class="hero-cta">
         <a class="btn btn-pop" href="#latest">See what's new ${ICON.arrow}</a>
         <a class="btn btn-ghost" href="/research">Read the research ${ICON.arrow}</a>
+        <a class="btn btn-ghost" href="${resume.href}" target="_blank" rel="noopener">Résumé (PDF) ${ICON.arrow}</a>
       </div>
     </div>
     <figure class="hero-portrait">
       <div class="portrait-frame">
-        <img src="/images/porchezhian.jpg" alt="Portrait of ${esc(site.name)}" width="413" height="531" fetchpriority="high" onerror="this.closest('.hero-portrait').classList.add('no-photo')">
+        <img src="/images/porchezhian.png" alt="Portrait of ${esc(site.name)}" width="413" height="531" fetchpriority="high" onerror="this.closest('.hero-portrait').classList.add('no-photo')">
         <span class="portrait-mono" aria-hidden="true">P</span>
       </div>
       <figcaption class="mono">${esc(site.role)}</figcaption>
@@ -321,7 +324,7 @@ ${(() => { const e = exp.find((x) => x.testimonial); return e ? `<section class=
     "@type": "Person",
     name: site.name,
     url: site.domain,
-    image: `${site.domain}/images/porchezhian.jpg`,
+    image: `${site.domain}/images/porchezhian.png`,
     email: `mailto:${site.email}`,
     alumniOf: "Vellore Institute of Technology, Chennai",
     sameAs: Object.values(site.links),
@@ -436,6 +439,18 @@ function about() {
 <section class="sec sec-tight">
   <div class="wrap about">
     <!-- TODO(Porchezhian): write your story here. Suggested blocks below. -->
+    <div class="about-grid">
+      <a class="cv-card" href="${resume.href}" target="_blank" rel="noopener">
+        <span class="eyebrow">Résumé · updated ${esc(resume.updated)}</span>
+        <span class="cv-card-t">Software Development Engineer</span>
+        <span class="cv-card-d">B.Tech CSE (final year), VIT Chennai · two pages, PDF</span>
+        <span class="sl-go">Open résumé ${ICON.arrow}</span>
+      </a>
+      <div class="skills">
+        <h2>Skills</h2>
+        <dl>${skills.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd><ul class="chips">${chips(v)}</ul></dd></div>`).join("")}</dl>
+      </div>
+    </div>
     <div class="soon">
       <p class="eyebrow">Being written</p>
       <p>The longer version of this page is on its way: how I got into building things, what I'm learning now and what I want to work on next.</p>
