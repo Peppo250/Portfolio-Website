@@ -10,6 +10,15 @@ const RAW = "https://raw.githubusercontent.com/Peppo250";
 
 export const site = {
   name: "Porchezhian",
+  fullName: "Porchezhian Ramkumar",
+  seoName: "Porchezhian R",
+  altNames: ["Porchezhian R", "R. Porchezhian", "Porchezhian", "Peppo"],
+  headline: "Software Engineer & Published Researcher",
+  description:
+    "Porchezhian R (Porchezhian Ramkumar) is a software engineer and published researcher at VIT Chennai: AI systems, full-stack products, papers in Scientific Reports and IEEE, and a patent.",
+  // Paste the content value from Google Search Console's "HTML tag" method here.
+  googleVerification: "",
+  knowsAbout: ["Software engineering", "Full-stack development", "Retrieval-augmented generation", "Large language models", "Steganography", "NoSQL databases", "Query optimisation", "Embedded systems", "Real-time operating systems", "Machine learning", "GTM engineering"],
   domain: "https://porchezhian.in",
   role: "Final-year CSE · VIT Chennai",
   tagline:
@@ -21,6 +30,7 @@ export const site = {
   links: {
     github: GH,
     linkedin: "https://www.linkedin.com/in/porchezhian/",
+    researchgate: "https://www.researchgate.net/profile/Porchezhian-Ramkumar",
     x: "https://x.com/me_peppo",
   },
   // GitHub activity strip on the home page: one dot per repo, by month started/updated.

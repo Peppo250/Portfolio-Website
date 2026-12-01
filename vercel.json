@@ -5,10 +5,35 @@
   "outputDirectory": "dist",
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "www.porchezhian.in" }],
+      "destination": "https://porchezhian.in/:path*",
+      "permanent": true
+    },
+    { "source": "/index", "destination": "/", "permanent": true },
+    { "source": "/resume", "destination": "/resume.pdf", "permanent": false },
+    { "source": "/cv", "destination": "/resume.pdf", "permanent": false },
+    { "source": "/papers", "destination": "/research", "permanent": true },
+    { "source": "/publications", "destination": "/research", "permanent": true },
+    { "source": "/certificates", "destination": "/experience#certificates", "permanent": true }
+  ],
   "headers": [
     {
       "source": "/assets/(.*)",
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=3600, must-revalidate" }]
+    },
+    {
+      "source": "/(certificates|images)/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+      ]
     }
   ]
 }

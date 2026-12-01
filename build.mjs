@@ -20,9 +20,14 @@ const ICON = {
 };
 
 // ── layout ──────────────────────────────────────────────────
-function layout({ path, title, description, body, section = "", jsonld = "", scripts = "" }) {
-  const url = site.domain + (path === "/" ? "" : path);
-  const fullTitle = path === "/" ? `${site.name} · ${site.role}` : `${title} · ${site.name}`;
+function layout({ path, title, description, body, section = "", jsonld = "", scripts = "", seoTitle = "", noindex = false, crumbs = null, ogType = "website" }) {
+  const url = site.domain + (path === "/" ? "/" : path);
+  const fullTitle = seoTitle || (path === "/" ? `${site.seoName} · ${site.headline}` : `${title} · ${site.seoName}`);
+  const desc = clip(description, 158);
+  const ogImage = `${site.domain}/og.png`;
+  // Breadcrumbs for every inner page (Home › Section › Page)
+  const trail = crumbs || (path === "/" || noindex ? [] : [["Home", "/"], ...(section && section !== path ? [[section.slice(1).replace(/^./, (c) => c.toUpperCase()), section]] : []), [title, path]]);
+  const crumbLd = trail.length > 1 ? ld({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: trail.map(([n, p], i) => ({ "@type": "ListItem", position: i + 1, name: n, item: site.domain + (p === "/" ? "/" : p) })) }) : "";
   const nav = [
     ["/research", "Research"],
     ["/projects", "Projects"],
@@ -31,29 +36,46 @@ function layout({ path, title, description, body, section = "", jsonld = "", scr
   ]
     .map(([h, l]) => `<a href="${h}"${section === h ? ' aria-current="page"' : ""}>${l}</a>`)
     .join("");
-  pages.push(path);
+  if (!noindex) pages.push(path);
   return `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(fullTitle)}</title>
-<meta name="description" content="${esc(description)}">
-<link rel="canonical" href="${url}">
-<meta property="og:type" content="website">
+<meta name="description" content="${esc(desc)}">
+<meta name="author" content="${esc(site.fullName)}">
+${noindex ? '<meta name="robots" content="noindex, follow">' : '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">'}
+${noindex ? "" : `<link rel="canonical" href="${url}">`}
+${site.googleVerification ? `<meta name="google-site-verification" content="${esc(site.googleVerification)}">` : ""}
+<meta property="og:site_name" content="${esc(site.seoName)}">
+<meta property="og:locale" content="en_IN">
+<meta property="og:type" content="${ogType}">
 <meta property="og:title" content="${esc(fullTitle)}">
-<meta property="og:description" content="${esc(description)}">
+<meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${url}">
-<meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#EEF0F4" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0C0D14" media="(prefers-color-scheme: dark)">
+<meta property="og:image" content="${ogImage}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${esc(site.seoName)}: ${esc(site.headline)}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@me_peppo">
+<meta name="twitter:title" content="${esc(fullTitle)}">
+<meta name="twitter:description" content="${esc(desc)}">
+<meta name="twitter:image" content="${ogImage}">
+<meta name="theme-color" content="#F3F4EE" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B0C09" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+${Object.values(site.links).map((h) => `<link rel="me" href="${h}">`).join("\n")}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="/assets/style.css">
 <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 ${jsonld}
+${crumbLd}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -80,6 +102,7 @@ ${body}
     <ul class="foot-links">
       <li><a href="${site.links.github}" rel="me noopener" target="_blank">GitHub</a></li>
       <li><a href="${site.links.linkedin}" rel="me noopener" target="_blank">LinkedIn</a></li>
+      <li><a href="${site.links.researchgate}" rel="me noopener" target="_blank">ResearchGate</a></li>
       <li><a href="${site.links.x}" rel="me noopener" target="_blank">X</a></li>
       <li><a href="${resume.href}" target="_blank" rel="noopener">Résumé</a></li>
     </ul>
@@ -91,6 +114,12 @@ ${scripts}
 </body>
 </html>`;
 }
+
+const clip = (t = "", n = 158) => { t = String(t).replace(/\s+/g, " ").trim(); return t.length <= n ? t : t.slice(0, t.lastIndexOf(" ", n - 1)).replace(/[,;:.\s]+$/, "") + "…"; };
+const ld = (o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, "\\u003c")}</script>`;
+const isoD = (d) => { const t = new Date(d); return isNaN(t) ? d : new Date(t.getTime() - t.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); };
+const PERSON_ID = `${site.domain}/#person`;
+const abs = (u) => (u && u.startsWith("/") ? site.domain + u : u);
 
 const chips = (arr, cls = "chip") => (arr || []).map((s) => `<li class="${cls}">${esc(s)}</li>`).join("");
 
@@ -133,7 +162,8 @@ function activityStrip() {
       const dots = repos
         .map((r) => `<a class="dot" href="${site.links.github}/${r}" target="_blank" rel="noopener" aria-label="${esc(r)}" data-tip="${esc(r)}"></a>`)
         .join("");
-      const label = k.endsWith("-01") || k === months[0] ? `${short(k)} ’${k.slice(2, 4)}` : short(k)[0];
+      const long = k.endsWith("-01") || k === months[0];
+      const label = long ? `<span class="m-long">${short(k)} ’${k.slice(2, 4)}</span><span class="m-short">${short(k)[0]}</span>` : short(k)[0];
       return `<div class="col${repos.length ? "" : " empty"}"><div class="dots">${dots}</div><span class="mlab mono">${label}</span></div>`;
     })
     .join("");
@@ -319,21 +349,37 @@ ${(() => { const e = exp.find((x) => x.testimonial); return e ? `<section class=
     ${activityStrip()}
   </div>
 </section>`;
-  const jsonld = `<script type="application/ld+json">${JSON.stringify({
+  const jsonld = ld({
     "@context": "https://schema.org",
-    "@type": "Person",
-    name: site.name,
-    url: site.domain,
-    image: `${site.domain}/images/porchezhian.png`,
-    email: `mailto:${site.email}`,
-    alumniOf: "Vellore Institute of Technology, Chennai",
-    sameAs: Object.values(site.links),
-  })}</script>`;
-  return layout({ path: "/", title: site.name, description: site.tagline, body, jsonld, scripts: '<script src="/assets/hero.js" defer></script>' });
+    "@graph": [
+      {
+        "@type": "WebSite", "@id": `${site.domain}/#website`, url: site.domain + "/", name: site.seoName,
+        description: site.tagline, inLanguage: "en", publisher: { "@id": PERSON_ID },
+      },
+      {
+        "@type": "ProfilePage", "@id": `${site.domain}/#profile`, url: site.domain + "/", name: `${site.seoName} · ${site.headline}`,
+        mainEntity: { "@id": PERSON_ID }, isPartOf: { "@id": `${site.domain}/#website` },
+      },
+      {
+        "@type": "Person", "@id": PERSON_ID, name: site.fullName, alternateName: site.altNames,
+        givenName: "Porchezhian", familyName: "Ramkumar", url: site.domain + "/",
+        image: `${site.domain}/images/porchezhian.png`, email: `mailto:${site.email}`,
+        jobTitle: "Software Development Engineer", description: site.tagline,
+        address: { "@type": "PostalAddress", addressLocality: "Chennai", addressRegion: "Tamil Nadu", addressCountry: "IN" },
+        alumniOf: { "@type": "CollegeOrUniversity", name: "Vellore Institute of Technology, Chennai", url: "https://chennai.vit.ac.in/" },
+        worksFor: { "@type": "Organization", name: "AdSmash (Smash Labs Pvt. Ltd.)", url: "https://adsmash.ai" },
+        knowsAbout: site.knowsAbout,
+        award: ["6th place globally, NASA Human Exploration Rover Challenge 2026"],
+        hasCredential: certifications.filter((c) => c.group === "Professional").map((c) => ({ "@type": "EducationalOccupationalCredential", name: c.title, recognizedBy: { "@type": "Organization", name: c.issuer.split(" · ")[0] } })),
+        sameAs: Object.values(site.links),
+      },
+    ],
+  });
+  return layout({ path: "/", title: site.name, description: site.description, body, jsonld, scripts: '<script src="/assets/hero.js" defer></script>' });
 }
 
 // ── hubs ────────────────────────────────────────────────────
-function hub({ path, title, intro, items, row, extra = "" }) {
+function hub({ path, title, intro, items, row, extra = "", seoTitle = "", description = "" }) {
   const body = `
 <section class="phead">
   <div class="wrap">
@@ -347,7 +393,12 @@ function hub({ path, title, intro, items, row, extra = "" }) {
     <ol class="index">${items.map(row).join("")}</ol>
   </div>
 </section>${extra}`;
-  return layout({ path, title, description: intro, body, section: path });
+  const jsonld = ld({
+    "@context": "https://schema.org", "@type": "CollectionPage", name: seoTitle || title, url: site.domain + path,
+    description: description || intro, isPartOf: { "@id": `${site.domain}/#website` }, about: { "@id": PERSON_ID },
+    mainEntity: { "@type": "ItemList", numberOfItems: items.length, itemListElement: items.map((p, i) => ({ "@type": "ListItem", position: i + 1, url: `${site.domain}${path}/${p.slug}`, name: p.title })) },
+  });
+  return layout({ path, title, description: description || intro, body, section: path, jsonld, seoTitle, crumbs: [["Home", "/"], [title, path]] });
 }
 
 const indexRow = (base, meta) => (p) => `<li><a class="irow" href="${base}/${p.slug}">
@@ -423,7 +474,28 @@ ${
     : ""
 }
 </article>`;
-  return layout({ path: `${base}/${p.slug}`, title: p.title, description: p.tagline, body, section: base });
+  const kindLd =
+    base === "/research"
+      ? p.type === "Patent application"
+        ? { "@type": "CreativeWork", additionalType: "https://schema.org/Patent", name: p.full, identifier: "IN " + (p.facts?.find(([k]) => k === "Application no.")?.[1] || ""), datePublished: "2026-09-04", publisher: { "@type": "Organization", name: "Indian Patent Office" } }
+        : { "@type": "ScholarlyArticle", headline: p.full, name: p.full, datePublished: isoD(p.published), isPartOf: { "@type": "Periodical", name: p.venueShort }, sameAs: p.links?.paper, identifier: p.doi ? { "@type": "PropertyValue", propertyID: "DOI", value: p.doi } : undefined }
+      : base === "/projects"
+        ? { "@type": p.links?.repo ? "SoftwareSourceCode" : "CreativeWork", name: p.title, alternativeName: p.full, codeRepository: p.links?.repo, url: p.links?.live || undefined, programmingLanguage: p.stack?.slice(0, 4), dateCreated: p.year }
+        : { "@type": "WebPage", name: `${p.title}, ${p.org}` };
+  const detailLd = ld({
+    "@context": "https://schema.org",
+    ...kindLd,
+    description: p.summary,
+    author: base === "/experience" ? undefined : (p.authors || ["Porchezhian R"]).map((a) => (a === p.me || a === "Porchezhian R" ? { "@id": PERSON_ID, "@type": "Person", name: site.fullName } : { "@type": "Person", name: a })),
+    image: p.images?.[0]?.[0],
+    mainEntityOfPage: site.domain + `${base}/${p.slug}`,
+  });
+  const label2 = base === "/research" ? (p.venueShort ? `${p.venueShort}` : "Research") : base === "/projects" ? p.domain?.split(" · ")[0] : p.org?.split(" (")[0];
+  return layout({
+    path: `${base}/${p.slug}`, title: p.title, section: base, body, jsonld: detailLd, ogType: "article",
+    seoTitle: `${p.title}${label2 ? ` (${label2})` : ""} · ${site.seoName}`,
+    description: `${p.tagline} ${p.summary}`,
+  });
 }
 
 // ── about (placeholder until written) ───────────────────────
@@ -458,12 +530,12 @@ function about() {
     </div>
   </div>
 </section>`;
-  return layout({ path: "/about", title: "About", description: `About ${site.name}.`, body, section: "/about" });
+  return layout({ path: "/about", title: "About", seoTitle: "About Porchezhian R: Skills, Résumé & Background", description: `About Porchezhian R (Porchezhian Ramkumar), final-year CSE student at VIT Chennai: skills across Python, TypeScript, React, FastAPI, RAG and AWS, plus résumé and background.`, body, section: "/about", jsonld: ld({ "@context": "https://schema.org", "@type": "AboutPage", url: site.domain + "/about", mainEntity: { "@id": PERSON_ID } }) });
 }
 
 function notFound() {
   const body = `<section class="phead nf"><div class="wrap"><p class="eyebrow mono">404</p><h1>Nothing here.</h1><p class="phead-lede">That page doesn't exist, or it moved. <a href="/">Go home</a> or browse <a href="/projects">projects</a>.</p></div></section>`;
-  return layout({ path: "/404", title: "Not found", description: "Page not found.", body });
+  return layout({ path: "/404", title: "Not found", description: "Page not found.", body, noindex: true });
 }
 
 // ── write ───────────────────────────────────────────────────
@@ -480,6 +552,8 @@ write("404.html", notFound());
 write("projects.html", hub({
   path: "/projects",
   title: "Projects",
+  seoTitle: "Projects: AI, Full-Stack & Systems Engineering · Porchezhian R",
+  description: `${projects.length} projects by Porchezhian R: AI research agents, offline-first web apps, ML + operations research, an RTOS emulator in C, browser extensions and more, with live demos and source.`,
   intro: "Products, tools and experiments. Live ones run on porchezhian.in subdomains or Vercel; the source for every one is on GitHub.",
   items: projects,
   row: indexRow("/projects", (p) => p.year),
@@ -487,6 +561,8 @@ write("projects.html", hub({
 write("research.html", hub({
   path: "/research",
   title: "Research",
+  seoTitle: "Research: Publications & Patent · Porchezhian R",
+  description: "Peer-reviewed research by Porchezhian R (VIT Chennai): steganography in procedural normal maps (Scientific Reports, IEEE I5CPS), NoSQL query cost modelling (IEEE Access) and a smart-parking patent.",
   intro: "A published patent and three peer-reviewed papers from my undergraduate research at VIT Chennai: information hiding in procedurally generated 3D textures, query cost modelling for NoSQL databases, and smart parking.",
   items: research,
   row: indexRow("/research", (p) => `${p.venueShort} · ${p.year}`),
@@ -494,6 +570,8 @@ write("research.html", hub({
 write("experience.html", hub({
   path: "/experience",
   title: "Experience",
+  seoTitle: "Experience & Certificates · Porchezhian R",
+  description: "Porchezhian R's internships (AdSmash GTM engineering, BSERC Def-Space, Rashmi Tours), NASA HERC 2026 6th place, leadership, education at VIT Chennai and certificates.",
   intro: "Internships, client work, competitions, leadership and education.",
   items: exp,
   row: indexRow("/experience", (p) => `${p.kind} · ${p.period}`),
@@ -505,10 +583,15 @@ for (const p of research) write(`research/${p.slug}.html`, detail({ base: "/rese
 for (const p of exp) write(`experience/${p.slug}.html`, detail({ base: "/experience", label: "Experience", item: p, list: exp }));
 
 const today = new Date().toISOString().slice(0, 10);
+const prio = (p) => (p === "/" ? "1.0" : ["/research", "/projects", "/experience"].includes(p) ? "0.9" : p === "/about" ? "0.8" : "0.7");
+const freq = (p) => (p === "/" ? "weekly" : ["/research", "/projects", "/experience"].includes(p) ? "weekly" : "monthly");
 write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${pages.filter((p) => p !== "/404").map((p) => `  <url><loc>${site.domain}${p === "/" ? "/" : p}</loc><lastmod>${today}</lastmod></url>`).join("\n")}
-</urlset>`);
-write("robots.txt", `User-agent: *\nAllow: /\nSitemap: ${site.domain}/sitemap.xml\n`);
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+${pages
+  .map((p) => `  <url><loc>${site.domain}${p === "/" ? "/" : p}</loc><lastmod>${today}</lastmod><changefreq>${freq(p)}</changefreq><priority>${prio(p)}</priority>${p === "/" ? `<image:image><image:loc>${site.domain}/images/porchezhian.png</image:loc></image:image>` : ""}</url>`)
+  .join("\n")}
+</urlset>
+`);
+write("robots.txt", `User-agent: *\nAllow: /\nDisallow: /404\n\nSitemap: ${site.domain}/sitemap.xml\n`);
 
 console.log(`Built ${pages.length} pages → ${OUT}/`);

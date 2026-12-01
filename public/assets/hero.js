@@ -92,7 +92,8 @@ void main(){
         draw();
       };
 
-      const SCALE = 0.6; // render below native res; the texture is soft anyway
+      // Render below native res (the texture is soft anyway); lower still on phones.
+      const SCALE = matchMedia("(max-width: 720px)").matches ? 0.38 : 0.6;
       const resize = () => {
         const r = canvas.getBoundingClientRect();
         const dpr = Math.min(devicePixelRatio || 1, 2) * SCALE;
