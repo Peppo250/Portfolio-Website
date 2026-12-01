@@ -24,7 +24,7 @@ export const site = {
   tagline:
     "I build AI systems, full-stack products and low-level software, and publish research on steganography and database systems.",
   // Words that cycle in the hero ("Porchezhian is a …").
-  roles: ["published researcher", "GTM engineer", "systems builder", "patent co-inventor", "full-stack developer"],
+  roles: ["published researcher", "systems builder", "patent co-inventor", "full-stack developer"],
   location: "Chennai, India",
   email: "mepeppo250@gmail.com",
   links: {
@@ -56,18 +56,18 @@ export const site = {
 // "research/<slug>" or "experience/<slug>". `kind` and `date` are
 // the labels shown on the slide; `note` overrides the entry's tagline.
 export const updates = [
-  { kind: "Internship", date: "Dec 2026", ref: "experience/adsmash", note: "Wrapped up GTM engineering at AdSmash: research, SEO strategy and the AI content pipeline." },
-  { kind: "Publication", date: "Sep 2026", ref: "research/hbre-normal-map-steganography", note: "Published in Scientific Reports (Nature Portfolio): hiding audio in procedural normal maps." },
-  { kind: "Patent", date: "Sep 2026", ref: "research/vehicle-occupancy-patent", note: "Patent application published by the Indian Patent Office: detecting and authenticating vehicles in parking premises." },
-  { kind: "Internship", date: "Aug 2026", ref: "experience/bserc", note: "Completed the 120-hour Def-Space Summer Internship at BSERC and shipped an AI threat-intelligence dashboard." },
-  { kind: "Internship", date: "Jul 2026", ref: "experience/rashmi-tours", note: "Web development internship: took a local travel business online, with SEO and Search Console." },
-  { kind: "Competition", date: "Apr 2026", ref: "experience/nasa-herc", note: "Team MOVIS placed 6th globally at NASA HERC 2026 in Huntsville, with the fastest first excursion." },
-  { kind: "Project", date: "2026", ref: "projects/aros" },
-  { kind: "Project", date: "2026", ref: "projects/lpg-catering-intelligence" },
-  { kind: "Project", date: "2026", ref: "projects/tudari" },
-  { kind: "Project", date: "2026", ref: "projects/rtos-emulator" },
-  { kind: "Publication", date: "Feb 2026", ref: "research/normal-maps-steganographic-carriers", note: "First paper, presented at I5CPS 2026 at NIT Puducherry and published on IEEE Xplore." },
-  { kind: "Publication", date: "Jan 2026", ref: "research/acmo-nosql-cost-modeling", note: "Published in IEEE Access (open access): query cost modelling for schema-heterogeneous NoSQL databases." },
+  { kind: "Internship", date: "Dec 2026", ref: "experience/adsmash", headline: "AdSmash internship, wrapped", label: "AdSmash", note: "Wrapped up GTM engineering at AdSmash: research, SEO strategy and the AI content pipeline." },
+  { kind: "Publication", date: "Sep 2026", ref: "research/hbre-normal-map-steganography", headline: "HBRE paper in Scientific Reports", label: "Sci. Reports", note: "Published in Scientific Reports (Nature Portfolio): hiding audio in procedural normal maps." },
+  { kind: "Patent", date: "Sep 2026", ref: "research/vehicle-occupancy-patent", headline: "Vehicle occupancy patent published", label: "Patent", note: "Patent application published by the Indian Patent Office: detecting and authenticating vehicles in parking premises." },
+  { kind: "Internship", date: "Aug 2026", ref: "experience/bserc", headline: "Def-Space internship at BSERC", label: "BSERC", note: "Completed the 120-hour Def-Space Summer Internship at BSERC and shipped an AI threat-intelligence dashboard." },
+  { kind: "Internship", date: "Jul 2026", ref: "experience/rashmi-tours", headline: "Web internship at Rashmi Tours", label: "Rashmi Tours", note: "Web development internship: took a local travel business online, with SEO and Search Console." },
+  { kind: "Competition", date: "Apr 2026", ref: "experience/nasa-herc", headline: "6th in the world at NASA HERC", label: "6th", note: "Team MOVIS placed 6th globally at NASA HERC 2026 in Huntsville, with the fastest first excursion." },
+  { kind: "Project", date: "2026", ref: "projects/aros", headline: "AROS: an agentic research platform" },
+  { kind: "Project", date: "2026", ref: "projects/lpg-catering-intelligence", headline: "LPG Catering Intelligence", label: "R² 0.997" },
+  { kind: "Project", date: "2026", ref: "projects/tudari", headline: "Tudari: a local-first study app" },
+  { kind: "Project", date: "2026", ref: "projects/rtos-emulator", headline: "An RTOS emulator in C" },
+  { kind: "Publication", date: "Feb 2026", ref: "research/normal-maps-steganographic-carriers", headline: "First paper, at IEEE I5CPS", label: "IEEE I5CPS", note: "First paper, presented at I5CPS 2026 at NIT Puducherry and published on IEEE Xplore." },
+  { kind: "Publication", date: "Jan 2026", ref: "research/acmo-nosql-cost-modeling", headline: "ACMO in IEEE Access", label: "IEEE Access", note: "Published in IEEE Access (open access): query cost modelling for schema-heterogeneous NoSQL databases." },
 ];
 
 // ── CERTIFICATES ─────────────────────────────────────────────
@@ -131,8 +131,8 @@ export const projects = [
       },
     ],
     images: [
-      [`${RAW}/aros/HEAD/docs/assets/dashboard_view.png`, "Active research workspace with live resources collected"],
-      [`${RAW}/aros/HEAD/docs/assets/dossier_report_view.png`, "Generated dossier report"],
+      [`/images/projects/aros-dashboard.webp`, "Active research workspace with live resources collected", 1600, 723],
+      [`/images/projects/aros-dossier.webp`, "Generated dossier report", 652, 840],
     ],
   },
   {
@@ -156,8 +156,8 @@ export const projects = [
       "Deployed on Vercel at tudari.porchezhian.in with an automated Vitest suite.",
     ],
     images: [
-      [`${RAW}/Tudari/HEAD/docs/assets/home%20page.png`, "Home dashboard"],
-      [`${RAW}/Tudari/HEAD/docs/assets/note%20editor.png`, "Canvas note editor"],
+      [`/images/projects/tudari-home.webp`, "Home dashboard", 1600, 723],
+      [`/images/projects/tudari-editor.webp`, "Canvas note editor", 882, 868],
     ],
   },
   {
@@ -252,8 +252,8 @@ export const projects = [
       "A 2,048-event runtime tracer feeding the live terminal UI: task switches, mutex activity and system events.",
     ],
     images: [
-      [`${RAW}/RTOS-Emulation/HEAD/docs/images/edf.png`, "EDF scheduling on the terminal dashboard"],
-      [`${RAW}/RTOS-Emulation/HEAD/docs/images/deadlock_injection.png`, "Deadlock injection and recovery"],
+      [`/images/projects/rtos-edf.webp`, "EDF scheduling on the terminal dashboard", 912, 665],
+      [`/images/projects/rtos-deadlock.webp`, "Deadlock injection and recovery", 918, 675],
     ],
   },
   {

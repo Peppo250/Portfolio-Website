@@ -20,7 +20,7 @@ const ICON = {
 };
 
 // ── layout ──────────────────────────────────────────────────
-function layout({ path, title, description, body, section = "", jsonld = "", scripts = "", seoTitle = "", noindex = false, crumbs = null, ogType = "website" }) {
+function layout({ path, title, description, body, section = "", jsonld = "", scripts = "", seoTitle = "", noindex = false, crumbs = null, ogType = "website", head = "" }) {
   const url = site.domain + (path === "/" ? "/" : path);
   const fullTitle = seoTitle || (path === "/" ? `${site.seoName} · ${site.headline}` : `${title} · ${site.seoName}`);
   const desc = clip(description, 158);
@@ -68,6 +68,8 @@ ${site.googleVerification ? `<meta name="google-site-verification" content="${es
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-readable summary">
+${head}
 ${Object.values(site.links).map((h) => `<link rel="me" href="${h}">`).join("\n")}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -120,6 +122,38 @@ const ld = (o) => `<script type="application/ld+json">${JSON.stringify(o).replac
 const isoD = (d) => { const t = new Date(d); return isNaN(t) ? d : new Date(t.getTime() - t.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); };
 const PERSON_ID = `${site.domain}/#person`;
 const abs = (u) => (u && u.startsWith("/") ? site.domain + u : u);
+
+// Responsive local image: [src, alt, w, h]. A "-800" variant sits next to each .webp.
+function pic(img, { sizes = "(max-width: 720px) 92vw, 800px", eager = false, extra = "" } = {}) {
+  const [src, alt, w, h] = img;
+  const small = src.endsWith(".webp") && w > 800 ? src.replace(/\.webp$/, "-800.webp") : "";
+  const srcset = small ? ` srcset="${small} 800w, ${src} ${w}w" sizes="${sizes}"` : "";
+  return `<img src="${src}"${srcset} alt="${esc(alt)}"${w ? ` width="${w}" height="${h}"` : ""} ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"${extra}>`;
+}
+
+// Deterministic generative art for carousel slides: lime contour lines on graphite.
+function slideArt(seed) {
+  let x = seed * 9301 + 49297;
+  const rnd = () => ((x = (x * 9301 + 49297) % 233280) / 233280);
+  const f1 = 1 + rnd() * 2, f2 = 2 + rnd() * 3, ph = rnd() * 6.28, amp = 10 + rnd() * 16;
+  const lines = [];
+  for (let k = 0; k < 16; k++) {
+    const y0 = 8 + k * 15;
+    let d = "";
+    for (let px = 0; px <= 400; px += 10) {
+      const t = px / 400;
+      const y = y0 + Math.sin(t * 6.28 * f1 + ph + k * 0.35) * amp * (0.4 + t) + Math.sin(t * 6.28 * f2 + k * 0.7) * amp * 0.35;
+      d += `${px ? "L" : "M"}${px} ${y.toFixed(1)}`;
+    }
+    lines.push(`<path d="${d}" opacity="${(0.18 + (k / 16) * 0.6).toFixed(2)}"/>`);
+  }
+  const cx = 250 + rnd() * 110, cy = 30 + rnd() * 60;
+  return `<svg class="sl-svg" viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<g fill="none" stroke="currentColor" stroke-width="1.2">${lines.join("")}</g>
+<circle cx="${cx.toFixed(0)}" cy="${cy.toFixed(0)}" r="46" class="sl-orb"/>
+<circle cx="${cx.toFixed(0)}" cy="${cy.toFixed(0)}" r="66" fill="none" stroke="currentColor" stroke-dasharray="2 6" opacity=".7"/>
+</svg>`;
+}
 
 const chips = (arr, cls = "chip") => (arr || []).map((s) => `<li class="${cls}">${esc(s)}</li>`).join("");
 
@@ -186,18 +220,18 @@ function featuredCard(p, i) {
     <ul class="chips">${chips(p.stack.slice(0, i === 0 ? 8 : 4))}</ul>
     ${p.links.live ? `<a class="live-chip" href="${p.links.live}" target="_blank" rel="noopener"><span class="pulse"></span>${esc(host(p.links.live))}</a>` : ""}
   </div>
-  ${i === 0 && img ? `<div class="fcard-shot"><img src="${img[0]}" alt="${esc(img[1])}" loading="lazy" onerror="this.parentNode.remove()"></div>` : ""}
+  ${i === 0 && img ? `<div class="fcard-shot">${pic(img)}</div>` : ""}
 </article>`;
 }
 
 function certCard(c) {
-  const img = c.slug ? `/certificates/${c.slug}-thumb.jpg` : "";
-  const full = c.slug ? `/certificates/${c.slug}.jpg` : "";
+  const img = c.slug ? `/certificates/${c.slug}-thumb.webp` : "";
+  const full = c.slug ? `/certificates/${c.slug}.webp` : "";
   const orig = c.slug && c.pdf ? `/certificates/${c.slug}.pdf` : "";
   const body = `<span class="cert-body"><span class="cert-n">${esc(c.title)}</span><span class="cert-by mono">${esc([c.issuer, c.date].filter(Boolean).join(" · "))}</span></span>`;
   if (!img) return `<li class="cert cert-noimg"><div class="cert-card">${body}</div></li>`;
   return `<li class="cert"><button type="button" class="cert-card" data-cert-full="${full}" data-cert-pdf="${orig}" data-cert-verify="${c.verify || ""}" data-cert-title="${esc(c.title)}" data-cert-meta="${esc([c.issuer, c.date].filter(Boolean).join(" · "))}">
-    <span class="cert-thumb"><img src="${img}" alt="${esc(c.title)} certificate" loading="lazy" width="640" height="460"></span>
+    <span class="cert-thumb"><img src="${img}" alt="${esc(c.title)} certificate" loading="lazy" decoding="async" width="640" height="460"></span>
     ${body}
   </button></li>`;
 }
@@ -242,19 +276,17 @@ function slide(u, i) {
   if (!r) return "";
   const p = r.item;
   const img = p.images?.[0];
-  const stat = p.stats?.[0];
-  const big =
-    r.base === "research" ? p.venueShort : r.base === "experience" ? (stat ? stat[1] : p.org.split(" (")[0].split(" · ")[0]) : stat ? stat[1] : p.title;
-  const small = r.base === "research" ? p.type : stat ? stat[0] : p.domain;
+  const small = r.base === "research" ? p.venue || p.type : r.base === "experience" ? p.title : p.domain;
+  const big = u.label || p.title;
   const visual = img
-    ? `<div class="sl-vis sl-img"><img src="${img[0]}" alt="${esc(img[1])}" loading="lazy" onerror="this.parentNode.classList.replace('sl-img','sl-art');this.remove()"><span class="sl-big">${esc(p.title)}</span></div>`
-    : `<div class="sl-vis sl-art" style="--h:${(i * 47) % 360}"><span class="sl-small mono">${esc(small || "")}</span><span class="sl-big">${esc(big)}</span></div>`;
+    ? `<div class="sl-vis sl-img">${pic(img, { sizes: "(max-width: 720px) 84vw, 380px" })}<span class="sl-small mono">${esc(p.domain || "")}</span></div>`
+    : `<div class="sl-vis sl-art">${slideArt(i + 3)}<span class="sl-small mono">${esc(small || "")}</span><span class="sl-big">${esc(big)}</span></div>`;
   return `<li class="slide" aria-roledescription="slide" aria-label="${i + 1} of ${updates.length}">
   <a class="sl" href="${r.href}">
     ${visual}
     <span class="sl-body">
       <span class="sl-meta mono"><span class="sl-kind sl-k-${esc(u.kind.toLowerCase())}">${esc(u.kind)}</span>${esc(u.date)}</span>
-      <span class="sl-t">${esc(p.title)}</span>
+      <span class="sl-t">${esc(u.headline || p.title)}</span>
       <span class="sl-d">${esc(u.note || p.tagline)}</span>
       <span class="sl-go">Read more ${ICON.arrow}</span>
     </span>
@@ -283,7 +315,7 @@ function hero() {
     </div>
     <figure class="hero-portrait">
       <div class="portrait-frame">
-        <img src="/images/porchezhian.png" alt="Portrait of ${esc(site.name)}" width="413" height="531" fetchpriority="high" onerror="this.closest('.hero-portrait').classList.add('no-photo')">
+        <img src="/images/porchezhian-413.webp" alt="Portrait of ${esc(site.fullName)}" width="413" height="531" fetchpriority="high" decoding="async" onerror="this.closest('.hero-portrait').classList.add('no-photo')">
         <span class="portrait-mono" aria-hidden="true">P</span>
       </div>
       <figcaption class="mono">${esc(site.role)}</figcaption>
@@ -297,6 +329,30 @@ function hero() {
     </div>
   </div>
 </section>`;
+}
+
+// Answer-first Q&A, shown on the home page and marked up as FAQPage
+// so search engines and AI assistants can quote it directly.
+function faqs() {
+  const pubs = research.filter((r) => r.type !== "Patent application");
+  const patent = research.find((r) => r.type === "Patent application");
+  const jobs = exp.filter((e) => e.kind === "Internship");
+  const herc = exp.find((e) => e.slug === "nasa-herc");
+  const edu = exp.find((e) => e.slug === "vit-chennai");
+  const top = ["aros", "tudari", "lpg-catering-intelligence", "rtos-emulator"].map((s) => projects.find((p) => p.slug === s)).filter(Boolean);
+  const list = (a) => a.length > 1 ? `${a.slice(0, -1).join(", ")} and ${a.at(-1)}` : a[0];
+  return [
+    [`Who is ${site.seoName}?`,
+      `${site.seoName} (${site.fullName}) is a software engineer and published researcher from ${site.location}, in the final year of a B.Tech in Computer Science and Engineering at VIT Chennai (${edu?.period || "2023–2027"}). ${site.fullName} builds AI systems, full-stack products and low-level software, has ${pubs.length} peer-reviewed papers and a published Indian patent application, and placed 6th globally at NASA HERC 2026.`],
+    [`What research has ${site.seoName} published?`,
+      `${list(pubs.map((r) => `“${r.full}” (${r.venueShort}, ${r.published})`))}.${patent ? ` ${site.seoName} is also a co-inventor on Indian patent application “${patent.full}”, published ${patent.published}.` : ""}`],
+    [`Where has ${site.seoName} worked?`,
+      `${list(jobs.map((e) => `${e.title} at ${e.org.split(" (")[0]} (${e.period})`))}.${herc ? ` As Social Media Lead of Team MOVIS, ${site.seoName} was part of the team that placed 6th in the world at the NASA Human Exploration Rover Challenge 2026.` : ""}`],
+    [`What has ${site.seoName} built?`,
+      `${projects.length} projects, including ${list(top.map((p) => `${p.title} (${p.tagline.replace(/\.$/, "").toLowerCase()})`))}. Main skills: ${skills.slice(0, 4).flatMap(([, v]) => v.slice(0, 3)).join(", ")}.`],
+    [`How can I contact ${site.seoName}?`,
+      `Email ${site.email}, or message on LinkedIn (${site.links.linkedin}). The current résumé is at ${site.domain}${resume.href}.`],
+  ];
 }
 
 function home() {
@@ -343,6 +399,13 @@ ${(() => { const e = exp.find((x) => x.testimonial); return e ? `<section class=
   </div>
 </section>
 
+<section class="sec" id="faq">
+  <div class="wrap">
+    <div class="sec-head"><h2>Quick answers</h2></div>
+    <div class="faq">${faqs().map(([q, a], i) => `<details${i === 0 ? " open" : ""}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</div>
+  </div>
+</section>
+
 <section class="sec">
   <div class="wrap">
     <div class="sec-head"><h2>Shipping log</h2><a class="more" href="${site.links.github}" target="_blank" rel="noopener">GitHub ${ICON.arrow}</a></div>
@@ -358,7 +421,11 @@ ${(() => { const e = exp.find((x) => x.testimonial); return e ? `<section class=
       },
       {
         "@type": "ProfilePage", "@id": `${site.domain}/#profile`, url: site.domain + "/", name: `${site.seoName} · ${site.headline}`,
-        mainEntity: { "@id": PERSON_ID }, isPartOf: { "@id": `${site.domain}/#website` },
+        mainEntity: { "@id": PERSON_ID }, isPartOf: { "@id": `${site.domain}/#website` }, dateModified: new Date().toISOString().slice(0, 10),
+      },
+      {
+        "@type": "FAQPage", "@id": `${site.domain}/#faq`, url: site.domain + "/#faq", about: { "@id": PERSON_ID },
+        mainEntity: faqs().map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
       },
       {
         "@type": "Person", "@id": PERSON_ID, name: site.fullName, alternateName: site.altNames,
@@ -369,13 +436,16 @@ ${(() => { const e = exp.find((x) => x.testimonial); return e ? `<section class=
         alumniOf: { "@type": "CollegeOrUniversity", name: "Vellore Institute of Technology, Chennai", url: "https://chennai.vit.ac.in/" },
         worksFor: { "@type": "Organization", name: "AdSmash (Smash Labs Pvt. Ltd.)", url: "https://adsmash.ai" },
         knowsAbout: site.knowsAbout,
+        hasOccupation: { "@type": "Occupation", name: "Software Engineer", skills: skills.flatMap(([, v]) => v).join(", ") },
+        affiliation: { "@type": "CollegeOrUniversity", name: "Vellore Institute of Technology, Chennai" },
+        subjectOf: research.map((r) => ({ "@type": r.type === "Patent application" ? "CreativeWork" : "ScholarlyArticle", name: r.full, url: `${site.domain}/research/${r.slug}` })),
         award: ["6th place globally, NASA Human Exploration Rover Challenge 2026"],
         hasCredential: certifications.filter((c) => c.group === "Professional").map((c) => ({ "@type": "EducationalOccupationalCredential", name: c.title, recognizedBy: { "@type": "Organization", name: c.issuer.split(" · ")[0] } })),
         sameAs: Object.values(site.links),
       },
     ],
   });
-  return layout({ path: "/", title: site.name, description: site.description, body, jsonld, scripts: '<script src="/assets/hero.js" defer></script>' });
+  return layout({ path: "/", title: site.name, description: site.description, body, jsonld, scripts: '<script src="/assets/hero.js" defer></script>', head: '<link rel="preload" as="image" href="/images/porchezhian-413.webp" type="image/webp" fetchpriority="high">' });
 }
 
 // ── hubs ────────────────────────────────────────────────────
@@ -458,7 +528,7 @@ function detail({ base, label, item: p, list }) {
       ${
         p.images?.length
           ? `<div class="gallery">${p.images
-              .map(([src, cap]) => `<figure><img src="${src}" alt="${esc(cap)}" loading="lazy" onerror="this.parentNode.remove()"><figcaption class="mono">${esc(cap)}</figcaption></figure>`)
+              .map((im) => `<figure>${pic(im)}<figcaption class="mono">${esc(im[1])}</figcaption></figure>`)
               .join("")}</div>`
           : ""
       }
@@ -487,7 +557,7 @@ ${
     ...kindLd,
     description: p.summary,
     author: base === "/experience" ? undefined : (p.authors || ["Porchezhian R"]).map((a) => (a === p.me || a === "Porchezhian R" ? { "@id": PERSON_ID, "@type": "Person", name: site.fullName } : { "@type": "Person", name: a })),
-    image: p.images?.[0]?.[0],
+    image: abs(p.images?.[0]?.[0]),
     mainEntityOfPage: site.domain + `${base}/${p.slug}`,
   });
   const label2 = base === "/research" ? (p.venueShort ? `${p.venueShort}` : "Research") : base === "/projects" ? p.domain?.split(" · ")[0] : p.org?.split(" (")[0];
@@ -592,6 +662,60 @@ ${pages
   .join("\n")}
 </urlset>
 `);
-write("robots.txt", `User-agent: *\nAllow: /\nDisallow: /404\n\nSitemap: ${site.domain}/sitemap.xml\n`);
+// AI search and assistant crawlers are welcome: being quoted is the point.
+const aiBots = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User", "Google-Extended", "Applebot", "Applebot-Extended", "Bingbot", "DuckAssistBot", "meta-externalagent", "Amazonbot", "CCBot"];
+write("robots.txt", `User-agent: *\nAllow: /\nDisallow: /404\n\n${aiBots.map((b) => `User-agent: ${b}`).join("\n")}\nAllow: /\n\nSitemap: ${site.domain}/sitemap.xml\n`);
+
+// llms.txt (llmstxt.org) + llms-full.txt: plain Markdown for AI assistants.
+const mdEntry = (base) => (p) => `- [${p.title}](${site.domain}/${base}/${p.slug}): ${p.tagline}`;
+write("llms.txt", `# ${site.seoName} (${site.fullName})
+
+> ${site.description}
+
+${faqs()[0][1]}
+
+Contact: ${site.email} · Résumé: ${site.domain}${resume.href} · GitHub: ${site.links.github} · LinkedIn: ${site.links.linkedin}
+
+## Research
+${research.map(mdEntry("research")).join("\n")}
+
+## Experience
+${exp.map(mdEntry("experience")).join("\n")}
+
+## Projects
+${projects.map(mdEntry("projects")).join("\n")}
+
+## Optional
+- [Full text of this site](${site.domain}/llms-full.txt): every entry with summary, highlights and facts
+- [About](${site.domain}/about): skills and résumé
+`);
+const mdFull = (base) => (p) => {
+  const meta = [["Type", p.type || p.kind], ["Venue", p.venue], ["Published", p.published], ["Organisation", p.org], ["Period", p.period], ["Area", p.domain || p.area], ["Status", p.status], ["DOI", p.doi], ["Authors", p.authors?.join(", ")], ["Live", p.links?.live], ["Source", p.links?.repo], ["Stack", p.stack?.join(", ")], ...(p.facts || []), ...(p.stats || [])].filter(([, v]) => v);
+  return `### ${p.full && base === "research" ? p.full : p.title}
+URL: ${site.domain}/${base}/${p.slug}
+${meta.map(([k, v]) => `- ${k}: ${v}`).join("\n")}
+
+${p.summary || p.tagline}
+${p.highlights?.length ? "\n" + p.highlights.map((h) => `- ${h}`).join("\n") + "\n" : ""}${(p.sections || []).map((s) => `\n**${s.h}.** ${s.p}\n`).join("")}${p.testimonial ? `\n> “${p.testimonial.quote}” (${p.testimonial.by}, ${p.testimonial.role})\n` : ""}`;
+};
+write("llms-full.txt", `# ${site.seoName} (${site.fullName})
+
+> ${site.description}
+
+## Quick answers
+${faqs().map(([q, a]) => `**${q}**\n${a}`).join("\n\n")}
+
+## Skills
+${skills.map(([k, v]) => `- ${k}: ${v.join(", ")}`).join("\n")}
+
+## Research
+${research.map(mdFull("research")).join("\n")}
+## Experience
+${exp.map(mdFull("experience")).join("\n")}
+## Projects
+${projects.map(mdFull("projects")).join("\n")}
+## Certificates
+${certifications.map((c) => `- ${c.title} (${[c.issuer, c.date].filter(Boolean).join(", ")})`).join("\n")}
+`);
 
 console.log(`Built ${pages.length} pages → ${OUT}/`);

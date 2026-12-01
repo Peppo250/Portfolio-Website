@@ -465,17 +465,41 @@ h1, h2, h3 { font-family: var(--f-display); font-weight: 700; line-height: 1.05;
   position: relative; aspect-ratio: 16 / 10; max-width: 100%; overflow: hidden;
   display: flex; flex-direction: column; justify-content: flex-end; padding: 18px; gap: 4px;
 }
-.sl-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top left; }
-.sl-img::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(10, 12, 8, .85), transparent 60%); }
-.sl-img .sl-big { position: relative; z-index: 1; color: #F3F5EC; }
-.sl-art {
+.sl-img { background: #15170F; }
+.sl-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top left; transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+.sl:hover .sl-img img { transform: scale(1.04); }
+.sl-img::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(10, 12, 8, .7), transparent 45%); }
+.sl-img .sl-small { position: relative; z-index: 1; color: #E8F0D6; }
+/* Generative panel: lime contour lines on graphite, same in both themes */
+.sl-art { background: radial-gradient(90% 80% at 85% 10%, #2A3313, transparent 70%), #121410; color: #C6F432; }
+.sl-svg { position: absolute; inset: 0; width: 100%; height: 100%; transition: transform .8s cubic-bezier(.2,.8,.2,1); }
+.sl-orb { fill: #C6F432; opacity: .92; }
+.sl:hover .sl-svg { transform: scale(1.05) translateY(-4px); }
+.sl-art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(14, 16, 11, .92) 8%, rgba(14, 16, 11, .25) 60%, transparent); }
+.sl-art .sl-big, .sl-art .sl-small { position: relative; z-index: 1; }
+.sl-big { font: 800 clamp(1.7rem, 3.2vw, 2.4rem)/1 var(--f-display); letter-spacing: -0.035em; color: #F3F6EA; text-wrap: balance; }
+.sl-small { color: #C6F432; text-transform: uppercase; letter-spacing: .06em; font-size: 0.68rem; max-width: 92%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* Section backdrop: soft lime glow + dot grid */
+.latest {
+  position: relative;
   background:
-    radial-gradient(120% 120% at 100% 0%, color-mix(in srgb, var(--pop) 85%, transparent), transparent 55%),
-    repeating-radial-gradient(circle at 85% 15%, transparent 0 14px, color-mix(in srgb, var(--ink) 9%, transparent) 14px 15px),
+    radial-gradient(50% 70% at 8% 0%, color-mix(in srgb, var(--pop) 22%, transparent), transparent 70%),
+    radial-gradient(45% 60% at 95% 100%, color-mix(in srgb, var(--pop) 14%, transparent), transparent 70%),
+    radial-gradient(circle, color-mix(in srgb, var(--ink) 13%, transparent) 1px, transparent 1.4px) 0 0 / 22px 22px,
     var(--paper-2);
+  border-block: 1px solid var(--line);
 }
-.sl-big { font: 800 clamp(1.6rem, 3vw, 2.3rem)/1 var(--f-display); letter-spacing: -0.035em; color: var(--ink); text-wrap: balance; }
-.sl-small { color: var(--muted); text-transform: uppercase; letter-spacing: .06em; font-size: 0.68rem; }
+.latest .sl { box-shadow: 0 1px 0 var(--line), 0 18px 40px -24px rgba(0, 0, 0, .35); }
+.sl-t { text-wrap: balance; }
+/* FAQ */
+.faq { display: grid; gap: 10px; max-width: 860px; }
+.faq details { border: 1px solid var(--line); border-radius: var(--r); background: var(--card); padding: 0 20px; }
+.faq details[open] { border-color: var(--accent); }
+.faq summary { cursor: pointer; list-style: none; padding: 16px 28px 16px 0; position: relative; font: 700 1.08rem/1.3 var(--f-display); letter-spacing: -0.01em; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; position: absolute; right: 0; top: 50%; translate: 0 -50%; font: 500 1.3rem/1 var(--f-mono); color: var(--accent); }
+.faq details[open] summary::after { content: "–"; }
+.faq p { margin: 0 0 18px; color: var(--muted); line-height: 1.6; }
 .sl-body { display: flex; flex-direction: column; gap: 8px; padding: 18px 20px 20px; flex: 1; }
 .sl-meta { display: flex; align-items: center; gap: 10px; color: var(--muted); }
 .sl-kind { padding: 4px 8px; border-radius: 6px; background: var(--paper-2); color: var(--ink); text-transform: uppercase; letter-spacing: .05em; font-size: 0.66rem; }
