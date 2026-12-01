@@ -491,6 +491,14 @@ h1, h2, h3 { font-family: var(--f-display); font-weight: 700; line-height: 1.05;
 }
 .latest .sl { box-shadow: 0 1px 0 var(--line), 0 18px 40px -24px rgba(0, 0, 0, .35); }
 .sl-t { text-wrap: balance; }
+/* What I do */
+.dos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.do { border: 1px solid var(--line); border-radius: var(--r); background: var(--card); padding: 22px; position: relative; overflow: hidden; }
+.do::before { content: ""; position: absolute; left: 0; top: 0; width: 44px; height: 4px; background: var(--pop); }
+.do h3 { margin: 0 0 10px; font: 700 1.15rem/1.2 var(--f-display); letter-spacing: -0.015em; }
+.do p { margin: 0; color: var(--muted); line-height: 1.6; font-size: 0.95rem; }
+.do a { color: var(--accent); text-underline-offset: 3px; }
+#what-i-do .sec-head h2 { text-wrap: balance; }
 /* FAQ */
 .faq { display: grid; gap: 10px; max-width: 860px; }
 .faq details { border: 1px solid var(--line); border-radius: var(--r); background: var(--card); padding: 0 20px; }

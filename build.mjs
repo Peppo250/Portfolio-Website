@@ -303,7 +303,7 @@ function hero() {
   <div class="hero-scrim" aria-hidden="true"></div>
   <div class="wrap hero-in">
     <div class="hero-copy">
-      <p class="hero-eye mono"><span class="pulse"></span>Open to opportunities · ${esc(site.location)}</p>
+      <p class="hero-eye mono"><span class="pulse"></span>Software Engineer · Open to SDE roles · ${esc(site.location)}</p>
       <h1 class="hero-name" aria-label="${esc(site.name)}">${name}</h1>
       <p class="hero-is">is a <span class="hero-role-word" id="role-word" data-roles="${esc(JSON.stringify(roles))}">${esc(roles[0] || "")}</span></p>
       <p class="hero-lede">${esc(site.tagline)}</p>
@@ -343,7 +343,7 @@ function faqs() {
   const list = (a) => a.length > 1 ? `${a.slice(0, -1).join(", ")} and ${a.at(-1)}` : a[0];
   return [
     [`Who is ${site.seoName}?`,
-      `${site.seoName} (${site.fullName}) is a software engineer and published researcher from ${site.location}, in the final year of a B.Tech in Computer Science and Engineering at VIT Chennai (${edu?.period || "2023–2027"}). ${site.fullName} builds AI systems, full-stack products and low-level software, has ${pubs.length} peer-reviewed papers and a published Indian patent application, and placed 6th globally at NASA HERC 2026.`],
+      `${site.seoName} (${site.fullName}) is a software engineer, AI engineer and full-stack developer from ${site.location}, in the final year of a B.Tech in Computer Science and Engineering at VIT Chennai (${edu?.period || "2023–2027"}). ${site.fullName} builds AI systems, full-stack products and low-level software, has ${pubs.length} peer-reviewed papers and a published Indian patent application, and placed 6th globally at NASA HERC 2026.`],
     [`What research has ${site.seoName} published?`,
       `${list(pubs.map((r) => `“${r.full}” (${r.venueShort}, ${r.published})`))}.${patent ? ` ${site.seoName} is also a co-inventor on Indian patent application “${patent.full}”, published ${patent.published}.` : ""}`],
     [`Where has ${site.seoName} worked?`,
@@ -380,6 +380,30 @@ ${hero()}
 </section>
 
 ${(() => { const e = exp.find((x) => x.testimonial); return e ? `<section class="sec"><div class="wrap">${testimonial(e.testimonial, { href: `/experience/${e.slug}` })}</div></section>` : ""; })()}
+
+<section class="sec" id="what-i-do">
+  <div class="wrap">
+    <div class="sec-head"><h2>Software engineer, AI engineer &amp; full-stack developer</h2></div>
+    <ul class="dos">
+      <li class="do">
+        <h3>AI &amp; LLM engineering</h3>
+        <p>Agentic AI, retrieval-augmented generation (RAG) and machine learning in Python: LangChain, Ollama, Qdrant, ChromaDB and FastAPI. See <a href="/projects/aros">AROS</a>, an agentic research platform, and <a href="/projects/lpg-catering-intelligence">LPG Catering Intelligence</a>, ML plus operations research.</p>
+      </li>
+      <li class="do">
+        <h3>Full-stack web development</h3>
+        <p>Production web apps with React, TypeScript, Node.js, Express, FastAPI, PostgreSQL and MongoDB, deployed on Vercel and AWS. See <a href="/projects/tudari">Tudari</a>, a local-first study app, and <a href="/projects/last-mile-delivery-tracker">Last-Mile Delivery Tracker</a>.</p>
+      </li>
+      <li class="do">
+        <h3>Systems programming</h3>
+        <p>Low-level software in C: operating-system scheduling, concurrency and memory management. See the <a href="/projects/rtos-emulator">RTOS emulator</a> with six real-time schedulers and deadlock recovery.</p>
+      </li>
+      <li class="do">
+        <h3>Research &amp; patents</h3>
+        <p>Peer-reviewed papers in <a href="/research/hbre-normal-map-steganography">Scientific Reports</a> and <a href="/research/acmo-nosql-cost-modeling">IEEE Access</a> on steganography and NoSQL query optimisation, plus a <a href="/research/vehicle-occupancy-patent">published Indian patent application</a>.</p>
+      </li>
+    </ul>
+  </div>
+</section>
 
 <section class="sec">
   <div class="wrap">
@@ -431,7 +455,7 @@ ${(() => { const e = exp.find((x) => x.testimonial); return e ? `<section class=
         "@type": "Person", "@id": PERSON_ID, name: site.fullName, alternateName: site.altNames,
         givenName: "Porchezhian", familyName: "Ramkumar", url: site.domain + "/",
         image: `${site.domain}/images/porchezhian.png`, email: `mailto:${site.email}`,
-        jobTitle: "Software Development Engineer", description: site.tagline,
+        jobTitle: ["Software Engineer", "AI Engineer", "Full-Stack Developer"], description: site.description,
         address: { "@type": "PostalAddress", addressLocality: "Chennai", addressRegion: "Tamil Nadu", addressCountry: "IN" },
         alumniOf: { "@type": "CollegeOrUniversity", name: "Vellore Institute of Technology, Chennai", url: "https://chennai.vit.ac.in/" },
         worksFor: { "@type": "Organization", name: "AdSmash (Smash Labs Pvt. Ltd.)", url: "https://adsmash.ai" },

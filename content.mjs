@@ -13,18 +13,18 @@ export const site = {
   fullName: "Porchezhian Ramkumar",
   seoName: "Porchezhian R",
   altNames: ["Porchezhian R", "R. Porchezhian", "Porchezhian", "Peppo"],
-  headline: "Software Engineer & Published Researcher",
+  headline: "Software Engineer, AI & Full-Stack Developer",
   description:
-    "Porchezhian R (Porchezhian Ramkumar) is a software engineer and published researcher at VIT Chennai: AI systems, full-stack products, papers in Scientific Reports and IEEE, and a patent.",
+    "Porchezhian R is a software engineer, AI engineer and full-stack developer in Chennai: LLM and RAG apps, React and FastAPI products, IEEE and Nature research.",
   // Paste the content value from Google Search Console's "HTML tag" method here.
   googleVerification: "",
-  knowsAbout: ["Software engineering", "Full-stack development", "Retrieval-augmented generation", "Large language models", "Steganography", "NoSQL databases", "Query optimisation", "Embedded systems", "Real-time operating systems", "Machine learning", "GTM engineering"],
+  knowsAbout: ["Software engineering", "Artificial intelligence", "AI engineering", "Full-stack development", "Web development", "Python", "React", "FastAPI", "Node.js", "Retrieval-augmented generation", "Large language models", "Steganography", "NoSQL databases", "Query optimisation", "Embedded systems", "Real-time operating systems", "Machine learning", "GTM engineering"],
   domain: "https://porchezhian.in",
   role: "Final-year CSE · VIT Chennai",
   tagline:
-    "I build AI systems, full-stack products and low-level software, and publish research on steganography and database systems.",
+    "Software engineer in Chennai. I build AI and LLM systems, full-stack web apps with React, Node.js and FastAPI, and low-level software in C, and publish research in IEEE and Scientific Reports.",
   // Words that cycle in the hero ("Porchezhian is a …").
-  roles: ["published researcher", "systems builder", "patent co-inventor", "full-stack developer"],
+  roles: ["software engineer", "full-stack developer", "published researcher", "patent co-inventor", "systems builder"],
   location: "Chennai, India",
   email: "mepeppo250@gmail.com",
   links: {
