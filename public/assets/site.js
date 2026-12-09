@@ -69,4 +69,106 @@
     document.getElementById("viewer-close")?.addEventListener("click", close);
     viewer.addEventListener("click", (e) => { if (e.target === viewer) close(); });
   }
+
+  // Game product page: interactive screenshot stage, lightbox & scroll reveal
+  const stage = document.querySelector("[data-gp-gallery]");
+  if (stage) {
+    let slides = [];
+    try { slides = JSON.parse(stage.dataset.gpGallery || "[]"); } catch (e) {}
+    let idx = 0;
+    const mainImg = document.getElementById("gp-main-img");
+    const tagEl = document.getElementById("gp-tag");
+    const capEl = document.getElementById("gp-cap");
+    const thumbs = [...stage.querySelectorAll(".gp-thumb")];
+    const lb = document.getElementById("gp-lightbox");
+    const lbImg = document.getElementById("gp-lb-img");
+    const lbTag = document.getElementById("gp-lb-tag");
+    const lbCap = document.getElementById("gp-lb-cap");
+
+    const syncLightbox = () => {
+      const s = slides[idx];
+      if (!lb || !s) return;
+      lbImg.src = s.src;
+      lbImg.alt = s.alt;
+      lbTag.textContent = `${s.tag || "Screenshot"} · ${String(idx + 1).padStart(2, "0")} / ${String(slides.length).padStart(2, "0")}`;
+      lbCap.textContent = s.alt;
+    };
+
+    const setSlide = (nextIdx) => {
+      if (!slides.length) return;
+      idx = ((nextIdx % slides.length) + slides.length) % slides.length;
+      const s = slides[idx];
+      if (mainImg && s) {
+        mainImg.classList.add("is-swapping");
+        const pre = new Image();
+        pre.onload = () => {
+          mainImg.src = s.src;
+          mainImg.srcset = s.small && s.w > 800 ? `${s.small} 800w, ${s.src} ${s.w}w` : "";
+          mainImg.alt = s.alt;
+          requestAnimationFrame(() => mainImg.classList.remove("is-swapping"));
+        };
+        pre.onerror = () => mainImg.classList.remove("is-swapping");
+        pre.src = s.src;
+      }
+      if (tagEl && s) {
+        tagEl.textContent = `${s.tag || "Screenshot"} · ${String(idx + 1).padStart(2, "0")} / ${String(slides.length).padStart(2, "0")}`;
+      }
+      if (capEl && s) capEl.textContent = s.alt;
+      thumbs.forEach((t, i) => {
+        const on = i === idx;
+        t.classList.toggle("active", on);
+        t.setAttribute("aria-pressed", String(on));
+      });
+      if (lb?.open) syncLightbox();
+    };
+
+    const openLb = (startIdx = idx) => {
+      setSlide(startIdx);
+      syncLightbox();
+      if (lb && typeof lb.showModal === "function") lb.showModal();
+      else if (slides[idx]) window.open(slides[idx].src, "_blank");
+    };
+
+    thumbs.forEach((btn) => btn.addEventListener("click", () => setSlide(Number(btn.dataset.gpIdx || 0))));
+    document.getElementById("gp-prev")?.addEventListener("click", () => setSlide(idx - 1));
+    document.getElementById("gp-next")?.addEventListener("click", () => setSlide(idx + 1));
+    document.getElementById("gp-stage-open")?.addEventListener("click", () => openLb(idx));
+    document.getElementById("gp-zoom-btn")?.addEventListener("click", () => openLb(idx));
+    document.querySelectorAll("[data-gp-open]").forEach((btn) =>
+      btn.addEventListener("click", () => openLb(Number(btn.dataset.gpOpen || 0)))
+    );
+    document.getElementById("gp-lb-prev")?.addEventListener("click", () => setSlide(idx - 1));
+    document.getElementById("gp-lb-next")?.addEventListener("click", () => setSlide(idx + 1));
+    document.getElementById("gp-lb-close")?.addEventListener("click", () => lb?.close());
+    lb?.addEventListener("click", (e) => { if (e.target === lb) lb.close(); });
+    addEventListener("keydown", (e) => {
+      if (!lb?.open) return;
+      if (e.key === "ArrowLeft") { e.preventDefault(); setSlide(idx - 1); }
+      else if (e.key === "ArrowRight") { e.preventDefault(); setSlide(idx + 1); }
+    });
+
+    const reveals = [...document.querySelectorAll(".gp-reveal")];
+    if (reveals.length && !matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
+      const checkVisible = () => {
+        const vh = window.innerHeight || 900;
+        reveals.forEach((el) => {
+          const r = el.getBoundingClientRect();
+          if (r.top < vh + 80) el.classList.add("in");
+        });
+      };
+      root.classList.add("gp-anim");
+      const io = new IntersectionObserver(
+        (entries) => entries.forEach((en) => {
+          if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+        }),
+        { threshold: 0.01, rootMargin: "80px 0px 80px 0px" }
+      );
+      reveals.forEach((el, i) => {
+        el.style.setProperty("--d", `${(i % 4) * 50}ms`);
+        io.observe(el);
+      });
+      requestAnimationFrame(checkVisible);
+      addEventListener("hashchange", () => setTimeout(checkVisible, 60));
+    }
+  }
 })();

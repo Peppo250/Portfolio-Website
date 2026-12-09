@@ -17,14 +17,17 @@ const pages = [];
 const ICON = {
   arrow: `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>`,
   gh: `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4 1.3-4-2-6-2.5m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>`,
+  download: `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>`,
+  expand: `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>`,
+  win: `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5 10.5 4.4v7.1H3V5.5Zm8.8-1.3L21 3v8.5h-9.2V4.2ZM3 12.8h7.5v7.1L3 18.8v-6Zm8.8 0H21V21l-9.2-1.3v-6.9Z"/></svg>`,
 };
 
 // ── layout ──────────────────────────────────────────────────
-function layout({ path, title, description, body, section = "", jsonld = "", scripts = "", seoTitle = "", noindex = false, crumbs = null, ogType = "website", head = "" }) {
+function layout({ path, title, description, body, section = "", jsonld = "", scripts = "", seoTitle = "", noindex = false, crumbs = null, ogType = "website", head = "", ogImage: customOg = "" }) {
   const url = site.domain + (path === "/" ? "/" : path);
   const fullTitle = seoTitle || (path === "/" ? `${site.seoName} · ${site.headline}` : `${title} · ${site.seoName}`);
   const desc = clip(description, 158);
-  const ogImage = `${site.domain}/og.png`;
+  const ogImage = customOg || `${site.domain}/og.png`;
   // Breadcrumbs for every inner page (Home › Section › Page)
   const trail = crumbs || (path === "/" || noindex ? [] : [["Home", "/"], ...(section && section !== path ? [[section.slice(1).replace(/^./, (c) => c.toUpperCase()), section]] : []), [title, path]]);
   const crumbLd = trail.length > 1 ? ld({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: trail.map(([n, p], i) => ({ "@type": "ListItem", position: i + 1, name: n, item: site.domain + (p === "/" ? "/" : p) })) }) : "";
@@ -159,7 +162,9 @@ const chips = (arr, cls = "chip") => (arr || []).map((s) => `<li class="${cls}">
 
 const linkRow = (links = {}) =>
   [
+    links.download && `<a class="btn btn-pop" href="${links.download}" download>${ICON.download}Download ZIP${ICON.arrow}</a>`,
     links.live && `<a class="btn btn-live" href="${links.live}" target="_blank" rel="noopener"><span class="pulse"></span>${esc(host(links.live))}${ICON.arrow}</a>`,
+    links.release && `<a class="btn" href="${links.release}" target="_blank" rel="noopener">GitHub Release${ICON.arrow}</a>`,
     links.repo && `<a class="btn" href="${links.repo}" target="_blank" rel="noopener">${ICON.gh}Source${ICON.arrow}</a>`,
     links.letter && `<a class="btn" href="${links.letter}" target="_blank" rel="noopener">Read the feedback letter (PDF)${ICON.arrow}</a>`,
     links.project && `<a class="btn" href="${links.project}">See the project${ICON.arrow}</a>`,
@@ -505,11 +510,282 @@ const indexRow = (base, meta) => (p) => `<li><a class="irow" href="${base}/${p.s
   <span class="irow-a">${ICON.arrow}</span>
 </a></li>`;
 
+// ── game product page ───────────────────────────────────────
+function gameDetail({ base, label, item: p, list, prev, next }) {
+  const g = p.game;
+  const shots = p.images || [];
+  const heroShot = shots[0];
+  const slidesJson = esc(JSON.stringify(shots.map(([src, alt, w, h, tag]) => ({
+    src,
+    small: src.endsWith(".webp") && w > 800 ? src.replace(/\.webp$/, "-800.webp") : src,
+    alt,
+    w,
+    h,
+    tag: tag || "",
+  }))));
+  const navBar = list.length > 1
+    ? `<nav class="pn wrap" aria-label="More ${label.toLowerCase()}">
+  ${prev ? `<a href="${base}/${prev.slug}"><span class="mono">← Previous</span><b>${esc(prev.title)}</b></a>` : "<span></span>"}
+  ${next ? `<a href="${base}/${next.slug}" class="pn-next"><span class="mono">Next →</span><b>${esc(next.title)}</b></a>` : ""}
+</nav>`
+    : "";
+
+  const body = `
+<article class="gp" data-gp>
+<section class="gp-hero">
+  <div class="gp-hero-scrim" aria-hidden="true"></div>
+  <div class="wrap gp-hero-in">
+    <nav class="crumbs mono gp-crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="${base}">${label}</a><span>/</span><span aria-current="page">${esc(p.title)}</span></nav>
+    <div class="gp-hero-grid">
+      <div class="gp-hero-copy">
+        <p class="gp-badge mono"><span class="pulse"></span><span>v${esc(g.version)} · ${esc(g.platform)} · Free download</span></p>
+        <h1 class="gp-title">${esc(p.title)}</h1>
+        <p class="gp-sub">${esc(p.full)}</p>
+        <blockquote class="gp-quote">“Feed people. Don’t count the bowls.”</blockquote>
+        <p class="gp-summary">${esc(p.summary)}</p>
+        <div class="gp-actions">
+          <a class="gp-dl-btn" href="${p.links.download}" download>
+            <span class="gp-dl-ico">${ICON.download}</span>
+            <span class="gp-dl-txt">
+              <strong>Download Now</strong>
+              <span class="mono">Windows · ${esc(g.fileName)} · ${esc(g.fileSize)}</span>
+            </span>
+          </a>
+          <a class="gp-btn-ghost" href="#screenshots">Screenshots</a>
+          <a class="gp-btn-ghost" href="#download">How to play</a>
+          <a class="gp-btn-ghost" href="${p.links.repo}" target="_blank" rel="noopener">${ICON.gh}Source</a>
+        </div>
+        <p class="gp-trust mono">${ICON.win}<span>Windows 10/11 (64-bit) · ${esc(g.renderer)} · Hosted on <a href="${p.links.release}" target="_blank" rel="noopener">GitHub Releases</a></span></p>
+      </div>
+
+      <div class="gp-stage" id="screenshots" data-gp-gallery="${slidesJson}">
+        <div class="gp-frame">
+          <button type="button" class="gp-stage-open" id="gp-stage-open" aria-label="Open full-size screenshot viewer">
+            ${heroShot ? pic(heroShot, { sizes: "(max-width: 900px) 94vw, 680px", eager: true, extra: ' id="gp-main-img"' }) : ""}
+          </button>
+          <div class="gp-frame-foot">
+            <div class="gp-frame-meta">
+              <span class="gp-tag mono" id="gp-tag">${esc(heroShot?.[4] || "Screenshot")} · 01 / ${String(shots.length).padStart(2, "0")}</span>
+              <p class="gp-cap" id="gp-cap">${esc(heroShot?.[1] || "")}</p>
+            </div>
+            <div class="gp-nav-btns">
+              <button type="button" class="gp-icon-btn" id="gp-prev" aria-label="Previous screenshot">←</button>
+              <button type="button" class="gp-icon-btn" id="gp-next" aria-label="Next screenshot">→</button>
+              <button type="button" class="gp-icon-btn" id="gp-zoom-btn" aria-label="View fullscreen">${ICON.expand}</button>
+            </div>
+          </div>
+        </div>
+        <ul class="gp-thumbs" role="list" aria-label="Game screenshots">
+          ${shots.map((im, i) => `<li><button type="button" class="gp-thumb${i === 0 ? " active" : ""}" data-gp-idx="${i}" aria-label="${esc(im[4] || `Screenshot ${i + 1}`)}: ${esc(im[1])}" aria-pressed="${i === 0 ? "true" : "false"}">${pic(im, { sizes: "160px", eager: i < 4 })}<span>${esc(im[4] || "")}</span></button></li>`).join("")}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="gp-band">
+  <div class="wrap gp-stats">
+    ${(p.stats || []).map(([k, v]) => `<div><dd>${esc(v)}</dd><dt class="mono">${esc(k)}</dt></div>`).join("")}
+  </div>
+</section>
+
+<section class="sec gp-sec">
+  <div class="wrap">
+    <div class="sec-head gp-head">
+      <div>
+        <p class="eyebrow">Life in Oakhaven</p>
+        <h2>Why it plays different</h2>
+      </div>
+      <p class="gp-hook">${esc(g.hook)}</p>
+    </div>
+    <ul class="gp-pillars">
+      ${g.pillars.map((f, i) => `<li class="gp-card gp-reveal">
+        <span class="gp-card-k mono">${String(i + 1).padStart(2, "0")} · ${esc(f.k)}</span>
+        <h3>${esc(f.t)}</h3>
+        <p>${esc(f.p)}</p>
+      </li>`).join("")}
+    </ul>
+  </div>
+</section>
+
+<section class="sec gp-sec">
+  <div class="wrap">
+    <div class="sec-head gp-head">
+      <div>
+        <p class="eyebrow">Progression</p>
+        <h2>From handcart to Hearth &amp; Cauldron</h2>
+      </div>
+      <p class="gp-hook">Five business tiers bring larger crowds and higher prices — plus rent, wages and upkeep that arrive every night whether anyone came or not.</p>
+    </div>
+    <ol class="gp-tiers">
+      ${g.tiers.map(([num, name, desc]) => `<li class="gp-tier gp-reveal">
+        <span class="gp-tier-n mono">${esc(num)}</span>
+        <strong>${esc(name)}</strong>
+        <span>${esc(desc)}</span>
+      </li>`).join("")}
+    </ol>
+  </div>
+</section>
+
+<section class="sec gp-sec">
+  <div class="wrap">
+    <div class="sec-head gp-head">
+      <div>
+        <p class="eyebrow">Gallery</p>
+        <h2>Inside the dioramas</h2>
+      </div>
+      <span class="mono gp-muted">Click any screenshot to inspect full-size</span>
+    </div>
+    <div class="gp-mosaic">
+      ${shots.map((im, i) => `<figure class="gp-shot gp-reveal">
+        <button type="button" class="gp-shot-btn" data-gp-open="${i}" aria-label="Open full-size screenshot: ${esc(im[1])}">
+          ${pic(im, { sizes: i < 2 ? "(max-width: 720px) 94vw, 560px" : "(max-width: 720px) 94vw, 380px", eager: i < 2 })}
+        </button>
+        <figcaption><span class="gp-shot-tag mono">${esc(im[4] || "")}</span><span>${esc(im[1])}</span></figcaption>
+      </figure>`).join("")}
+    </div>
+  </div>
+</section>
+
+<section class="sec gp-sec" id="download">
+  <div class="wrap">
+    <div class="gp-dl-box">
+      <div class="gp-dl-head">
+        <div>
+          <p class="eyebrow">Free Windows build · v${esc(g.version)}</p>
+          <h2>Download &amp; play in sixty seconds</h2>
+          <p class="gp-dl-lede">Packaged as a self-contained folder build with every diorama pre-baked, music, SFX and a README. No Python setup or external dependencies needed.</p>
+        </div>
+        <div class="gp-dl-cta">
+          <a class="gp-dl-btn gp-dl-btn-lg" href="${p.links.download}" download>
+            <span class="gp-dl-ico">${ICON.download}</span>
+            <span class="gp-dl-txt">
+              <strong>Download ${esc(g.fileName)}</strong>
+              <span class="mono">GitHub Release v${esc(g.version)} · ${esc(g.fileSize)}</span>
+            </span>
+          </a>
+          <div class="gp-dl-sublinks mono">
+            <a href="${p.links.release}" target="_blank" rel="noopener">Release notes on GitHub ${ICON.arrow}</a>
+            <a href="${p.links.repo}" target="_blank" rel="noopener">Browse source code ${ICON.arrow}</a>
+          </div>
+        </div>
+      </div>
+
+      <ol class="gp-steps">
+        ${g.steps.map(([t, d], i) => `<li>
+          <span class="gp-step-n mono">Step ${i + 1}</span>
+          <strong>${esc(t)}</strong>
+          <p>${esc(d)}</p>
+        </li>`).join("")}
+      </ol>
+
+      <div class="gp-specs-grid">
+        <div class="gp-spec-card">
+          <h3>System requirements</h3>
+          <dl>${g.requirements.map(([k, v]) => `<div><dt class="mono">${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
+        </div>
+        <div class="gp-spec-card">
+          <h3>Controls</h3>
+          <dl>${g.controls.map(([k, v]) => `<div><dt class="mono">${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
+        </div>
+      </div>
+
+      <div class="gp-hash mono">
+        <span class="gp-hash-l">SHA-256</span>
+        <code class="sel">${esc(g.sha256)}</code>
+        <button class="copy" type="button" data-copy="${esc(g.sha256)}">Copy</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec gp-sec">
+  <div class="wrap gp-tech">
+    <details class="gp-tech-box">
+      <summary>
+        <span>
+          <span class="eyebrow">Under the hood · Engineering &amp; rendering</span>
+          <strong>Built in Python, moderngl (OpenGL 3.3 GLSL) and PySide6</strong>
+        </span>
+        <span class="gp-tech-toggle mono">Read architecture</span>
+      </summary>
+      <div class="gp-tech-body">
+        <div class="gp-tech-cols">
+          <div>
+            <h3>Highlights</h3>
+            <ul class="hl">${(p.highlights || []).map((h) => `<li>${esc(h)}</li>`).join("")}</ul>
+          </div>
+          <div>
+            <h3>Architecture</h3>
+            ${(p.sections || []).map((s) => `<h4>${esc(s.h)}</h4><p>${esc(s.p)}</p>`).join("")}
+            <p class="eyebrow" style="margin-top:20px">Tech stack</p>
+            <ul class="chips">${chips(p.stack)}</ul>
+          </div>
+        </div>
+      </div>
+    </details>
+  </div>
+</section>
+
+${navBar}
+</article>
+
+<dialog class="viewer gp-lightbox" id="gp-lightbox" aria-label="Infinite Pot screenshot viewer">
+  <div class="viewer-in gp-lb-in">
+    <div class="viewer-head">
+      <div>
+        <p class="viewer-t" id="gp-lb-tag"></p>
+        <p class="viewer-m mono" id="gp-lb-cap"></p>
+      </div>
+      <div class="gp-lb-tools">
+        <button type="button" class="car-btn" id="gp-lb-prev" aria-label="Previous screenshot">←</button>
+        <button type="button" class="car-btn" id="gp-lb-next" aria-label="Next screenshot">→</button>
+        <button type="button" class="car-btn" id="gp-lb-close" aria-label="Close">✕</button>
+      </div>
+    </div>
+    <img id="gp-lb-img" alt="">
+  </div>
+</dialog>`;
+
+  const gameLd = ld({
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    name: p.title,
+    alternateName: p.full,
+    description: `${p.tagline} ${p.summary}`,
+    genre: ["Life simulation", "Business simulation", "Indie game"],
+    gamePlatform: "PC (Windows)",
+    operatingSystem: "Windows 10, Windows 11",
+    applicationCategory: "Game",
+    softwareVersion: g.version,
+    downloadUrl: p.links.download,
+    codeRepository: p.links.repo,
+    author: { "@id": PERSON_ID, "@type": "Person", name: site.fullName },
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD", availability: "https://schema.org/InStock" },
+    screenshot: shots.map((im) => abs(im[0])),
+    image: abs(heroShot?.[0]),
+    mainEntityOfPage: site.domain + `${base}/${p.slug}`,
+  });
+
+  return layout({
+    path: `${base}/${p.slug}`,
+    title: p.title,
+    section: base,
+    body,
+    jsonld: gameLd,
+    ogType: "website",
+    ogImage: abs(heroShot?.[0]),
+    seoTitle: `${p.title} — Download Free Windows Indie Game · ${site.seoName}`,
+    description: `Download ${p.title} v${g.version} (${g.fileSize} Windows ZIP) from GitHub. ${p.tagline}`,
+  });
+}
+
 // ── detail ──────────────────────────────────────────────────
 function detail({ base, label, item: p, list }) {
   const idx = list.indexOf(p);
   const prev = idx > 0 ? list[idx - 1] : null;
   const next = idx < list.length - 1 ? list[idx + 1] : null;
+  if (p.game) return gameDetail({ base, label, item: p, list, prev, next });
   const meta = [
     ["Type", p.type],
     ["Venue", p.venue],
@@ -714,7 +990,7 @@ ${projects.map(mdEntry("projects")).join("\n")}
 - [About](${site.domain}/about): skills and résumé
 `);
 const mdFull = (base) => (p) => {
-  const meta = [["Type", p.type || p.kind], ["Venue", p.venue], ["Published", p.published], ["Organisation", p.org], ["Period", p.period], ["Area", p.domain || p.area], ["Status", p.status], ["DOI", p.doi], ["Authors", p.authors?.join(", ")], ["Live", p.links?.live], ["Source", p.links?.repo], ["Stack", p.stack?.join(", ")], ...(p.facts || []), ...(p.stats || [])].filter(([, v]) => v);
+  const meta = [["Type", p.type || p.kind], ["Venue", p.venue], ["Published", p.published], ["Organisation", p.org], ["Period", p.period], ["Area", p.domain || p.area], ["Status", p.status], ["DOI", p.doi], ["Authors", p.authors?.join(", ")], ["Live", p.links?.live], ["Download", p.links?.download], ["Source", p.links?.repo], ["Stack", p.stack?.join(", ")], ...(p.facts || []), ...(p.stats || [])].filter(([, v]) => v);
   return `### ${p.full && base === "research" ? p.full : p.title}
 URL: ${site.domain}/${base}/${p.slug}
 ${meta.map(([k, v]) => `- ${k}: ${v}`).join("\n")}

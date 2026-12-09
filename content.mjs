@@ -57,6 +57,7 @@ export const site = {
 // the labels shown on the slide; `note` overrides the entry's tagline.
 export const updates = [
   { kind: "Internship", date: "Dec 2026", ref: "experience/adsmash", headline: "AdSmash internship, wrapped", label: "AdSmash", note: "Wrapped up GTM engineering at AdSmash: research, SEO strategy and the AI content pipeline." },
+  { kind: "Game", date: "Oct 2026", ref: "projects/infinite-pot", headline: "Infinite Pot v1.0 for Windows", label: "Game", note: "A 2.5D voxel life-and-business sim: download the Windows build and explore 15 lit dioramas." },
   { kind: "Publication", date: "Sep 2026", ref: "research/hbre-normal-map-steganography", headline: "HBRE paper in Scientific Reports", label: "Sci. Reports", note: "Published in Scientific Reports (Nature Portfolio): hiding audio in procedural normal maps." },
   { kind: "Patent", date: "Sep 2026", ref: "research/vehicle-occupancy-patent", headline: "Vehicle occupancy patent published", label: "Patent", note: "Patent application published by the Indian Patent Office: detecting and authenticating vehicles in parking premises." },
   { kind: "Internship", date: "Aug 2026", ref: "experience/bserc", headline: "Def-Space internship at BSERC", label: "BSERC", note: "Completed the 120-hour Def-Space Summer Internship at BSERC and shipped an AI threat-intelligence dashboard." },
@@ -616,10 +617,10 @@ export const projects = [
   {
     "slug": "infinite-pot",
     "title": "Infinite Pot",
-    "full": "A voxel life-and-business sim",
-    "tagline": "A 2.5D life sim in lit voxel dioramas: a pot that never empties, and the question of when enough is enough.",
+    "full": "Build a business. Build a life.",
+    "tagline": "A 2.5D life-and-business sim in lit voxel dioramas: a pot that never empties, and the question of when enough is enough.",
     "year": "2026",
-    "domain": "Game development · Real-time rendering",
+    "domain": "Indie game · 2.5D voxel life sim",
     "stack": [
       "Python",
       "PySide6",
@@ -631,6 +632,8 @@ export const projects = [
       "pytest"
     ],
     "links": {
+      "download": `${GH}/infinite-pot/releases/download/v1.0/InfinitePot-1.0-win64.zip`,
+      "release": `${GH}/infinite-pot/releases/tag/v1.0`,
       "repo": `${GH}/infinite-pot`
     },
     "stats": [
@@ -639,23 +642,93 @@ export const projects = [
         "15"
       ],
       [
-        "Voxel props",
-        "75"
+        "Business tiers",
+        "5"
+      ],
+      [
+        "Story endings",
+        "6"
       ],
       [
         "Automated tests",
         "~425"
       ]
     ],
-    "summary": "Infinite Pot is a life-and-business sim set in Oakhaven, where you inherit a pot that is never empty and start with sixty dollars and a handcart. Food is never the problem: time, energy, money and relationships are. You grow from a pushcart to a restaurant while trying to keep the life around the business intact.",
+    "summary": "Your grandmother left you a black iron pot that is never empty, and a note: \"Feed people. Don't count the bowls.\" You arrive in Oakhaven with sixty dollars and a borrowed handcart. Food is never the problem: time, energy, money and relationships are. Grow from a pushcart to The Hearth & Cauldron while trying to keep the life around the business intact.",
+    "game": {
+      "version": "1.0",
+      "fileName": "InfinitePot-1.0-win64.zip",
+      "fileSize": "114.4 MB",
+      "platform": "Windows 10 / 11 (64-bit)",
+      "renderer": "OpenGL 3.3 (or --soft fallback)",
+      "sha256": "49ADFD46B05C6418172881B17124D15FE4462CA7EC96C491CC25008D4A57DB45",
+      "hook": "Every hour you spend at the pot is an hour you don't spend anywhere else. When is enough, enough?",
+      "pillars": [
+        {
+          "k": "The Pot & The Clock",
+          "t": "Morning prep, live service, open evenings",
+          "p": "Set your hours, pricing and staff each morning. Run real-time service at 1×–4× speed as customers queue, dine and pay, then spend evenings walking Oakhaven — every trip takes 20 minutes."
+        },
+        {
+          "k": "Hearth Cooks the Soup",
+          "t": "Your life is a mechanic, not flavour text",
+          "p": "Hearth tracks friends, rest, kept promises and days off. The pot cooks with it: a full heart yields golden meals people remember, while overwork turns the soup thin and grey."
+        },
+        {
+          "k": "Keep the Place Going",
+          "t": "Spills, weeds, snow and renovations",
+          "p": "Wipe spills, wash bowls, clear weeds and shovel snow yourself or hire staff to pick up jobs. Repair benches, lay gravel paths, wax floors and fend off the health inspector."
+        },
+        {
+          "k": "Oakhaven & Its People",
+          "t": "Three romances, townsfolk and a rival",
+          "p": "Every choice carries a tone that characters hear differently across Trust, Comfort, Spark and Respect. Date Clara, Sarah or Victoria, win over regulars, and face Chef Sebastian's Bistro Gourmet."
+        },
+        {
+          "k": "Arrange Every Space",
+          "t": "Press E to make your shop and home yours",
+          "p": "Pick up, rotate and place fittings, tables, lanterns and 15 decor pieces anywhere at work or in Willow Cottage. Seats, lights and pathfinding adapt to your layout."
+        },
+        {
+          "k": "Six Distinct Endings",
+          "t": "Retire on your own terms — or push too far",
+          "p": "From day 50 you can hang up your apron for The Quiet Life, The Respected Tycoon, A Full Table, The Little Cart, Lonely Success or The Pot Still Simmers."
+        }
+      ],
+      "tiers": [
+        ["01", "The Pushcart", "$60 start · Lamp Street · do everything yourself"],
+        ["02", "The Food Cart", "Real wheels, striped awning & four stools"],
+        ["03", "Market Stall", "Covered pitch on Market Row with wash rack"],
+        ["04", "Edge-of-Town Shop", "Indoor booths, dessert case, staff & dishwasher"],
+        ["05", "The Hearth & Cauldron", "Full restaurant, stage, cellar & Founder's Cook-Off"]
+      ],
+      "steps": [
+        ["Download the ZIP", "Grab InfinitePot-1.0-win64.zip (114.4 MB) directly from the GitHub v1.0 release."],
+        ["Extract the folder", "Unzip anywhere (Desktop or Games folder). Keep the InfinitePot folder contents together."],
+        ["Launch InfinitePot.exe", "Double-click InfinitePot.exe. If Windows SmartScreen asks, choose More info → Run anyway."]
+      ],
+      "requirements": [
+        ["OS", "Windows 10 or 11 (64-bit)"],
+        ["Graphics", "OpenGL 3.3 GPU (or run InfinitePot.exe --soft)"],
+        ["Storage", "~300 MB free space after unzipping"],
+        ["Saves", "%APPDATA%\\Infinite Pot\\InfinitePot\\saves"]
+      ],
+      "controls": [
+        ["Mouse", "Play almost everything by click"],
+        ["Space / 1–3", "Pause or set 1× / 2× / 3× service speed"],
+        ["M / J / B / H", "Town Map, Journal, Business & Home panels"],
+        ["E (then R / wheel)", "Move & rotate furniture and decor"],
+        ["F10 / F11 / Esc", "Sandbox presets, fullscreen & menu"]
+      ]
+    },
     "highlights": [
-      "Custom moderngl renderer: a 2048² sun and moon shadow map, a lit HDR pass with 32 point lights, then bloom, god rays, tilt-shift depth of field and ACES tonemapping.",
-      "Fifteen voxel dioramas built entirely in code, with per-texel materials and baked ambient occlusion, cached as meshes and rebuilt when their source changes.",
-      "Strategy bots play whole 120-day games to guard the economy balance; every number lives in one balance file.",
-      "Dialogue is data: nested scene nodes run by a small interpreter, the same way for the UI, the bots and the tests.",
-      "A content linter plays every scene down every branch, and headless rendering checks every diorama at every hour and weather.",
-      "The simulation core is pure Python with no Qt, kept separate from the renderer and the PySide6 interface.",
-      "Ships as a Windows build with PyInstaller, plus a sandbox that jumps to any stage of the game for testing."
+      "Custom moderngl OpenGL 3.3 renderer: a 2048² sun and moon shadow map, a lit HDR pass with 32 point lights, rippling fresnel water, bloom, god rays, tilt-shift depth of field, Orton glow and ACES tonemapping.",
+      "Fifteen voxel dioramas built entirely in code, with per-texel materials and baked ambient occlusion, cached as meshes and rebuilt automatically when source changes.",
+      "Strategy bots play whole 120-day games to guard the economy balance; every number lives in one balance.json file.",
+      "Dialogue is data: nested scene nodes run by a small interpreter, identical across the live UI, the bots and the test suite.",
+      "A content linter plays every scene down every branch, and headless rendering checks every diorama across hours and weather.",
+      "The simulation core is pure Python with no Qt dependency, cleanly decoupled from the 3D renderer and the PySide6 interface.",
+      "Packaged as a standalone Windows build with PyInstaller (tools/ship.py), plus an in-game F10 Sandbox for jumping to any stage."
     ],
     "sections": [
       {
@@ -663,9 +736,67 @@ export const projects = [
         "p": "Each day is a clock: mornings for planning, real-time service with customers who queue, sit, eat and pay, and evenings in town. Five business tiers bring more customers but also rent, wages and upkeep. A Hearth meter tracks your life, and the pot cooks with it, so overwork and broken promises make the soup worse. A rival chef, three romances and six endings turn the economy into a story about balance."
       },
       {
-        "h": "Rendering",
+        "h": "Rendering & architecture",
         "p": "Each diorama is one static mesh of visible voxel faces, plus gated meshes for things that come and go, such as upgrades, mess and lamplit windows. Interiors have invisible walls and roofs that still cast shadows, so daylight enters only through windows. People are posed voxel rigs, and particles such as rain, snow and embers are tiny voxels."
       }
+    ],
+    "images": [
+      [
+        "/images/projects/infinite-pot-title.webp",
+        "Title screen — lit dusk meadow in Oakhaven with tilt-shift depth of field",
+        1924,
+        1055,
+        "Title"
+      ],
+      [
+        "/images/projects/infinite-pot-restaurant.webp",
+        "The Hearth & Cauldron — Tier 5 restaurant at golden hour with candlelit tables",
+        1600,
+        900,
+        "Restaurant"
+      ],
+      [
+        "/images/projects/infinite-pot-pushcart.webp",
+        "The Pushcart — Day 1 real-time service on Lamp Street",
+        1924,
+        1055,
+        "Service"
+      ],
+      [
+        "/images/projects/infinite-pot-tavern.webp",
+        "The Copper Kettle — lamplight, hearthfire and evening town regulars",
+        1924,
+        1055,
+        "Tavern"
+      ],
+      [
+        "/images/projects/infinite-pot-riverside.webp",
+        "Willow Bridge — rippling water reflecting the sky and lantern at dusk",
+        1600,
+        900,
+        "Riverside"
+      ],
+      [
+        "/images/projects/infinite-pot-dialogue.webp",
+        "Market Row — voxel character portraits and four-facet relationship choices",
+        1924,
+        1055,
+        "Dialogue"
+      ],
+      [
+        "/images/projects/infinite-pot-map.webp",
+        "Oakhaven Map — interactive miniature diorama model for evening travel",
+        1924,
+        1055,
+        "Town Map"
+      ],
+      [
+        "/images/projects/infinite-pot-shop-service.webp",
+        "Edge-of-Town Shop — hired staff and friends pitching in during busy service",
+        1924,
+        1055,
+        "Shop Tier"
+      ]
     ]
   },
   {
