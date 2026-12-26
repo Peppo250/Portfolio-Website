@@ -56,6 +56,7 @@ export const site = {
 // "research/<slug>" or "experience/<slug>". `kind` and `date` are
 // the labels shown on the slide; `note` overrides the entry's tagline.
 export const updates = [
+  { kind: "Game", date: "Dec 2026", ref: "projects/trost-district-arc", headline: "AOT: Trost District Arc", label: "Fan game", note: "A free Attack on Titan fan game for Windows: cable swinging, giants, and a town of 7,701 houses." },
   { kind: "Internship", date: "Dec 2026", ref: "experience/adsmash", headline: "AdSmash internship, wrapped", label: "AdSmash", note: "Wrapped up GTM engineering at AdSmash: research, SEO strategy and the AI content pipeline." },
   { kind: "Game", date: "Oct 2026", ref: "projects/infinite-pot", headline: "Infinite Pot v1.0 for Windows", label: "Game", note: "A 2.5D voxel life-and-business sim: download the Windows build and explore 15 lit dioramas." },
   { kind: "Publication", date: "Sep 2026", ref: "research/hbre-normal-map-steganography", headline: "HBRE paper in Scientific Reports", label: "Sci. Reports", note: "Published in Scientific Reports (Nature Portfolio): hiding audio in procedural normal maps." },
@@ -105,6 +106,90 @@ export const resume = { href: "/resume.pdf", updated: "Nov 2026" };
 // ── PROJECTS ─────────────────────────────────────────────────
 // featured: true → shown on the home page (order = order here)
 export const projects = [
+  {
+    "slug": "trost-district-arc",
+    "title": "AOT: Trost District Arc",
+    "full": "An unofficial Attack on Titan fan game",
+    "page": "trost",
+    "tagline": "A third-person fan game: cross a walled city on gas-driven cables, cut giants down at the nape and play as the Attack Titan.",
+    "year": "2026",
+    "domain": "Fan game · Unreal Engine 5, C++",
+    "stack": ["Unreal Engine 5.9", "C++", "Python", "Blender", "HLSL materials", "Chaos cloth", "World Partition", "Slate"],
+    "links": {
+      "download": `${GH}/aot-trost-district-arc/releases/download/v1.0/AOT-Trost-District-Arc-1.0-win64.zip`,
+      "release": `${GH}/aot-trost-district-arc/releases/tag/v1.0`
+    },
+    "stats": [["Houses in the town", "7,701"], ["Giants in it", "280"], ["Lines of C++", "27,500"], ["Automated tests", "113"]],
+    "summary": "A free, unofficial Attack on Titan fan game for Windows. Stefan crosses a walled city of 2.5 square kilometres on gas-driven cables, fights giants by striking specific parts of the body, escorts the Attack Titan as he carries a boulder to the breach, and then plays as him.",
+    "game": {
+      "version": "1.0",
+      "fileSize": "375 MB",
+      "sha256": "EFD14816CD5F3AA4B24CD8B8E4E4274E4BA0A2190A187C066648C6AA7720388F",
+      "town": "7,701 houses on 2.5 square kilometres",
+      // The mission's planned streets, on the map's picture (1000 by 860).
+      "route": "M38 316 29 336 30 653 275 668 291 699 340 728 333 803 342 789 349 785 480 784 537 777 595 759 653 729 696 700 736 666 767 632 795 592 816 550 829 508 837 467 841 407 925 421 936 431 960 430",
+      "places": [[38, 316, "Meet him", "right"], [333, 803, "Boulder", "left"], [958, 430, "Breach", "left"]],
+      "titanKeys": [
+        ["Left click", "Punch. Hold 1.5 s for the deadly blow"],
+        ["Space", "Seize a giant and slam it, or jump"],
+        ["E", "Throw one, into the others if you can"],
+        ["Q", "Scream: stuns those around you"],
+        ["R", "Stomp"],
+        ["Ctrl", "Kick"]
+      ],
+      "controls": [
+        ["Space", "Swing (hold)"],
+        ["Shift", "Sprint; in the air, auto travel"],
+        ["Left click", "Cut, hold for a heavy one"],
+        ["Right click", "Slow time and aim"],
+        ["Q", "Block, late for a parry"],
+        ["Ctrl", "Dodge"],
+        ["E", "Refill, free people, break loose"],
+        ["Tab", "Attack Titan and back"],
+        ["Esc", "Map, settings, all keys"]
+      ],
+      "steps": [
+        "Unpack the whole zip into a folder of its own.",
+        "Start AOT.exe there. Do not move it away from the folders beside it.",
+        "Windows does not know the file yet and may warn you: choose More info, then Run anyway."
+      ],
+      "requirements": [
+        ["System", "Windows 10 or 11, 64-bit"],
+        ["Graphics", "DirectX 12. Tested on an RTX 4050 Laptop and on Intel UHD, preset Low"],
+        ["Disk", "About 510 MB unpacked"]
+      ],
+      "known": "This public edition has no music and no films, because those recordings are not mine to pass on. Most sound effects are placeholders, and the difficulty has had little play testing.",
+      "bench": {
+        "head": ["RTX 4050 Laptop, High, 1080p", "Intel UHD, Low, 720p at 67 %"],
+        "rows": [["Street battle", "5.8 to 8.1 ms", "12.7 ms"], ["Above the roofs", "9.6 to 11.5 ms", "13.7 ms"], ["Playing the Titan", "8.7 to 9.4 ms", "9.1 ms"]]
+      }
+    },
+    "highlights": [
+      "Cable swinging solved as a pendulum in steps of 1/120 s or shorter, with speed carried through every arc.",
+      "One shared brain for all giants; class, temper and build are data, so no two behave quite alike.",
+      "A town of 7,701 houses, 1,049 streets and nine bridges, planned and built by Python scripts.",
+      "All light is baked into two pictures and painted by unlit materials, so the game also runs on integrated graphics.",
+      "280 giants and 30 squads exist as records and become actors only near the player.",
+      "113 automated tests run the real game, many of them through its own keys."
+    ],
+    "sections": [
+      { "h": "Light without lamps", "p": "There is not one light in the level. A script bakes the sun into two pictures of the town in about ten seconds: how high the shadow reaches at each spot, and how closed in it is. Walls, roofs, streets and characters all read the same two pictures and paint their own light and shade." },
+      { "h": "A crowd made of records", "p": "280 giants and 30 squads of soldiers roam the town, but only those near you are real actors. The rest are records that keep moving from place to place, and nobody is allowed to appear while you are looking." },
+      { "h": "A cable that keeps its promises", "p": "The swing is solved as a pendulum and swept through the world in steps of 1/120 of a second or shorter. Speed is turned along the arc only when the rope first pulls tight. Doing it on every step would create energy from nothing." },
+      { "h": "Tests that play", "p": "113 automated tests run the real game. They press its keys, cross the town on cables, cut giants down, walk the whole mission, and measure whether a giant's feet slide on the cobbles." }
+    ],
+    "images": [
+      ["/images/projects/trost-wall.webp", "Stefan in a red cape on the battlements, looking over the town at columns of smoke", 1920, 1080, "The wall"],
+      ["/images/projects/trost-flight.webp", "Stefan flying on a cable above the market square, giants among the houses behind him", 1920, 1080, "Flight"],
+      ["/images/projects/trost-nape.webp", "Stefan flying in towards the glowing nape of a giant that looks away", 1920, 1080, "The nape"],
+      ["/images/projects/trost-street.webp", "Stefan on a cobbled avenue, facing a fifteen metre giant between the houses", 1920, 1080, "The street"],
+      ["/images/projects/trost-titan.webp", "The Attack Titan screaming against a blue sky, seen from below", 1920, 1080, "Attack Titan"],
+      ["/images/projects/trost-roofs.webp", "Red roofs and a stone tower under the city wall", 1920, 1080, "Roofs"],
+      ["/images/projects/trost-river.webp", "The sun on the river that runs through the town", 1920, 1080, "River"],
+      ["/images/projects/trost-pair.webp", "Stefan in the air between two giants", 1920, 1080, "Two giants"],
+      ["/images/projects/trost-map.webp", "Map of the walled town with the river through its middle", 1600, 1376, "Map"]
+    ]
+  },
   {
     "slug": "aros",
     "title": "AROS",

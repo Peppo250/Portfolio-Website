@@ -2,6 +2,7 @@
 // Usage: node build.mjs  → writes ./dist (Vercel serves it with cleanUrls).
 import { mkdirSync, writeFileSync, rmSync, cpSync, existsSync } from "node:fs";
 import { site, projects, research, experience, updates, certifications, skills, resume } from "./content.mjs";
+import { trostPage } from "./trost.mjs";
 
 const OUT = "dist";
 rmSync(OUT, { recursive: true, force: true });
@@ -785,6 +786,7 @@ function detail({ base, label, item: p, list }) {
   const idx = list.indexOf(p);
   const prev = idx > 0 ? list[idx - 1] : null;
   const next = idx < list.length - 1 ? list[idx + 1] : null;
+  if (p.page === "trost") return trostPage({ base, label, item: p, prev, next, layout, esc, pic, abs, ld, chips, ICON, PERSON_ID, site });
   if (p.game) return gameDetail({ base, label, item: p, list, prev, next });
   const meta = [
     ["Type", p.type],
@@ -924,7 +926,7 @@ write("projects.html", hub({
   title: "Projects",
   seoTitle: "Projects: AI, Full-Stack & Systems Engineering · Porchezhian R",
   description: `${projects.length} projects by Porchezhian R: AI research agents, offline-first web apps, ML + operations research, an RTOS emulator in C, browser extensions and more, with live demos and source.`,
-  intro: "Products, tools and experiments. Live ones run on porchezhian.in subdomains or Vercel; the source for every one is on GitHub.",
+  intro: "Products, tools and experiments. Live ones run on porchezhian.in subdomains or Vercel; the source for nearly all of them is on GitHub.",
   items: projects,
   row: indexRow("/projects", (p) => p.year),
 }));

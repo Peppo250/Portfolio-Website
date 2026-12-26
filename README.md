@@ -8,6 +8,7 @@ Source for my personal site, [porchezhian.in](https://porchezhian.in). A depende
 | --- | --- |
 | `/` | Home: hero, GitHub timeline, featured projects, testimonial, hubs |
 | `/projects`, `/projects/<slug>` | `projects` in `content.mjs` (`featured: true` puts it on the home page) |
+| `/projects/trost-district-arc` | `trost.mjs` with its own `public/assets/trost.css` and `trost.js` (`page: "trost"` in `content.mjs`) |
 | `/research`, `/research/<slug>` | `research` in `content.mjs` |
 | `/experience`, `/experience/<slug>` | `experience` in `content.mjs` (`placeholder: true` hides an entry) |
 | `/about` | `about()` in `build.mjs` (to be written) |
