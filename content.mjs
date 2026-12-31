@@ -56,6 +56,7 @@ export const site = {
 // "research/<slug>" or "experience/<slug>". `kind` and `date` are
 // the labels shown on the slide; `note` overrides the entry's tagline.
 export const updates = [
+  { kind: "Project", date: "Dec 2026", ref: "projects/hrms", headline: "HRMS: an HR system to try", label: "HRMS", note: "Attendance, leave, payroll and hiring in one system, with sample sign-ins and apps for Windows and Android." },
   { kind: "Game", date: "Dec 2026", ref: "projects/trost-district-arc", headline: "AOT: Trost District Arc", label: "Fan game", note: "A free Attack on Titan fan game for Windows: cable swinging, giants, and a town of 7,701 houses." },
   { kind: "Internship", date: "Dec 2026", ref: "experience/adsmash", headline: "AdSmash internship, wrapped", label: "AdSmash", note: "Wrapped up GTM engineering at AdSmash: research, SEO strategy and the AI content pipeline." },
   { kind: "Game", date: "Oct 2026", ref: "projects/infinite-pot", headline: "Infinite Pot v1.0 for Windows", label: "Game", note: "A 2.5D voxel life-and-business sim: download the Windows build and explore 15 lit dioramas." },
@@ -106,6 +107,45 @@ export const resume = { href: "/resume.pdf", updated: "Nov 2026" };
 // ── PROJECTS ─────────────────────────────────────────────────
 // featured: true → shown on the home page (order = order here)
 export const projects = [
+  {
+    "slug": "hrms",
+    "title": "HRMS",
+    "full": "An HR system for companies in India",
+    "page": "hrms",
+    "tagline": "One HR system from the shift to the payslip: attendance, leave, payroll, hiring, learning and expenses, on the web, Windows and Android.",
+    "year": "2026",
+    "domain": "Full-stack · HR and payroll",
+    "stack": ["TypeScript", "NestJS", "Fastify", "Prisma", "PostgreSQL 17", "React 19", "Vite", "Rust", "Tauri 2", "MCP", "Docker", "Terraform", "AWS"],
+    "links": { "live": "https://hrms.porchezhian.in" },
+    "stats": [["Modules", "24"], ["Services, each with its own database", "10"], ["Roles", "22"], ["Languages", "3"]],
+    "summary": "An HR system made for India first: attendance, shifts, leave, payroll, hiring, learning, expenses and a helpdesk. It runs in the browser, on Windows and on Android, in English, Hindi and Tamil. The public demo is an invented company with made-up people and simulated money.",
+    "app": {
+      "try": "https://hrms.porchezhian.in/try",
+      "version": "0.1.3",
+      "windows": { "file": "/downloads/hrms/HRMS_0.1.3_x64-setup.exe", "size": "10.3 MB", "sha256": "49d24a54425a758385b87ac21109cbf03913b32ddd6d58f6d380cdd5343173b8" },
+      "android": { "file": "/downloads/hrms/HRMS_0.1.3_android.apk", "size": "21.1 MB", "sha256": "e5cf7348f8b5ed23363c92db4269acd74dfd187b461c1d633d64f47dab097336" },
+      // Not shown while null. For a current edition: { "file": "/downloads/hrms/…pdf", "size": "…", "edition": "…" }
+      "handbook": null
+    },
+    "highlights": [
+      "24 modules in one web application, from hiring to the last payslip.",
+      "Ten services, each with a PostgreSQL database of its own.",
+      "Whoever prepares a payroll run cannot approve it.",
+      "Programs for Windows and Android, built with Rust and Tauri.",
+      "An MCP server lets Claude, ChatGPT or Gemini work with the rights of the person who signed in.",
+      "Not in production: the company is invented, all money is simulated, and the payroll rules have not been reviewed by a professional."
+    ],
+    "images": [
+      ["/images/projects/hrms-home.webp", "The first page of HRMS: a greeting over blue hills, a check-in button, shortcuts and leave balances", 1600, 976, "Home"],
+      ["/images/projects/hrms-phone.webp", "The same first page on a phone", 640, 1385, "Phone"],
+      ["/images/projects/hrms-shifts.webp", "My shifts: open shifts to apply for and a calendar of the next four weeks", 1094, 904, "Shifts"],
+      ["/images/projects/hrms-payroll.webp", "A payroll run in draft with its steps, totals and one-time payments", 1094, 900, "Payroll"],
+      ["/images/projects/hrms-people.webp", "Workforce overview: headcount by department and branch, joiners, leavers and anniversaries", 1094, 904, "People"],
+      ["/images/projects/hrms-hiring.webp", "Candidate pipeline with applicants in the steps Applied, Screening and Interview", 1094, 364, "Hiring"],
+      ["/images/projects/hrms-payslip.webp", "A payslip in the Android app: net pay, earnings and deductions, marked as simulated", 640, 1422, "Payslip"],
+      ["/images/projects/hrms-assistant.webp", "Claude Code asks for a day of leave: it shows the request and sends it only after a yes", 1100, 509, "Assistant"]
+    ]
+  },
   {
     "slug": "trost-district-arc",
     "title": "AOT: Trost District Arc",

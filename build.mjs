@@ -3,6 +3,7 @@
 import { mkdirSync, writeFileSync, rmSync, cpSync, existsSync } from "node:fs";
 import { site, projects, research, experience, updates, certifications, skills, resume } from "./content.mjs";
 import { trostPage } from "./trost.mjs";
+import { hrmsPage } from "./hrms.mjs";
 
 const OUT = "dist";
 rmSync(OUT, { recursive: true, force: true });
@@ -786,6 +787,7 @@ function detail({ base, label, item: p, list }) {
   const idx = list.indexOf(p);
   const prev = idx > 0 ? list[idx - 1] : null;
   const next = idx < list.length - 1 ? list[idx + 1] : null;
+  if (p.page === "hrms") return hrmsPage({ base, label, item: p, prev, next, layout, esc, pic, abs, ld, chips, ICON, PERSON_ID, site });
   if (p.page === "trost") return trostPage({ base, label, item: p, prev, next, layout, esc, pic, abs, ld, chips, ICON, PERSON_ID, site });
   if (p.game) return gameDetail({ base, label, item: p, list, prev, next });
   const meta = [
